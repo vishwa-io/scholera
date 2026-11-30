@@ -839,6 +839,58 @@ body {
   border-radius: 7px !important;
 }
 
+
+/* Student analytics widget — clean chart styling, isolated from navigation */
+#root .analytics-widget-section > .mb-5 h2 { color:#171717 !important; }
+#root .analytics-widget-section > .mb-5 > div { color:#596273 !important; }
+#root .analytics-widget-card {
+  background:#ffffff !important;
+  border:1px solid #e5e7eb !important;
+  border-radius:14px !important;
+  box-shadow:none !important;
+}
+#root .analytics-widget-card .donut-chart {
+  width:160px !important;
+  height:160px !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+  background:conic-gradient(#f07893 0deg 90deg,#45b9e8 90deg 360deg) !important;
+  box-shadow:none !important;
+}
+#root .analytics-widget-card .analytics-donut-center {
+  width:96px !important;
+  height:96px !important;
+  border-radius:50% !important;
+  background:#ffffff !important;
+  box-shadow:0 1px 5px rgba(20,25,35,.08) !important;
+}
+#root .analytics-widget-card .analytics-donut-center span:first-child {
+  color:#171717 !important;
+}
+#root .analytics-widget-card .analytics-donut-center span:last-child {
+  color:#737b88 !important;
+}
+#root .analytics-widget-card .analytics-bar-track {
+  height:12px !important;
+  background:#eef0f4 !important;
+  border:1px solid #e1e5eb !important;
+}
+#root .analytics-widget-card .analytics-bar-fill {
+  height:100% !important;
+  background:#52677e !important;
+}
+#root .analytics-widget-card .text-slate-300,
+#root .analytics-widget-card .text-slate-400,
+#root .analytics-widget-card .text-slate-500 {
+  color:#596273 !important;
+}
+#root .analytics-widget-card .text-white { color:#171717 !important; }
+#root .analytics-widget-card .bg-emerald-500 { background:#10b981 !important; }
+@media (max-width:640px) {
+  #root .analytics-widget-card { padding:1.25rem !important; }
+  #root .analytics-widget-card .donut-chart { width:136px !important; height:136px !important; }
+}
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
@@ -1387,7 +1439,7 @@ body {
               </section>
 
               {/* Analytic Widgets Section */}
-              <section className="pt-8 border-t border-slate-800">
+              <section className="analytics-widget-section pt-8 border-t border-slate-800">
                 <div className="mb-5">
                   <h2 className="text-lg font-bold text-white">Analytic Widgets</h2>
                   <div className="flex items-center gap-2 text-[#52677e] font-bold text-xs mt-1">
@@ -1396,7 +1448,7 @@ body {
                   </div>
                 </div>
 
-                <div className="border border-slate-800 rounded-xl p-6 sm:p-8 bg-slate-800/40 relative">
+                <div className="analytics-widget-card border border-slate-800 rounded-xl p-6 sm:p-8 bg-slate-800/40 relative">
                   <div className="flex items-center gap-6 mb-8 text-xs font-bold text-slate-300">
                     <div className="flex items-center gap-2">
                       <span className="w-3.5 h-3.5 rounded bg-[#52677e]"></span>
@@ -1411,8 +1463,8 @@ body {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     {/* Donut Chart */}
                     <div className="lg:col-span-4 flex items-center justify-center py-2">
-                      <div className="relative w-40 h-40 donut-chart flex items-center justify-center shadow-lg">
-                        <div className="w-24 h-24 bg-slate-900 rounded-full flex flex-col items-center justify-center shadow-inner">
+                      <div className="relative w-40 h-40 donut-chart rounded-full flex items-center justify-center">
+                        <div className="analytics-donut-center w-24 h-24 bg-slate-900 rounded-full flex flex-col items-center justify-center">
                           <span className="text-3xl font-extrabold text-white leading-none">12</span>
                           <span className="text-[9px] font-bold text-slate-400 tracking-wider mt-1">TOTAL</span>
                         </div>
@@ -1429,8 +1481,8 @@ body {
                       </div>
                       <div className="flex items-center gap-4">
                         <span className="text-xs font-bold text-slate-300 w-14 shrink-0">Active</span>
-                        <div className="flex-1 bg-slate-800 rounded-full h-3 overflow-hidden border border-slate-700">
-                          <div className="bg-[#52677e] h-3 rounded-full w-[90%]"></div>
+                        <div className="analytics-bar-track flex-1 bg-slate-800 rounded-full h-3 overflow-hidden border border-slate-700">
+                          <div className="analytics-bar-fill bg-[#52677e] h-3 rounded-full w-[90%]"></div>
                         </div>
                       </div>
                       <div className="flex justify-between pl-16 pr-1 text-[11px] font-semibold text-slate-500 font-mono">
