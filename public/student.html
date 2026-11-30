@@ -426,6 +426,115 @@ body {
 #root aside > div:first-child > a p { color: #687080 !important; }
 #root aside > div:first-child > a i { color: #171717 !important; }
 
+
+
+/* Course detail page — light theme only; sidebar/navbar are intentionally untouched */
+.course-detail-page,
+.course-detail-page > div,
+.course-detail-page > div > div {
+  color: var(--student-ink) !important;
+}
+.course-detail-page > div:first-child {
+  background: #f5f6f9 !important;
+  border-color: var(--student-border) !important;
+}
+.course-detail-page > div:nth-child(2) {
+  background: #ffffff !important;
+  border-color: var(--student-border) !important;
+  box-shadow: var(--student-shadow) !important;
+}
+.course-detail-page [class*="bg-slate-950"],
+.course-detail-page [class*="bg-slate-900"],
+.course-detail-page [class*="bg-slate-800"],
+.course-detail-page [class*="bg-slate-700"] {
+  background-color: #ffffff !important;
+}
+.course-detail-page [class*="bg-slate-800/"],
+.course-detail-page [class*="bg-slate-700/"] {
+  background-color: #f5f6f9 !important;
+}
+.course-detail-page [class*="border-slate-"] {
+  border-color: var(--student-border) !important;
+}
+.course-detail-page .text-white,
+.course-detail-page [class~="text-slate-50"],
+.course-detail-page [class~="text-slate-100"],
+.course-detail-page [class~="text-slate-200"],
+.course-detail-page [class~="text-slate-300"],
+.course-detail-page [class~="text-slate-400"],
+.course-detail-page [class~="text-slate-500"],
+.course-detail-page [class~="text-slate-600"],
+.course-detail-page [class~="text-slate-700"],
+.course-detail-page [class~="text-slate-800"],
+.course-detail-page [class~="text-slate-900"] {
+  color: var(--student-ink) !important;
+}
+.course-detail-page h1,
+.course-detail-page h2,
+.course-detail-page h3,
+.course-detail-page h4,
+.course-detail-page p,
+.course-detail-page span,
+.course-detail-page label,
+.course-detail-page li {
+  color: inherit;
+}
+.course-detail-page [class*="bg-[#52677e]"] {
+  background: #171717 !important;
+  color: #ffffff !important;
+}
+.course-detail-page [class*="bg-[#52677e]"] * { color: #ffffff !important; }
+.course-detail-page [class*="text-[#52677e]"] { color: #171717 !important; }
+.course-detail-page [class*="border-[#52677e]"] { border-color: #171717 !important; }
+.course-detail-page [class*="bg-[#52677e]/"] {
+  background: #f0f1f4 !important;
+  color: #171717 !important;
+}
+.course-detail-page [class*="bg-[#52677e]/"] * { color: #171717 !important; }
+.course-detail-page [class*="bg-amber-950"],
+.course-detail-page [class*="bg-purple-950"] {
+  background: #fff7e8 !important;
+  color: #8a5700 !important;
+  border-color: #f1d9a8 !important;
+}
+.course-detail-page [class*="text-amber-300"],
+.course-detail-page [class*="text-amber-400"],
+.course-detail-page [class*="text-purple-400"] { color: #8a5700 !important; }
+.course-detail-page [class*="border-amber-800"],
+.course-detail-page [class*="border-purple-800"] { border-color: #f1d9a8 !important; }
+.course-detail-page [class*="bg-emerald-50"] { background: #ecfdf5 !important; }
+.course-detail-page [class*="text-emerald-700"] { color: #047857 !important; }
+.course-detail-page [class*="border-emerald-200"] { border-color: #a7f3d0 !important; }
+.course-detail-page button[class*="border-b-2"] { border-bottom-color: transparent !important; }
+.course-detail-page button[class*="border-[#52677e]"] {
+  color: #171717 !important;
+  border-bottom-color: #171717 !important;
+}
+.course-detail-page button[class*="border-[#52677e]"] * { color: #171717 !important; }
+.course-detail-page [class*="hover:bg-slate-"]:hover {
+  background: #f0f1f4 !important;
+  color: #171717 !important;
+}
+.course-detail-page [class*="hover:text-white"]:hover { color: #171717 !important; }
+.course-detail-page [class*="hover:text-white"]:hover * { color: #171717 !important; }
+.course-detail-page > div:last-of-type .bg-black\/80 {
+  background-color: rgba(0,0,0,.55) !important;
+}
+.course-detail-page > div:last-of-type > div {
+  background: #ffffff !important;
+  color: var(--student-ink) !important;
+  border-color: var(--student-border) !important;
+}
+.course-detail-page [class*="border-dashed"] {
+  background: #f5f6f9 !important;
+  border-color: #cbd0d8 !important;
+}
+.course-detail-page code { color: #171717 !important; }
+@media (max-width: 640px) {
+  .course-detail-page > div:nth-child(2) { padding: 1rem !important; }
+  .course-detail-page .grid.grid-cols-12 { gap: 1rem !important; }
+}
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
@@ -1057,7 +1166,7 @@ body {
         <div className="flex-1 flex flex-col min-w-0">
           <Header searchVal={searchQuery} setSearchVal={setSearchQuery} />
 
-          <main className="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 bg-slate-950 flex-1">
+          <main className="course-detail-page p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 bg-slate-950 flex-1">
             {/* Quick Prototype Navigation Switcher */}
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2">
