@@ -31,3 +31,9 @@
 .role-switch{right:24px;bottom:22px;padding:10px 15px;border-radius:8px;background:#fff;border-color:#dce3eb;color:#455b74;box-shadow:0 5px 18px rgba(31,45,63,.1)}
 .role-switch:hover{background:#f5f7fa}
 @media(max-width:640px){.role-gate{padding:22px 18px 18px}.role-content{padding:46px 0}.role-content h1{font-size:39px}.role-content>p{margin-bottom:26px}.role-card{min-height:210px;padding:22px}.role-cards{gap:12px}}
+
+
+/* Keep the workspace switch control above both workspaces */
+.student-frame{z-index:0}
+.workspace-switch-bar{position:fixed;right:20px;bottom:18px;z-index:2147483000;pointer-events:none}
+.workspace-switch-bar .role-switch{position:relative;right:auto;bottom:auto;z-index:2147483000;pointer-events:auto;padding:11px 15px}
