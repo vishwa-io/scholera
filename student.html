@@ -1491,6 +1491,17 @@ body {
           bannerClass: "bg-pattern-stars",
           cardTint: "bg-slate-50 border-slate-200 text-slate-600",
           link: "/course"
+        },
+        {
+          id: "empty310",
+          code: "BO CDA 310",
+          title: "Introduction to Research Methods",
+          semester: "Semester - IV",
+          progress: 0,
+          bannerClass: "bg-pattern-blue-gingham",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course-empty",
+          emptyState: true
         }
       ];
 
@@ -1603,7 +1614,7 @@ body {
                       {/* Card Footer / Progress Bar */}
                       <div className="p-4 bg-slate-900/60">
                         <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
-                          <span>{c.progress}% complete</span>
+                          <span>{c.emptyState ? "No materials yet" : `${c.progress}% complete`}</span>
                           <Link to={c.link} className="text-[#52677e] hover:underline font-bold text-[11px]">Open &rarr;</Link>
                         </div>
                         <div className="flex items-center justify-between gap-3">
@@ -1706,6 +1717,52 @@ body {
                       </div>
                     </div>
                   </div>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // EMPTY COURSE STATE: enrolled, but no content published
+    // ==========================================
+    function ScreenEmptyCourse() {
+      return (
+        <div className="flex-1 flex flex-col min-w-0">
+          <Header />
+          <main className="empty-course-page flex-1 bg-slate-950 p-5 sm:p-8">
+            <div className="max-w-5xl mx-auto space-y-6">
+              <nav className="text-xs text-slate-500 font-medium flex items-center gap-2">
+                <Link to="/" className="hover:underline">My Courses</Link>
+                <span>›</span>
+                <span>BO CDA 310</span>
+              </nav>
+              <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-6">
+                  <div>
+                    <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Semester IV · Enrolled course</p>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Introduction to Research Methods</h1>
+                    <p className="text-sm text-slate-500 mt-2">BO CDA 310 · Autumn 2024–25</p>
+                  </div>
+                  <span className="rounded-full border border-amber-200 bg-amber-50 text-amber-800 px-3 py-1.5 text-xs font-semibold">Content not published</span>
+                </div>
+                <div className="max-w-xl mx-auto text-center py-12 sm:py-16">
+                  <div className="mx-auto mb-5 w-16 h-16 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i className="fa-solid fa-folder-open text-2xl"></i>
+                  </div>
+                  <h2 className="text-xl font-bold text-slate-900">Your course is ready for you</h2>
+                  <p className="text-sm leading-6 text-slate-600 mt-3">Your instructor hasn't added any learning materials or activities yet. When the course content is published, you'll find lecture notes, assignments and resources here.</p>
+                  <p className="text-xs text-slate-500 mt-3">There's nothing you need to submit right now. Check back later for updates.</p>
+                  <div className="mt-7 flex flex-wrap justify-center gap-3">
+                    <Link to="/" className="rounded-lg bg-[#171717] text-white px-4 py-2.5 text-sm font-semibold hover:opacity-90">Back to My Courses</Link>
+                    <Link to="/announcements" className="rounded-lg border border-slate-200 bg-white text-slate-700 px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">View announcements</Link>
+                  </div>
+                </div>
+                <div className="border-t border-slate-100 pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span><i className="fa-regular fa-circle-check mr-1"></i> Enrollment active</span>
+                  <span>Course materials will appear here when published</span>
                 </div>
               </section>
             </div>
@@ -3118,6 +3175,7 @@ body {
             <Routes>
               <Route path="/" element={<ScreenMyCourses />} />
               <Route path="/course" element={<ScreenCourseDetail />} />
+              <Route path="/course-empty" element={<ScreenEmptyCourse />} />
               <Route path="/notes" element={<ScreenLectureNotes />} />
               <Route path="/announcements" element={<ScreenAnnouncements />} />
               {/* Fallback route */}
