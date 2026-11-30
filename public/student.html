@@ -600,19 +600,65 @@ body {
 }
 
 
-/* Lecture Notes Repository — light styling scoped to this screen only */
+/* Lecture Notes Repository — clean light theme, scoped to this page */
 .lecture-notes-page {
   background: #f5f6f9 !important;
   color: #171717 !important;
 }
-.lecture-notes-page > div:first-child,
-.lecture-notes-page .bg-slate-900,
-.lecture-notes-page aside > div,
-.lecture-notes-page section > div.bg-slate-900 {
-  background: #ffffff !important;
-  border-color: #e5e7eb !important;
-  color: #171717 !important;
+
+/* Reset the global fixed-width workspace sidebar rules inside this page grid.
+   The #root prefix is intentional: it overrides the global #root aside selectors. */
+#root .lecture-notes-page aside {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: initial !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
+#root .lecture-notes-page aside > div {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 1rem !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+#root .lecture-notes-page aside > div + div { margin-top: 1.25rem !important; }
+#root .lecture-notes-page aside > div > div {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#root .lecture-notes-page aside > div:last-child > div,
+#root .lecture-notes-page aside > div:last-child > div > div,
+#root .lecture-notes-page aside > div:last-child .space-y-3 > div {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#root .lecture-notes-page aside > div:last-child .space-y-3 > div {
+  padding: 0 !important;
+}
+#root .lecture-notes-page aside > div:last-child .space-y-3 > div + div {
+  border-top: 1px solid #eef0f3 !important;
+  padding-top: .7rem !important;
+}
+#root .lecture-notes-page aside > div:last-child > div * {
+  box-shadow: none !important;
+}
+#root .lecture-notes-page section { min-width: 0 !important; }
+
+/* White surfaces and soft neutral cards */
+.lecture-notes-page .bg-slate-900,
 .lecture-notes-page [class*="bg-slate-950"],
 .lecture-notes-page [class*="bg-slate-900"],
 .lecture-notes-page [class*="bg-slate-800"],
@@ -623,10 +669,13 @@ body {
 .lecture-notes-page [class*="bg-slate-700/"] {
   background-color: #f5f6f9 !important;
 }
-.lecture-notes-page [class*="border-slate-"] {
-  border-color: #e5e7eb !important;
-}
-.lecture-notes-page .text-white,
+.lecture-notes-page [class*="border-slate-"] { border-color: #e5e7eb !important; }
+.lecture-notes-page h1,
+.lecture-notes-page h2,
+.lecture-notes-page h3,
+.lecture-notes-page h4,
+.lecture-notes-page h5 { color: #171717 !important; }
+.lecture-notes-page .text-white { color: #171717 !important; }
 .lecture-notes-page [class~="text-slate-50"],
 .lecture-notes-page [class~="text-slate-100"],
 .lecture-notes-page [class~="text-slate-200"],
@@ -636,45 +685,33 @@ body {
 .lecture-notes-page [class~="text-slate-600"],
 .lecture-notes-page [class~="text-slate-700"],
 .lecture-notes-page [class~="text-slate-800"],
-.lecture-notes-page [class~="text-slate-900"] {
-  color: #303846 !important;
-}
-.lecture-notes-page h1,
-.lecture-notes-page h2,
-.lecture-notes-page h3,
-.lecture-notes-page h4,
-.lecture-notes-page h5 {
-  color: #171717 !important;
-}
+.lecture-notes-page [class~="text-slate-900"] { color: #303846 !important; }
+
+/* Black selected controls and primary actions */
 .lecture-notes-page [class*="bg-[#52677e]"] {
   background: #171717 !important;
   color: #ffffff !important;
 }
-.lecture-notes-page [class*="bg-[#52677e]"] i,
-.lecture-notes-page [class*="bg-[#52677e]"] span {
-  color: inherit !important;
-}
-.lecture-notes-page [class*="bg-[#52677e]/"] {
-  background: #f0f1f4 !important;
-  color: #171717 !important;
-  border-color: #e5e7eb !important;
-}
-.lecture-notes-page [class*="text-[#52677e]"] {
-  color: #171717 !important;
-}
-.lecture-notes-page [class*="border-[#52677e]"] {
-  border-color: #171717 !important;
-}
-.lecture-notes-page .notes-primary-action {
+.lecture-notes-page .notes-primary-action,
+.lecture-notes-page .notes-active-filter,
+.lecture-notes-page .notes-code-chip {
   background: #171717 !important;
   color: #ffffff !important;
   border: 1px solid #171717 !important;
   box-shadow: none !important;
 }
-.lecture-notes-page .notes-primary-action,
-.lecture-notes-page .notes-primary-action * {
-  color: #ffffff !important;
+.lecture-notes-page .notes-primary-action *,
+.lecture-notes-page .notes-active-filter *,
+.lecture-notes-page .notes-code-chip * { color: #ffffff !important; }
+.lecture-notes-page [class*="bg-[#52677e]/"] {
+  background: #f0f1f4 !important;
+  color: #171717 !important;
+  border-color: #e5e7eb !important;
 }
+.lecture-notes-page [class*="text-[#52677e]"] { color: #171717 !important; }
+.lecture-notes-page [class*="border-[#52677e]"] { border-color: #171717 !important; }
+
+/* Banner icon and file-type icons */
 .lecture-notes-page .notes-banner-icon {
   background: #ffffff !important;
   color: #171717 !important;
@@ -682,24 +719,18 @@ body {
   box-shadow: none !important;
 }
 .lecture-notes-page .notes-banner-icon i { color: #171717 !important; }
-.lecture-notes-page .notes-active-filter {
-  background: #171717 !important;
-  color: #ffffff !important;
-}
-.lecture-notes-page .notes-active-filter * { color: #ffffff !important; }
-.lecture-notes-page .notes-code-chip {
-  background: #171717 !important;
-  color: #ffffff !important;
-}
-.lecture-notes-page .notes-code-chip * { color: #ffffff !important; }
-.lecture-notes-page [class*="bg-rose-950"],
-.lecture-notes-page [class*="bg-indigo-950"] {
-  background: #f5f6f9 !important;
-  border-color: #e5e7eb !important;
+.lecture-notes-page [class*="bg-rose-950"] {
+  background: #fff1f2 !important;
+  border-color: #ffe4e6 !important;
 }
 .lecture-notes-page [class*="text-rose-600"] { color: #be123c !important; }
-.lecture-notes-page [class*="text-indigo-400"],
-.lecture-notes-page [class*="text-slate-600"] { color: #596273 !important; }
+.lecture-notes-page [class*="bg-indigo-950"] {
+  background: #eef2ff !important;
+  border-color: #e0e7ff !important;
+}
+.lecture-notes-page [class*="text-indigo-400"] { color: #4f46e5 !important; }
+
+/* Status labels retain their semantic colours */
 .lecture-notes-page [class*="bg-amber-950"] {
   background: #fff7e8 !important;
   color: #8a5700 !important;
@@ -711,6 +742,8 @@ body {
 .lecture-notes-page [class*="bg-emerald-50"] { background: #ecfdf5 !important; }
 .lecture-notes-page [class*="text-emerald-700"] { color: #047857 !important; }
 .lecture-notes-page [class*="border-emerald-200"] { border-color: #a7f3d0 !important; }
+
+/* Inputs and secondary controls */
 .lecture-notes-page input {
   background: #ffffff !important;
   color: #171717 !important;
@@ -718,76 +751,12 @@ body {
 }
 .lecture-notes-page input::placeholder { color: #9299a5 !important; }
 .lecture-notes-page button:not(.notes-primary-action):hover,
-.lecture-notes-page a:hover {
-  border-color: #d1d5db;
-}
-.lecture-notes-page .hover\\:text-white:hover { color: #171717 !important; }
-.lecture-notes-page .hover\\:text-white:hover * { color: #171717 !important; }
+.lecture-notes-page a:hover { border-color: #d1d5db; }
+.lecture-notes-page .notes-primary-action:hover { background: #303030 !important; }
+
 @media (max-width: 640px) {
   .lecture-notes-page { padding-left: 1rem !important; padding-right: 1rem !important; }
-}
-
-
-/* Lecture notes layout repair: undo global workspace-sidebar rules inside the page grid */
-.lecture-notes-page aside {
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  flex: initial !important;
-}
-.lecture-notes-page aside > div {
-  gap: 0 !important;
-}
-.lecture-notes-page aside > div:last-child > div {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-.lecture-notes-page aside > div:last-child > div * {
-  color: inherit;
-}
-.lecture-notes-page aside > div:last-child .space-y-3 > div {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-.lecture-notes-page aside > div:last-child .space-y-3 > div + div {
-  border-top: 1px solid #eef0f3 !important;
-  padding-top: .65rem !important;
-}
-.lecture-notes-page aside > div:first-child,
-.lecture-notes-page aside > div:last-child {
-  width: 100% !important;
-  min-width: 0 !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 12px !important;
-  background: #ffffff !important;
-  box-shadow: none !important;
-}
-.lecture-notes-page section {
-  min-width: 0 !important;
-}
-.lecture-notes-page section > div,
-.lecture-notes-page section article {
-  min-width: 0;
-}
-.lecture-notes-page .grid {
-  min-width: 0;
-}
-.lecture-notes-page .truncate {
-  min-width: 0;
-}
-.lecture-notes-page .space-y-3 > div,
-.lecture-notes-page .space-y-2\.5 > div {
-  box-shadow: none !important;
+  .lecture-notes-page .grid { min-width: 0 !important; }
 }
 
 </style>
