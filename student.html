@@ -131,52 +131,61 @@
     
     
     
-    /* Student workspace follows the Professor workspace design tokens */
-    :root {
-      color-scheme:light;
-      --ink:#202733; --muted:#78818d; --line:#e7e9ed;
-      --paper:#fff; --soft:#f5f6f8; --navy:#263447;
-    }
-    html,body,#root{min-height:100%;background:#f7f8fa!important;color:var(--ink)!important;color-scheme:light!important}
+    
+    /* Student workspace visual direction: clean LMS with soft course-card colours */
+    :root{color-scheme:light;--student-ink:#172033;--student-muted:#718096;--student-line:#e2e7ef;--student-bg:#f3f6fb;--student-paper:#fff}
+    html,body,#root{min-height:100%;background:var(--student-bg)!important;color:var(--student-ink)!important;color-scheme:light!important}
     body{font-family:Inter,Arial,sans-serif!important}
-    #root aside,#root header{background:#fff!important;border-color:var(--line)!important}
-    #root main,#root section,#root article,#root aside,#root header{color:var(--ink)}
-    #root [class~="bg-slate-950"],#root [class~="bg-slate-900"],
-    #root [class~="bg-slate-800"],#root [class~="bg-slate-700"],
-    #root [class*="bg-slate-800/"],#root [class*="bg-slate-900/"]{background:#fff!important}
-    #root [class*="border-slate-"]{border-color:var(--line)!important}
-    #root [class~="text-white"],#root [class~="text-slate-100"],
-    #root [class~="text-slate-200"],#root [class~="text-slate-300"],
-    #root [class~="text-slate-400"],#root [class~="text-slate-500"],
-    #root [class~="text-slate-600"],#root [class~="text-slate-700"],
-    #root [class~="text-slate-800"],#root [class~="text-slate-900"]{color:var(--ink)!important}
-    /* Sidebar: inactive links stay quiet; selected link uses the professor's soft slate */
-    #root aside a,#root aside button{background:transparent!important;color:#626d7a!important;border:0!important}
-    #root aside a:hover,#root aside button:hover{background:var(--soft)!important;color:var(--navy)!important}
-    #root aside a[class*="bg-[#52677e]"],#root aside a[class*="bg-[#52677e]"] *{
-      background:#edf0f4!important;color:var(--navy)!important;font-weight:700
-    }
-    /* Main action buttons use professor navy; utility controls use white outlined buttons */
+    #root>div{background:var(--student-bg)!important}
+    #root aside{background:#fff!important;border-right:1px solid var(--student-line)!important}
+    #root header{background:#fff!important;border-bottom:1px solid var(--student-line)!important}
+    #root main{background:var(--student-bg)!important}
+    #root main>div.max-w-7xl:first-child{background:#fff!important;border:1px solid #d8dee8!important;border-radius:18px!important;box-shadow:0 8px 28px rgba(29,43,65,.035)!important}
+    #root main>div.max-w-7xl:nth-child(2){background:#f7f8fc!important;border:1px solid #3f4652!important;border-radius:18px!important;box-shadow:none!important}
+    #root [class*="border-slate-"]{border-color:var(--student-line)!important}
+    #root [class~="bg-slate-950"],#root [class~="bg-slate-900"],#root [class~="bg-slate-800"],
+    #root [class~="bg-slate-700"],#root [class*="bg-slate-800/"],#root [class*="bg-slate-900/"]{background:#fff!important}
+    #root [class~="text-white"],#root [class~="text-slate-100"],#root [class~="text-slate-200"],
+    #root [class~="text-slate-300"],#root [class~="text-slate-400"],#root [class~="text-slate-500"],
+    #root [class~="text-slate-600"],#root [class~="text-slate-700"],#root [class~="text-slate-800"],
+    #root [class~="text-slate-900"]{color:var(--student-ink)!important}
+    #root aside a,#root aside button{background:transparent!important;color:#526078!important;border:0!important;border-radius:9px!important}
+    #root aside a:hover,#root aside button:hover{background:#f2f4f8!important;color:#172033!important}
+    #root aside a[class*="bg-[#52677e]"],#root aside a[class*="bg-[#52677e]"] *{background:#eef1f7!important;color:#172033!important}
     #root a[class*="bg-[#52677e]"],#root button[class*="bg-[#52677e]"],
     #root a[class*="bg-[#40566f]"],#root button[class*="bg-[#40566f]"]{
-      background:var(--navy)!important;color:#fff!important;border:1px solid var(--navy)!important;
-      box-shadow:none!important
+      background:#52677e!important;color:#fff!important;border:1px solid #52677e!important;box-shadow:none!important
     }
     #root a[class*="bg-[#52677e]"] *,#root button[class*="bg-[#52677e]"] *,
     #root a[class*="bg-[#40566f]"] *,#root button[class*="bg-[#40566f]"] *{color:#fff!important}
-    #root a[class~="bg-slate-800"],#root button[class~="bg-slate-800"],
-    #root button[class*="border-slate-"]{
-      background:#fff!important;color:#394554!important;border:1px solid #dfe3e8!important
+    #root a[class~="bg-slate-800"],#root button[class~="bg-slate-800"],#root button[class*="border-slate-"]{
+      background:#fff!important;color:#364256!important;border:1px solid #dce2eb!important
     }
     #root a[class~="bg-slate-800"]:hover,#root button[class~="bg-slate-800"]:hover,
-    #root button[class*="border-slate-"]:hover{background:#f7f8fa!important;color:var(--navy)!important}
-    #root input,#root select,#root textarea{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important}
-    #root input::placeholder,#root textarea::placeholder{color:#8b939d!important}
-    #root [class*="text-[#52677e]"]{color:#52677e!important}
-    #root .shadow-md,#root .shadow-xl,#root .shadow-2xl{box-shadow:0 2px 8px rgba(32,39,51,.06)!important}
-    ::-webkit-scrollbar-track{background:#f7f8fa!important}
-    ::-webkit-scrollbar-thumb{background:#d5d9df!important;border-radius:999px}
-    ::-webkit-scrollbar-thumb:hover{background:#b9c0ca!important}
+    #root button[class*="border-slate-"]:hover{background:#f1f4f8!important;color:#172033!important}
+    #root input,#root select,#root textarea{background:#fff!important;color:#172033!important;border:1px solid #dce2eb!important}
+    #root input::placeholder,#root textarea::placeholder{color:#8a95a7!important}
+    /* Pastel course tiles like the supplied LMS reference */
+    #root article.group{background:#fff!important;border:1px solid #e2e6ed!important;border-radius:12px!important;box-shadow:0 3px 10px rgba(28,40,60,.045)!important}
+    #root article.group>div:nth-child(1)>div:nth-child(2){border:0!important}
+    #root article.group:nth-child(6n+1)>div:nth-child(1)>div:nth-child(2){background:#f8b5c4!important}
+    #root article.group:nth-child(6n+2)>div:nth-child(1)>div:nth-child(2){background:#b9b9f5!important}
+    #root article.group:nth-child(6n+3)>div:nth-child(1)>div:nth-child(2){background:#ffd0b2!important}
+    #root article.group:nth-child(6n+4)>div:nth-child(1)>div:nth-child(2){background:#e5b5f5!important}
+    #root article.group:nth-child(6n+5)>div:nth-child(1)>div:nth-child(2){background:#f4b7ed!important}
+    #root article.group:nth-child(6n)>div:nth-child(1)>div:nth-child(2){background:#a9f0c9!important}
+    #root article.group>div:nth-child(1)>div:nth-child(2) a{color:#172033!important;font-weight:750!important}
+    #root article.group>div:nth-child(2){background:transparent!important}
+    #root article.group>div:nth-child(2) span,#root article.group>div:nth-child(2) a{color:#536176!important}
+    #root article.group>div:nth-child(2) .bg-slate-700{background:rgba(255,255,255,.72)!important}
+    #root article.group>div:nth-child(1)>div:first-child span{background:rgba(255,255,255,.94)!important;color:#172033!important;border:1px solid #e5e7eb!important}
+    #root .donut-chart{background:conic-gradient(#f05b78 0deg 120deg,#35b8e9 120deg 360deg)!important}
+    #root .donut-chart>div{background:#fff!important}
+    #root section.pt-8>div.border{background:#fffaf1!important;border-color:#eee8dc!important}
+    #root .shadow-md,#root .shadow-xl,#root .shadow-2xl{box-shadow:0 3px 12px rgba(29,43,65,.05)!important}
+    ::-webkit-scrollbar-track{background:var(--student-bg)!important}
+    ::-webkit-scrollbar-thumb{background:#cbd3df!important;border-radius:999px}
+    ::-webkit-scrollbar-thumb:hover{background:#aeb9c9!important}
   </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
