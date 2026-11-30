@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IIT Hyderabad CET LMS - Scholera Academic Portal</title>
+  
+  <!-- Tailwind CSS v3 CDN with forms and container queries -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  
+  <!-- Google Fonts: Public Sans / Inter / Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  
+  <!-- Material Symbols Outlined (Exact required link) -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Public Sans"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            slate: { 50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617' },
+            brand: {
+              orange: '#52677e',
+              primary: '#52677e',
+              navy: '#0b1329',
+              dark: '#0f172a',
+              card: '#1e293b',
+              border: '#334155'
+            }
+          },
+          borderRadius: {
+            lg: '0.5rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom visual patterns for course banners */
+    .bg-pattern-yellow-dots {
+      background-color: #fef9c3;
+      background-image: radial-gradient(#93c5fd 2.5px, transparent 2.5px);
+      background-size: 20px 20px;
+    }
+    .dark .bg-pattern-yellow-dots {
+      background-color: #422006;
+      background-image: radial-gradient(#60a5fa 2px, transparent 2px);
+    }
+    
+    .bg-pattern-blue-gingham {
+      background-color: #dbeafe;
+      background-image: 
+        linear-gradient(rgba(147, 197, 253, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 197, 253, 0.4) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .dark .bg-pattern-blue-gingham {
+      background-color: #1e3a5f;
+      background-image: 
+        linear-gradient(rgba(147, 197, 253, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 197, 253, 0.15) 1px, transparent 1px);
+    }
+    
+    .bg-pattern-pink-grid {
+      background-color: #fce7f3;
+      background-image: 
+        linear-gradient(rgba(244, 114, 182, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 182, 0.45) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dark .bg-pattern-pink-grid {
+      background-color: #4c0519;
+      background-image: 
+        linear-gradient(rgba(244, 114, 182, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 182, 0.2) 1px, transparent 1px);
+    }
+
+    .bg-pattern-pink-dots {
+      background-color: #fdf2f8;
+      background-image: radial-gradient(#4a044e 2.5px, transparent 2.5px);
+      background-size: 16px 16px;
+    }
+    .dark .bg-pattern-pink-dots {
+      background-color: #3b0764;
+      background-image: radial-gradient(#f472b6 2px, transparent 2px);
+    }
+
+    .bg-pattern-stars {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    }
+    .dark .bg-pattern-stars {
+      background: linear-gradient(135deg, #2e1065 0%, #172554 100%);
+    }
+
+    .donut-chart {
+      background: conic-gradient(
+        #38bdf8 0deg 216deg,
+        #52677e 216deg 360deg
+      );
+      border-radius: 50%;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+
+  <!-- React 18, React Router v6.3.0, Babel Standalone -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#52677e]/30 selection:text-white">
+  <div id="root" class="min-h-screen flex flex-col"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // --- SHARED NAVIGATION SIDEBAR ---
+    function Sidebar({ currentPath }) {
+      return (
+        <aside className="w-[270px] bg-slate-900 border-r border-slate-800 shrink-0 hidden lg:flex flex-col justify-between py-6 px-4 select-none">
+          <div className="space-y-6">
+            {/* Institution Brand */}
+            <Link to="/" className="flex items-center gap-3 px-2 group">
+              <div className="w-11 h-11 rounded-full border-2 border-brand-orange/60 bg-slate-100 flex items-center justify-center shrink-0 p-1 group-hover:border-brand-orange transition">
+                <i className="fa-solid fa-graduation-cap text-[#52677e] text-lg"></i>
+              </div>
+              <div className="leading-tight">
+                <h2 className="text-[12px] font-bold text-white tracking-tight">IIT Hyderabad</h2>
+                <p className="text-[9.5px] text-slate-400 font-medium">भारतीय प्रौद्योगिकी संस्थान</p>
+                <p className="text-[9px] text-[#52677e] font-bold uppercase tracking-wider mt-0.5">CET Academic LMS</p>
+              </div>
+            </Link>
+
+            {/* Main Navigation */}
+            <div className="pt-2">
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Main Navigation</p>
+              <nav className="space-y-1">
+                <Link 
+                  to="/" 
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition ${
+                    currentPath === '/' 
+                      ? 'bg-[#52677e] text-white shadow-md shadow-[#52677e]/20 font-bold' 
+                      : 'text-slate-700 hover:bg-slate-800/80 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-shapes text-sm w-4"></i>
+                    <span>My Courses</span>
+                  </div>
+                  {currentPath === '/' && <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>}
+                </Link>
+
+                <Link 
+                  to="/course" 
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition ${
+                    currentPath === '/course' 
+                      ? 'bg-[#52677e] text-white shadow-md shadow-[#52677e]/20 font-bold' 
+                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-book-open-reader text-sm w-4"></i>
+                    <span>CDA 105 Course</span>
+                  </div>
+                  {currentPath === '/course' && <span className="w-2 h-2 rounded-full bg-white"></span>}
+                </Link>
+
+                <Link 
+                  to="/notes" 
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition ${
+                    currentPath === '/notes' 
+                      ? 'bg-[#52677e] text-white shadow-md shadow-[#52677e]/20 font-bold' 
+                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-file-lines text-sm w-4"></i>
+                    <span>Lecture Notes</span>
+                  </div>
+                  {currentPath === '/notes' && <span className="w-2 h-2 rounded-full bg-white"></span>}
+                </Link>
+
+                <Link 
+                  to="/announcements" 
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition ${
+                    currentPath === '/announcements' 
+                      ? 'bg-[#52677e] text-white shadow-md shadow-[#52677e]/20 font-bold' 
+                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-bullhorn text-sm w-4"></i>
+                    <span>Announcements</span>
+                  </div>
+                  {currentPath === '/announcements' && <span className="w-2 h-2 rounded-full bg-white"></span>}
+                </Link>
+                
+                <a href="#qa" onClick={(e) => { e.preventDefault(); alert("Interactive Q&A Forum module open for Autumn 24."); }} className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-400 hover:bg-slate-800/60 hover:text-slate-800 transition">
+                  <i className="fa-regular fa-comments text-sm w-4"></i>
+                  <span>Question & Answer</span>
+                </a>
+              </nav>
+            </div>
+
+            {/* Account & System */}
+            <div>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Account & System</p>
+              <nav className="space-y-1">
+                <a href="#notif" onClick={(e) => { e.preventDefault(); alert("All 2 notifications are up to date."); }} className="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+                  <i className="fa-regular fa-bell text-sm w-4"></i>
+                  <span>Notifications</span>
+                  <span className="ml-auto bg-[#52677e]/20 text-[#52677e] font-bold text-[10px] px-1.5 py-0.5 rounded">2</span>
+                </a>
+                <a href="#settings" onClick={(e) => { e.preventDefault(); alert("Profile and CET LMS Preferences panel."); }} className="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+                  <i className="fa-solid fa-gear text-sm w-4"></i>
+                  <span>Settings</span>
+                </a>
+                <button onClick={() => alert("Session logged out.")} className="w-full flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+                  <i className="fa-solid fa-arrow-right-from-bracket text-sm w-4"></i>
+                  <span>Log out</span>
+                </button>
+              </nav>
+            </div>
+          </div>
+
+          {/* Help Center Pill */}
+          <div className="px-1">
+            <div className="p-3 bg-slate-800/80 border border-slate-200/70 rounded-xl flex items-center justify-between">
+              <div className="flex items-center gap-2.5 text-xs text-slate-300 font-semibold">
+                <i className="fa-regular fa-circle-question text-[#52677e]"></i>
+                <span>Help Center</span>
+              </div>
+              <span className="text-[10px] bg-slate-200 text-slate-300 px-2 py-0.5 rounded font-mono">24/7</span>
+            </div>
+          </div>
+        </aside>
+      );
+    }
+
+    // --- SHARED HEADER ---
+    function Header({ searchVal, setSearchVal, onQuickFilter }) {
+      const [showDropdown, setShowDropdown] = useState(false);
+      return (
+        <header className="h-16 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-6 lg:px-8 shrink-0 z-20">
+          {/* Mobile view nav shortcuts */}
+          <div className="flex items-center gap-3 lg:hidden">
+            <Link to="/" className="w-9 h-9 rounded-lg bg-[#52677e] text-white flex items-center justify-center font-bold">
+              <i className="fa-solid fa-graduation-cap"></i>
+            </Link>
+          </div>
+
+          {/* Search Bar */}
+          <div className="relative w-full max-w-md hidden sm:block">
+            <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input 
+              value={searchVal || ''}
+              onChange={(e) => setSearchVal && setSearchVal(e.target.value)}
+              className="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 placeholder-slate-400 focus:outline-none focus:border-[#52677e] focus:ring-1 focus:ring-[#52677e] font-medium" 
+              placeholder="Search courses, modules, codes, or lecture notes..." 
+              type="text"
+            />
+            <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+              <kbd className="px-1.5 py-0.5 text-[9px] font-semibold text-slate-400 bg-slate-900 border border-slate-700 rounded shadow-xs">⌘K</kbd>
+            </div>
+          </div>
+
+          {/* Mobile Quick Links bar */}
+          <div className="flex lg:hidden items-center gap-2 text-xs">
+            <Link to="/" className="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white font-medium">Courses</Link>
+            <Link to="/course" className="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white font-medium">Structure</Link>
+            <Link to="/notes" className="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white font-medium">Notes</Link>
+            <Link to="/announcements" className="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white font-medium">Announce</Link>
+          </div>
+
+          {/* Right User Actions */}
+          <div className="flex items-center gap-5 ml-4">
+            <div className="relative cursor-pointer text-slate-400 hover:text-slate-200 transition" onClick={() => alert("Notification: Mid-Term Seating Schedule published.")}>
+              <i className="fa-regular fa-bell text-lg"></i>
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#52677e] rounded-full ring-2 ring-slate-900"></span>
+            </div>
+
+            <div className="relative">
+              <div 
+                className="flex items-center gap-3 cursor-pointer pl-1 py-1 rounded-lg hover:bg-slate-800/50 transition"
+                onClick={() => setShowDropdown(!showDropdown)}
+              >
+                <img 
+                  alt="Patel Vishwa" 
+                  className="w-8 h-8 rounded-full object-cover ring-2 ring-brand-orange/40" 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Kq2fatmJ1Q-gTrEnJLkqhWhm0JauuVte9Gam3Kn40JGYamzOP8Pe4MsP6qRXRtl_WRAMVmom8F-hKzGhRFwXkDIyB8VUy_l7Y-QPAUr8VMDdNoPtPr5ejvopCNqTrKn6mtv40jz9HwJZKgOC4TGwevn8hbnKLkz4I6FjwJNlOeLTm1pXouPk_Ucuuu3vnrg8j4CUssZMuzNONmLKKlr2JVnCc64ryULDzmZrXgjT"
+                />
+                <div className="hidden sm:block text-left leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-slate-200">Patel Vishwa</span>
+                    <i className="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+                  </div>
+                  <p className="text-[10px] text-slate-400 font-medium">B.Tech Student (CET)</p>
+                </div>
+              </div>
+
+              {showDropdown && (
+                <div className="absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-700 rounded-lg shadow-xl py-1 text-xs z-50">
+                  <div className="px-3 py-2 border-b border-slate-800">
+                    <p className="font-bold text-slate-200">Roll: 240108</p>
+                    <p className="text-[10px] text-slate-400">patel.vishwa@iith.ac.in</p>
+                  </div>
+                  <Link to="/" onClick={() => setShowDropdown(false)} className="block px-3 py-1.5 hover:bg-slate-800 text-slate-300">My Dashboard</Link>
+                  <Link to="/course" onClick={() => setShowDropdown(false)} className="block px-3 py-1.5 hover:bg-slate-800 text-slate-300">Active Course Page</Link>
+                  <button onClick={() => { setShowDropdown(false); alert("User tour reset."); }} className="w-full text-left px-3 py-1.5 hover:bg-slate-800 text-slate-300">Reset Tour</button>
+                  <button onClick={() => { setShowDropdown(false); alert("Logged out."); }} className="w-full text-left px-3 py-1.5 hover:bg-rose-50 text-rose-600 border-t border-slate-800">Log out</button>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    // --- SHARED FOOTER ---
+    function Footer() {
+      return (
+        <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 relative shrink-0 mt-auto">
+          <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col items-center justify-center text-center space-y-3">
+            <button 
+              onClick={() => alert("CET Helpdesk Ticket form opened. Priority response within 2 business hours.")}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition"
+            >
+              <i className="fa-regular fa-comment-dots text-sm text-[#52677e]"></i>
+              <span>Contact site support</span>
+            </button>
+            
+            <p className="text-xs text-slate-400">
+              You are logged in as <span className="font-bold text-slate-200">Patel Vishwa</span> (<a className="text-[#52677e] hover:underline" href="#logout" onClick={(e) => { e.preventDefault(); alert("Logged out."); }}>Log out</a>)
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-slate-500">
+              <a className="hover:text-slate-300 transition" href="#support" onClick={(e) => { e.preventDefault(); alert("IIT Hyderabad CET Contact: support@cet.iith.ac.in"); }}>Contact us</a>
+              <span>•</span>
+              <a className="hover:text-slate-300 transition" href="#follow" onClick={(e) => { e.preventDefault(); alert("Official CET Socials: @IITHyderabad"); }}>Follow us</a>
+              <span>•</span>
+              <a className="hover:text-slate-300 transition" href="#retention" onClick={(e) => { e.preventDefault(); alert("Data retained for 4 full academic years compliant with UGC."); }}>Data retention summary</a>
+              <span>•</span>
+              <a className="hover:text-slate-300 transition" href="#tour" onClick={(e) => { e.preventDefault(); alert("Tour reset."); }}>Reset user tour on this page</a>
+            </div>
+          </div>
+
+          <div className="bg-[#52677e] py-2 px-4 text-center text-xs font-semibold text-white tracking-wide">
+            This portal is powered by <span className="font-black">IIT Hyderabad CET LMS Engine</span>
+          </div>
+
+          <button 
+            onClick={() => alert("Quick Help Desk: Reach Teaching Assistant Sneha Roy or CET SysAdmin via Q&A.")}
+            className="fixed bottom-10 right-6 w-9 h-9 rounded-full bg-[#52677e] text-white flex items-center justify-center shadow-2xl hover:scale-105 transition z-50 text-sm font-bold border border-white/20" 
+            title="Help & FAQ"
+          >
+            ?
+          </button>
+        </footer>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 1: My Courses Catalog (Home / Catalog)
+    // ==========================================
+    function ScreenMyCourses() {
+      const [filterText, setFilterText] = useState("");
+      const [sortBy, setSortBy] = useState("last-accessed");
+      const navigate = useNavigate();
+
+      const courses = [
+        {
+          id: "cda105",
+          code: "BO CDA/ACS 105",
+          title: "Foundation of Data Analytics",
+          semester: "Semester - I",
+          progress: 68,
+          bannerClass: "bg-pattern-yellow-dots",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "fe207",
+          code: "BO CDA/ACS 207",
+          title: "Financial Economics",
+          semester: "Semester - III",
+          progress: 0,
+          bannerClass: "bg-pattern-blue-gingham",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "nm106",
+          code: "BO CDA 106",
+          title: "Numerical Methods for Data Science",
+          semester: "Semester - II",
+          progress: 0,
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBfXxWWg8DNlh-roMCcAvZh2LCjXkMrqZQP2wzsIS5nDjEjT5WUtzSh_OvH2q72Eipk5pXF4xwYTdUk8Sdr3JMH5bXLtYszegDayi4cqaGkYQJQPBnvunK9kaWgPGhma0ABO1yVv9djAPl8qHd8_D0TyExBUf8UXm-TfnywnD1iPDFr8ga9AYv4KKM9mSjsF1aFpC3YviagQne14PsPr74fIqSQ1EN6tWpvZlywkhMe",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "sds201",
+          code: "BO CDA 201",
+          title: "Statistics for Data Science",
+          semester: "Semester - II",
+          progress: 0,
+          bannerClass: "bg-pattern-pink-grid",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "doa203",
+          code: "BO CDA/ACS 203",
+          title: "Designs of Algorithms",
+          semester: "Semester - III",
+          progress: 0,
+          bannerClass: "bg-pattern-pink-dots",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "mlt205",
+          code: "BO CDA/ACS 205",
+          title: "Machine Learning Techniques",
+          semester: "Semester - III",
+          progress: 0,
+          bannerClass: "bg-pattern-stars",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "cda105-lab",
+          code: "BO CDA/ACS 105",
+          title: "Foundation of Data Analytics [Lab Portal]",
+          semester: "Semester - I",
+          progress: 68,
+          bannerClass: "bg-pattern-yellow-dots",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/notes"
+        },
+        {
+          id: "fe207-secB",
+          code: "BO CDA/ACS 207",
+          title: "Financial Economics [Section B]",
+          semester: "Semester - III",
+          progress: 0,
+          bannerClass: "bg-pattern-blue-gingham",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "nm106-rev",
+          code: "BO CDA 106",
+          title: "Numerical Methods for Data Science (Theory)",
+          semester: "Semester - II",
+          progress: 0,
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuD13_OX4XFyhZpCNqxT6WecxE9hA5VISyljX3t2f5-WxOMwmN6XD9rbYyNssGpRgfHbBmC49kl1sCRyGF5MbX8-zo-JRXULguWnB-sywTlEZJC4U6YS0Ncw4Wxxf-A6Dprf8iUrenJwfhdnAEg-LpXVXq9-q-9o1_BO3mwLRiK-BOwvSfUlrS4PqKN969kKduuUZdRgfrNTCxWZB5XjMXDvlCCZywotCXVKUenZcWsb",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "sds201-tut",
+          code: "BO CDA 201",
+          title: "Statistics for Data Science [Tutorial]",
+          semester: "Semester - II",
+          progress: 0,
+          bannerClass: "bg-pattern-pink-grid",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "doa203-hon",
+          code: "BO CDA/ACS 203",
+          title: "Designs of Algorithms [Problem Solving]",
+          semester: "Semester - III",
+          progress: 0,
+          bannerClass: "bg-pattern-pink-dots",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        },
+        {
+          id: "mlt205-prac",
+          code: "BO CDA/ACS 205",
+          title: "Machine Learning Techniques [Colab Series]",
+          semester: "Semester - III",
+          progress: 0,
+          bannerClass: "bg-pattern-stars",
+          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
+          link: "/course"
+        }
+      ];
+
+      const filteredCourses = courses.filter(c => 
+        c.title.toLowerCase().includes(filterText.toLowerCase()) || 
+        c.code.toLowerCase().includes(filterText.toLowerCase())
+      );
+
+      return (
+        <div className="flex-1 flex flex-col min-w-0">
+          <Header searchVal={filterText} setSearchVal={setFilterText} />
+
+          <main className="flex-1 p-5 md:p-8 bg-slate-950">
+            {/* Navigation Banner for Prototype Flow */}
+            <div className="max-w-7xl mx-auto mb-6 bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#52677e]"></span>
+                <span className="text-slate-300 font-semibold">Active Screen:</span>
+                <span className="text-white font-bold">1. My Courses Catalog</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-slate-400">Quick Jump:</span>
+                <Link to="/course" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">2. Course Structure</Link>
+                <Link to="/notes" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">3. Lecture Notes</Link>
+                <Link to="/announcements" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">4. Announcements</Link>
+              </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto bg-slate-900 rounded-2xl border border-slate-800 shadow-xl p-6 sm:p-8 space-y-8">
+              {/* Page Header */}
+              <div className="border-b border-slate-800 pb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">My courses</h1>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1 font-medium">Access your enrolled courses, learning paths, and examination materials.</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Link to="/course" className="inline-flex items-center gap-2 px-4 py-2 bg-[#52677e] hover:bg-[#40566f] text-white font-semibold text-xs rounded-lg transition shadow-md shadow-[#52677e]/20">
+                    <i className="fa-solid fa-play text-xs"></i>
+                    <span>Resume CDA 105</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Course Overview Section */}
+              <section>
+                <h2 className="text-base font-bold text-slate-200 mb-4">Course overview</h2>
+                
+                {/* Search & Filter Controls */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
+                  <div className="relative w-full max-w-sm">
+                    <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input 
+                      value={filterText}
+                      onChange={(e) => setFilterText(e.target.value)}
+                      className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-700 bg-slate-800/90 text-slate-100 focus:outline-none focus:border-[#52677e] placeholder-slate-400 font-medium" 
+                      placeholder="Search in your courses..." 
+                      type="text"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <button 
+                      onClick={() => setSortBy(sortBy === 'last-accessed' ? 'title' : 'last-accessed')}
+                      className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700/80 transition"
+                    >
+                      <span>Sort: {sortBy === 'last-accessed' ? 'Last accessed' : 'Alphabetical'}</span>
+                      <i className="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                    </button>
+                    <button 
+                      onClick={() => alert("Card grid layout active (12 items per page).")}
+                      className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700/80 transition"
+                    >
+                      <i className="fa-solid fa-grip text-xs text-[#52677e]"></i>
+                      <span>Card view</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 3x4 Grid of Courses */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredCourses.map((c, i) => (
+                    <article 
+                      key={i} 
+                      className="bg-slate-800/80 rounded-xl overflow-hidden border border-slate-700 hover:border-slate-300 hover:shadow-lg transition flex flex-col justify-between group"
+                    >
+                      <div>
+                        {/* Course Graphic Banner */}
+                        <div className={`h-32 relative overflow-hidden border-b border-slate-700 ${c.bannerClass || 'bg-slate-800'}`}>
+                          {c.img && (
+                            <img alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" src={c.img} />
+                          )}
+                          <span className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-sm text-[10px] font-bold text-slate-200 px-2 py-0.5 rounded border border-slate-700 shadow-xs">
+                            {c.semester}
+                          </span>
+                        </div>
+
+                        {/* Title and Module Link */}
+                        <div className="p-4 border-b border-slate-700/60">
+                          <Link 
+                            to={c.link}
+                            className="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-[#52677e] transition line-clamp-2 leading-snug"
+                          >
+                            {c.code} {c.title}
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Card Footer / Progress Bar */}
+                      <div className="p-4 bg-slate-900/60">
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
+                          <span>{c.progress}% complete</span>
+                          <Link to={c.link} className="text-[#52677e] hover:underline font-bold text-[11px]">Open &rarr;</Link>
+                        </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                            <div 
+                              className={`h-2 rounded-full ${c.progress > 0 ? 'bg-emerald-500' : 'bg-slate-300'}`} 
+                              style={{ width: `${c.progress}%` }}
+                            ></div>
+                          </div>
+                          <button 
+                            onClick={() => alert(`Course options for ${c.code}`)}
+                            className="text-slate-400 hover:text-slate-200 p-1"
+                          >
+                            <i className="fa-solid fa-ellipsis-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {/* Pagination */}
+                <div className="flex items-center justify-between mt-8 pt-4 border-t border-slate-800 text-xs font-semibold text-slate-400">
+                  <div className="flex items-center gap-2">
+                    <span>Show</span>
+                    <button className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-300">
+                      <span>12</span>
+                      <i className="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+                    </button>
+                    <span>courses</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button className="w-8 h-8 rounded-lg border border-slate-700 bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-700 transition">
+                      <i className="fa-solid fa-chevron-left text-[11px]"></i>
+                    </button>
+                    <span className="px-2 text-slate-300 font-bold">1</span>
+                    <button className="w-8 h-8 rounded-lg border border-slate-700 bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-700 transition">
+                      <i className="fa-solid fa-chevron-right text-[11px]"></i>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              {/* Analytic Widgets Section */}
+              <section className="pt-8 border-t border-slate-800">
+                <div className="mb-5">
+                  <h2 className="text-lg font-bold text-white">Analytic Widgets</h2>
+                  <div className="flex items-center gap-2 text-[#52677e] font-bold text-xs mt-1">
+                    <i className="fa-solid fa-graduation-cap"></i>
+                    <span>Courses, so far as enrolled student (Autumn '24)</span>
+                  </div>
+                </div>
+
+                <div className="border border-slate-800 rounded-xl p-6 sm:p-8 bg-slate-800/40 relative">
+                  <div className="flex items-center gap-6 mb-8 text-xs font-bold text-slate-300">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3.5 h-3.5 rounded bg-[#52677e]"></span>
+                      <span>Active (Term Enrolled)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-3.5 h-3.5 rounded bg-sky-400"></span>
+                      <span>Completed / In-Active</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    {/* Donut Chart */}
+                    <div className="lg:col-span-4 flex items-center justify-center py-2">
+                      <div className="relative w-40 h-40 donut-chart flex items-center justify-center shadow-lg">
+                        <div className="w-24 h-24 bg-slate-900 rounded-full flex flex-col items-center justify-center shadow-inner">
+                          <span className="text-3xl font-extrabold text-white leading-none">12</span>
+                          <span className="text-[9px] font-bold text-slate-400 tracking-wider mt-1">TOTAL</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Scale Chart */}
+                    <div className="lg:col-span-8 space-y-4 pr-2">
+                      <div className="flex justify-end">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                          <span className="w-3 h-3 rounded bg-emerald-500"></span>
+                          <span>92% Attendance Track</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <span className="text-xs font-bold text-slate-300 w-14 shrink-0">Active</span>
+                        <div className="flex-1 bg-slate-800 rounded-full h-3 overflow-hidden border border-slate-700">
+                          <div className="bg-[#52677e] h-3 rounded-full w-[90%]"></div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between pl-16 pr-1 text-[11px] font-semibold text-slate-500 font-mono">
+                        <span>0</span>
+                        <span>2</span>
+                        <span>4</span>
+                        <span>6</span>
+                        <span>8</span>
+                        <span>10</span>
+                        <span>12</span>
+                        <span>14</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 2: BO CDA/ACS 105 Course Detail / Structure
+    // ==========================================
+    function ScreenCourseDetail() {
+      const [collapsedSections, setCollapsedSections] = useState({});
+      const [showSubmitModal, setShowSubmitModal] = useState(false);
+      const [activeTab, setActiveTab] = useState("course");
+      const [searchQuery, setSearchQuery] = useState("");
+
+      const toggleSection = (sec) => {
+        setCollapsedSections(prev => ({ ...prev, [sec]: !prev[sec] }));
+      };
+
+      return (
+        <div className="flex-1 flex flex-col min-w-0">
+          <Header searchVal={searchQuery} setSearchVal={setSearchQuery} />
+
+          <main className="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 bg-slate-950 flex-1">
+            {/* Quick Prototype Navigation Switcher */}
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#52677e]"></span>
+                <span className="text-slate-300 font-semibold">Active Screen:</span>
+                <span className="text-white font-bold">2. Course Structure (BO CDA/ACS 105)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Link to="/" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">Catalog</Link>
+                <Link to="/notes" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">Lecture Notes</Link>
+                <Link to="/announcements" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">Announcements</Link>
+              </div>
+            </div>
+
+            {/* Outer Frame */}
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl p-6 sm:p-8 space-y-6">
+              {/* Breadcrumbs */}
+              <nav className="flex items-center space-x-2 text-xs text-slate-400 font-medium">
+                <Link to="/" className="hover:text-slate-200">Home</Link>
+                <span>›</span>
+                <Link to="/" className="hover:text-slate-200">My courses</Link>
+                <span>›</span>
+                <span className="text-[#52677e] font-bold">BO CDA/ACS 105 Foundation of Data Analytics</span>
+              </nav>
+
+              {/* Course Title and Metadata */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    BO CDA/ACS 105 Foundation of Data Analytics
+                  </h1>
+                  <p className="text-xs text-slate-400 mt-1">Instructor: Prof. Soumya Sen • Autumn 2024–25 • Center for Educational Technology</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Link to="/announcements" className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5">
+                    <i className="fa-solid fa-bullhorn text-[#52677e]"></i>
+                    <span>Announcements (2)</span>
+                  </Link>
+                  <Link to="/notes" className="px-3 py-1.5 bg-[#52677e] hover:bg-[#40566f] text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 shadow-md shadow-[#52677e]/20">
+                    <i className="fa-solid fa-file-pdf"></i>
+                    <span>Notes Repository</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Tabs */}
+              <div className="border-b border-slate-800 flex space-x-6 text-xs font-medium">
+                <button 
+                  onClick={() => setActiveTab("course")}
+                  className={`pb-3 border-b-2 font-semibold transition ${
+                    activeTab === 'course' ? 'text-[#52677e] border-[#52677e]' : 'text-slate-400 border-transparent hover:text-slate-200'
+                  }`}
+                >
+                  Course Structure
+                </button>
+                <button 
+                  onClick={() => setActiveTab("participants")}
+                  className={`pb-3 border-b-2 font-medium transition ${
+                    activeTab === 'participants' ? 'text-[#52677e] border-[#52677e]' : 'text-slate-400 border-transparent hover:text-slate-200'
+                  }`}
+                >
+                  Participants (64)
+                </button>
+                <button 
+                  onClick={() => setActiveTab("grades")}
+                  className={`pb-3 border-b-2 font-medium transition ${
+                    activeTab === 'grades' ? 'text-[#52677e] border-[#52677e]' : 'text-slate-400 border-transparent hover:text-slate-200'
+                  }`}
+                >
+                  Grades (Cumulative: A-)
+                </button>
+                <button 
+                  onClick={() => setActiveTab("competencies")}
+                  className={`pb-3 border-b-2 font-medium transition ${
+                    activeTab === 'competencies' ? 'text-[#52677e] border-[#52677e]' : 'text-slate-400 border-transparent hover:text-slate-200'
+                  }`}
+                >
+                  Competencies
+                </button>
+              </div>
+
+              {/* Main Content Split */}
+              <div className="grid grid-cols-12 gap-6 items-start">
+                {/* Course Index Sidebar Tree */}
+                <div className="col-span-12 lg:col-span-3 border border-slate-800 rounded-xl p-4 bg-slate-800/40">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">COURSE INDEX</span>
+                    <button onClick={() => alert("Index docked.")} className="text-slate-400 hover:text-slate-200">
+                      <i className="fa-solid fa-compress text-xs"></i>
+                    </button>
+                  </div>
+
+                  <div className="space-y-2.5 text-xs">
+                    <div>
+                      <Link to="/announcements" className="flex items-center justify-between p-1.5 rounded hover:bg-slate-800 text-slate-300 font-medium">
+                        <span className="flex items-center gap-2">
+                          <i className="fa-solid fa-bullhorn text-[#52677e] text-xs"></i>
+                          <span>Announcements</span>
+                        </span>
+                        <span className="text-[10px] bg-[#52677e]/20 text-[#52677e] px-1.5 rounded font-bold">1</span>
+                      </Link>
+                    </div>
+
+                    <div>
+                      <div className="font-semibold text-slate-200 py-1 flex items-center justify-between">
+                        <span className="flex items-center gap-2">
+                          <i className="fa-solid fa-book text-xs text-slate-400"></i>
+                          <span>Syllabus & Info</span>
+                        </span>
+                      </div>
+                      <div className="pl-4 mt-1">
+                        <div className="bg-[#52677e] text-white rounded px-2.5 py-1 text-[11px] font-medium">
+                          BO CDA 105 Overview
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="font-medium text-slate-300 py-1 flex items-center justify-between">
+                        <span className="flex items-center gap-2">
+                          <i className="fa-solid fa-pen-ruler text-xs text-slate-400"></i>
+                          <span>Assessments</span>
+                        </span>
+                        <span className="text-[10px] text-slate-500">8 Items</span>
+                      </div>
+                      <div className="pl-4 space-y-1.5 mt-1 text-slate-400 text-[11px]">
+                        <div className="flex items-center justify-between text-emerald-700">
+                          <span>Assignment - 1</span>
+                          <i className="fa-solid fa-check text-[10px]"></i>
+                        </div>
+                        <div className="flex items-center justify-between text-emerald-700">
+                          <span>Quiz - I</span>
+                          <i className="fa-solid fa-check text-[10px]"></i>
+                        </div>
+                        <div className="flex items-center justify-between text-emerald-700">
+                          <span>Assignment - 2</span>
+                          <i className="fa-solid fa-check text-[10px]"></i>
+                        </div>
+                        <div className="flex items-center justify-between text-[#52677e] font-bold">
+                          <span>Assignment 3 (Due Soon)</span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#52677e]"></span>
+                        </div>
+                        <div className="text-slate-500">Quiz - II (Nov 10)</div>
+                        <div className="text-slate-500">Assignment 4</div>
+                        <div className="truncate text-purple-400">End Semester Exam...</div>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-800">
+                      <Link to="/notes" className="flex items-center gap-2 text-slate-300 hover:text-white py-1">
+                        <i className="fa-solid fa-folder-open text-[#52677e]"></i>
+                        <span>Lecture Notes (6)</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Main Course Structure Body */}
+                <div className="col-span-12 lg:col-span-9 border border-slate-800 rounded-xl p-6 bg-slate-900 space-y-7">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">COURSE STRUCTURE</span>
+                    <button 
+                      onClick={() => setCollapsedSections(prev => ({ info: !prev.info, syll: !prev.syll, assess: !prev.assess, lec: !prev.lec }))}
+                      className="text-xs font-semibold text-[#52677e] hover:underline"
+                    >
+                      Toggle all
+                    </button>
+                  </div>
+
+                  {/* Section 1: Course Information & Announcements */}
+                  {!collapsedSections.info && (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between cursor-pointer" onClick={() => toggleSection('info')}>
+                        <div className="flex items-center space-x-2 font-bold text-slate-200 text-sm">
+                          <i className="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                          <span>Course Information</span>
+                        </div>
+                        <span className="text-xs text-slate-500 font-medium">1 activity</span>
+                      </div>
+
+                      <div className="border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-800/40 hover:border-slate-700 transition">
+                        <div className="flex items-center space-x-3.5">
+                          <div className="w-9 h-9 rounded-lg bg-[#52677e] flex items-center justify-center text-white shrink-0 shadow-md">
+                            <i className="fa-solid fa-bullhorn text-sm"></i>
+                          </div>
+                          <div>
+                            <h4 className="text-xs font-bold text-white">Course Announcements Channel</h4>
+                            <p className="text-[11px] text-slate-400">Official instructor notices, midterm venue seating & lab instructions</p>
+                          </div>
+                        </div>
+                        <Link to="/announcements" className="text-xs font-semibold text-[#52677e] hover:text-white flex items-center space-x-1">
+                          <span>View announcements</span>
+                          <span>&rarr;</span>
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Section 2: Course Syllabus */}
+                  {!collapsedSections.syll && (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between cursor-pointer" onClick={() => toggleSection('syll')}>
+                        <div className="flex items-center space-x-2 font-bold text-slate-200 text-sm">
+                          <i className="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                          <span>Course Syllabus & Academic Regulations</span>
+                        </div>
+                        <span className="text-xs text-slate-500 font-medium">1 file (PDF)</span>
+                      </div>
+
+                      <div className="border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-800/40 hover:border-slate-700 transition">
+                        <div className="flex items-center space-x-3.5">
+                          <div className="w-9 h-9 rounded-lg bg-slate-800 text-white flex items-center justify-center shrink-0 border border-slate-700">
+                            <i className="fa-solid fa-file-pdf text-rose-500 text-sm"></i>
+                          </div>
+                          <div>
+                            <h4 className="text-xs font-bold text-white">Syllabus: BO CDA 105</h4>
+                            <p className="text-[11px] text-slate-400">Comprehensive course schedule, weightages (Quizzes 20%, Midterm 30%, Endterm 50%)</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <button onClick={() => alert("Previewing PDF Syllabus for BO CDA 105...")} className="px-3 py-1.5 text-xs font-medium text-slate-300 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 transition">
+                            Preview
+                          </button>
+                          <button onClick={() => alert("Downloading Syllabus_CDA105.pdf")} className="px-3 py-1.5 text-xs font-medium text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] transition">
+                            Download
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Section 3: Assessments */}
+                  {!collapsedSections.assess && (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between cursor-pointer" onClick={() => toggleSection('assess')}>
+                        <div className="flex items-center space-x-2 font-bold text-slate-200 text-sm">
+                          <i className="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                          <span>Assessments: Assignments / Quizzes / Examinations</span>
+                        </div>
+                        <span className="text-[11px] font-bold text-[#52677e] bg-[#52677e]/10 px-2.5 py-0.5 rounded-full border border-[#52677e]/30">8 Items</span>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {/* Assignment 1 */}
+                        <div className="border border-slate-800 rounded-xl p-3.5 flex items-center justify-between bg-slate-800/30 hover:border-slate-700 transition">
+                          <div className="flex items-center space-x-3.5">
+                            <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200">
+                              <i className="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <span className="text-xs font-bold text-white">Assignment - 1</span>
+                                <span className="text-[9px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">GRADED: 95/100</span>
+                              </div>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Exploratory Data Analysis with Pandas & Seaborn</p>
+                            </div>
+                          </div>
+                          <span className="text-xs font-semibold text-slate-400 hover:text-white cursor-pointer" onClick={() => alert("Submission: Score 95/100. Excellent visual representations.")}>View submission</span>
+                        </div>
+
+                        {/* Quiz 1 */}
+                        <div className="border border-slate-800 rounded-xl p-3.5 flex items-center justify-between bg-slate-800/30 hover:border-slate-700 transition">
+                          <div className="flex items-center space-x-3.5">
+                            <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200">
+                              <i className="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <span className="text-xs font-bold text-white">Quiz - I</span>
+                                <span className="text-[9px] font-bold bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">COMPLETED</span>
+                              </div>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Probability Distributions and Random Variables</p>
+                            </div>
+                          </div>
+                          <span className="text-xs font-semibold text-emerald-700">Score: 18/20</span>
+                        </div>
+
+                        {/* Assignment 2 */}
+                        <div className="border border-slate-800 rounded-xl p-3.5 flex items-center justify-between bg-slate-800/30 hover:border-slate-700 transition">
+                          <div className="flex items-center space-x-3.5">
+                            <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200">
+                              <i className="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <span className="text-xs font-bold text-white">Assignment - 2</span>
+                                <span className="text-[9px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">GRADED: 92/100</span>
+                              </div>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Hypothesis Testing, ANOVA, and Sampling Frameworks</p>
+                            </div>
+                          </div>
+                          <span className="text-xs font-semibold text-slate-400 hover:text-white cursor-pointer" onClick={() => alert("Submission: Score 92/100. Strong theoretical derivation.")}>View submission</span>
+                        </div>
+
+                        {/* Assignment 3 - ACTIVE DUE SOON */}
+                        <div className="border-2 border-[#52677e] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#52677e]/5 shadow-md">
+                          <div className="flex items-start space-x-3.5">
+                            <div className="w-8 h-8 rounded-lg bg-[#52677e] text-white flex items-center justify-center shrink-0 mt-0.5">
+                              <i className="fa-solid fa-upload text-xs"></i>
+                            </div>
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <span className="text-xs font-bold text-white">Assignment 3</span>
+                                <span className="text-[9px] font-bold bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-800">DUE SOON</span>
+                              </div>
+                              <p className="text-[11px] text-slate-300 mt-0.5">Multivariate Linear & Logistic Regression models</p>
+                              <p className="text-[11px] font-semibold text-[#52677e] mt-1">Deadline: Sunday, 27 October 2024, 11:59 PM (IST)</p>
+                            </div>
+                          </div>
+                          <button 
+                            onClick={() => setShowSubmitModal(true)}
+                            className="px-4 py-2 text-xs font-bold text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] shadow-md shadow-[#52677e]/20 transition shrink-0"
+                          >
+                            Submit Assignment
+                          </button>
+                        </div>
+
+                        {/* Quiz 2 */}
+                        <div className="border border-slate-800 rounded-xl p-3.5 flex items-center justify-between bg-slate-800/30 hover:border-slate-700 transition">
+                          <div className="flex items-center space-x-3.5">
+                            <div className="w-7 h-7 rounded-full bg-amber-950/40 text-amber-400 flex items-center justify-center shrink-0 border border-amber-800">
+                              <i className="fa-regular fa-clock text-xs"></i>
+                            </div>
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <span className="text-xs font-bold text-white">Quiz - II</span>
+                                <span className="text-[9px] font-bold bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-800">UPCOMING</span>
+                              </div>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Machine Learning Algorithms and Model Evaluation Metrics</p>
+                            </div>
+                          </div>
+                          <span className="text-xs font-medium text-slate-400">Nov 10, 2024</span>
+                        </div>
+
+                        {/* End Semester Exam */}
+                        <div className="border border-slate-800 rounded-xl p-3.5 flex items-center justify-between bg-slate-800/30 hover:border-slate-700 transition">
+                          <div className="flex items-center space-x-3.5">
+                            <div className="w-7 h-7 rounded-full bg-purple-950/60 text-purple-400 flex items-center justify-center shrink-0 border border-purple-800">
+                              <i className="fa-solid fa-graduation-cap text-xs"></i>
+                            </div>
+                            <div>
+                              <div className="flex items-center space-x-2">
+                                <span className="text-xs font-bold text-white">End Semester Examination</span>
+                                <span className="text-[9px] font-bold bg-purple-950 text-slate-600 px-1.5 py-0.5 rounded border border-purple-800">FINAL THEORY</span>
+                              </div>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Theory Final Examination Portal & Question Paper</p>
+                            </div>
+                          </div>
+                          <span className="text-xs font-medium text-slate-400">Dec 02, 2024</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Section 4: Virtual Lecture Room */}
+                  {!collapsedSections.lec && (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between cursor-pointer" onClick={() => toggleSection('lec')}>
+                        <div className="flex items-center space-x-2 font-bold text-slate-200 text-sm">
+                          <i className="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                          <span>Lectures: Lecture Room and Recordings</span>
+                        </div>
+                        <span className="text-xs text-slate-500 font-medium">2 links</span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="border border-slate-800 rounded-xl p-4 flex flex-col justify-between bg-slate-800/30 hover:border-slate-700 transition">
+                          <div>
+                            <div className="w-8 h-8 rounded-lg bg-slate-800 text-[#52677e] flex items-center justify-center mb-3">
+                              <i className="fa-solid fa-video text-sm"></i>
+                            </div>
+                            <h4 className="text-xs font-bold text-white leading-tight">Virtual Lecture Hall (CET Cloud)</h4>
+                            <p className="text-[10px] text-slate-400 mt-1 leading-snug">Every Tuesday & Thursday (11:30 AM - 1:00 PM IST)</p>
+                          </div>
+                          <div className="pt-4 mt-2">
+                            <button onClick={() => alert("Connecting to BigBlueButton virtual class server...")} className="text-xs font-semibold text-[#52677e] hover:underline flex items-center space-x-1">
+                              <span>Join Virtual Lecture Room</span>
+                              <span>&rarr;</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="border border-slate-800 rounded-xl p-4 flex flex-col justify-between bg-slate-800/30 hover:border-slate-700 transition">
+                          <div>
+                            <div className="w-8 h-8 rounded-lg bg-slate-800 text-sky-400 flex items-center justify-center mb-3">
+                              <i className="fa-solid fa-compact-disc text-sm"></i>
+                            </div>
+                            <h4 className="text-xs font-bold text-white leading-tight">Lecture Recordings Archive</h4>
+                            <p className="text-[10px] text-slate-400 mt-1 leading-snug">Stream past class recordings, lecture transcripts & slides</p>
+                          </div>
+                          <div className="pt-4 mt-2">
+                            <Link to="/notes" className="text-xs font-semibold text-sky-400 hover:underline flex items-center space-x-1">
+                              <span>Browse 22 recordings & notes</span>
+                              <span>&rarr;</span>
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Submission Modal for Assignment 3 */}
+            {showSubmitModal && (
+              <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <i className="fa-solid fa-cloud-arrow-up text-[#52677e]"></i>
+                      Submit Assignment 3 — CDA 105
+                    </h3>
+                    <button onClick={() => setShowSubmitModal(false)} className="text-slate-400 hover:text-white">
+                      <i className="fa-solid fa-xmark text-base"></i>
+                    </button>
+                  </div>
+                  <p className="text-xs text-slate-400">
+                    Upload your finalized Jupyter Notebook (<code className="text-[#52677e]">.ipynb</code>) and comprehensive report PDF. Maximum upload size: 25MB.
+                  </p>
+                  
+                  <div className="border-2 border-dashed border-slate-700 rounded-xl p-6 text-center bg-slate-800/50 hover:border-[#52677e] transition cursor-pointer">
+                    <i className="fa-solid fa-file-arrow-up text-3xl text-slate-400 mb-2"></i>
+                    <p className="text-xs font-semibold text-slate-200">Drag & drop your files here, or <span className="text-[#52677e]">Browse</span></p>
+                    <p className="text-[10px] text-slate-500 mt-1">Accepts: .ipynb, .pdf, .zip (Max 25MB)</p>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs text-slate-400 pt-2">
+                    <span>Due: Oct 27, 2024 (11:59 PM)</span>
+                    <div className="flex items-center gap-2">
+                      <button onClick={() => setShowSubmitModal(false)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+                        Cancel
+                      </button>
+                      <button onClick={() => { setShowSubmitModal(false); alert("Assignment 3 submitted successfully! Receipt timestamp generated."); }} className="px-4 py-1.5 rounded-lg bg-[#52677e] hover:bg-[#40566f] text-white font-bold">
+                        Confirm Submission
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 3: Lecture Notes Repository
+    // ==========================================
+    function ScreenLectureNotes() {
+      const [searchTerm, setSearchTerm] = useState("");
+      const [filterLecture, setFilterLecture] = useState("all");
+
+      const notesData = [
+        {
+          id: "L01",
+          code: "L01",
+          title: "Lecture 01 — Introduction to Data Analytics",
+          subtitle: "Course Orientation & Analytics Landscape",
+          filename: "L01_Course_Orientation_&_Analytics_Landscape.pdf",
+          size: "4.2 MB",
+          updated: "Aug 12, 2024",
+          badge: "Completed",
+          badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          type: "PDF Slides"
+        },
+        {
+          id: "L02",
+          code: "L02",
+          title: "Lecture 02 — Data Types and Variables",
+          subtitle: "Discrete, Continuous, Nominal & Ordinal Scaling",
+          filename: "L02_Data_Types_Taxonomy_Measurement.pdf",
+          size: "3.8 MB",
+          updated: "Aug 19, 2024",
+          badge: "Reviewed",
+          badgeColor: "bg-slate-800 text-slate-300 border-slate-700",
+          type: "PDF Slides"
+        },
+        {
+          id: "L03",
+          code: "L03",
+          title: "Lecture 03 — Data Collection & Ingestion",
+          subtitle: "REST APIs, Web Scraping with BeautifulSoup & SQL Dumps",
+          filename: "L03_ETL_Data_Ingestion_Pipelines.pdf",
+          size: "5.1 MB",
+          updated: "Aug 26, 2024",
+          badge: "Reviewed",
+          badgeColor: "bg-slate-800 text-slate-300 border-slate-700",
+          type: "PDF Slides"
+        },
+        {
+          id: "L04",
+          code: "L04",
+          title: "Lecture 04 — Data Preprocessing",
+          subtitle: "Missing Data Imputation, Outlier Handling, Robust Scaler",
+          filename: "L04_Data_Preprocessing_Standardization.pdf",
+          size: "6.0 MB",
+          updated: "Oct 21, 2024",
+          badge: "Mid-term Scope",
+          badgeColor: "bg-amber-950 text-amber-300 border-amber-800",
+          type: "PDF Slides"
+        },
+        {
+          id: "L05",
+          code: "L05",
+          title: "Lecture 05 — Exploratory Data Analysis",
+          subtitle: "Pandas Profiling, Sweetviz & Correlation Matrices",
+          filename: "L05_EDA_Pandas_Profiling_Walkthrough.ipynb",
+          size: "3.2 MB",
+          updated: "Oct 24, 2024",
+          badge: "Active Lab Unit",
+          badgeColor: "bg-[#52677e]/20 text-[#52677e] border-[#52677e]/30",
+          type: "Jupyter Colab"
+        },
+        {
+          id: "L06",
+          code: "L06",
+          title: "Lecture 06 — Data Visualisation",
+          subtitle: "Advanced Seaborn FacetGrids, Heatmaps & Matplotlib Custom Styles",
+          filename: "L06_Advanced_Data_Visualisation_Seaborn_Matplotlib.pdf",
+          size: "8.4 MB",
+          updated: "Yesterday, 4:15 PM",
+          badge: "Latest Upload",
+          badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          type: "PDF Slides",
+          highlight: true
+        }
+      ];
+
+      const filteredNotes = notesData.filter(item => {
+        const matchesLecture = filterLecture === 'all' || item.code === filterLecture;
+        const matchesQuery = item.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                             item.filename.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                             item.subtitle.toLowerCase().includes(searchTerm.toLowerCase());
+        return matchesLecture && matchesQuery;
+      });
+
+      return (
+        <div className="flex-1 flex flex-col min-w-0">
+          <Header searchVal={searchTerm} setSearchVal={setSearchTerm} />
+
+          <main className="w-full flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6 bg-slate-950">
+            {/* Navigation Header */}
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#52677e]"></span>
+                <span className="text-slate-300 font-semibold">Active Screen:</span>
+                <span className="text-white font-bold">3. Lecture Notes Repository</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Link to="/" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">1. My Courses</Link>
+                <Link to="/course" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">2. Course Detail</Link>
+                <Link to="/announcements" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">4. Announcements</Link>
+              </div>
+            </div>
+
+            {/* Breadcrumb Navigation */}
+            <nav aria-label="Breadcrumb" className="flex items-center text-xs font-normal text-slate-400 space-x-2">
+              <Link to="/" className="hover:text-slate-200 hover:underline">Home</Link>
+              <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
+              <Link to="/" className="hover:text-slate-200 hover:underline">My courses</Link>
+              <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
+              <Link to="/course" className="hover:text-slate-200 hover:underline">BO CDA/ACS 105</Link>
+              <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
+              <span className="text-[#52677e] font-semibold">Lecture Notes</span>
+            </nav>
+
+            {/* Header Top Bar */}
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+              <div>
+                <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-white leading-snug">
+                  BO CDA/ACS 105 Foundation of Data Analytics
+                </h1>
+                <div className="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-400 font-medium">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
+                    <i className="fa-regular fa-calendar text-[#52677e]"></i>
+                    Autumn Semester 2024–25
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
+                    <i className="fa-solid fa-award text-amber-400"></i>
+                    Credits: 4.0
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
+                    <i className="fa-solid fa-user-tie text-slate-400"></i>
+                    Prof. Soumya Sen (Dept. of AI & Data Science)
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-shrink-0">
+                <button 
+                  onClick={() => alert("Lecture notes synchronized with your local browser offline cache.")}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-200 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800 transition shadow-sm"
+                >
+                  <i className="fa-solid fa-arrows-rotate text-[#52677e]"></i>
+                  Sync Offline
+                </button>
+                <button 
+                  onClick={() => alert("Preparing master bundle: CDA105_All_Lecture_Notes_Autumn24.zip (24.3 MB)...")}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-[#52677e] hover:bg-[#40566f] rounded-lg transition shadow-md shadow-[#52677e]/20"
+                >
+                  <i className="fa-solid fa-file-zipper"></i>
+                  Download All Notes (.zip)
+                </button>
+              </div>
+            </div>
+
+            {/* Navigation Tabs */}
+            <div className="flex items-center gap-2 border-b border-slate-800 mt-4 overflow-x-auto">
+              <Link to="/course" className="px-3.5 py-2 text-xs font-medium text-slate-400 hover:text-white rounded-t-md">Course Structure</Link>
+              <Link to="/course" className="px-3.5 py-2 text-xs font-medium text-slate-400 hover:text-white rounded-t-md">Participants</Link>
+              <Link to="/course" className="px-3.5 py-2 text-xs font-medium text-slate-400 hover:text-white rounded-t-md">Grades</Link>
+              <Link to="/announcements" className="px-3.5 py-2 text-xs font-medium text-slate-400 hover:text-white rounded-t-md">Announcements</Link>
+              <span className="px-3.5 py-2 text-xs font-bold text-[#52677e] bg-slate-900 border-b-2 border-[#52677e] rounded-t-md">Lecture Notes Repository</span>
+            </div>
+
+            {/* Main Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Column: Index & Repository Metrics */}
+              <aside className="lg:col-span-3 space-y-6">
+                <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                    <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">COURSE INDEX</span>
+                    <span className="text-[11px] font-semibold bg-slate-800 text-[#52677e] px-2 py-0.5 rounded-full">6 Files</span>
+                  </div>
+                  
+                  <div className="mt-3 space-y-1">
+                    <button 
+                      onClick={() => setFilterLecture('all')}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs rounded-lg text-left transition ${
+                        filterLecture === 'all' 
+                          ? 'font-bold text-white bg-[#52677e]' 
+                          : 'font-medium text-slate-300 hover:bg-slate-800'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <i className="fa-solid fa-list-check"></i>
+                        All Lecture Modules
+                      </span>
+                      <span className="text-[11px]">6</span>
+                    </button>
+                    
+                    <button 
+                      onClick={() => setFilterLecture('L06')}
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 rounded-lg text-left transition"
+                    >
+                      <span className="flex items-center gap-2">
+                        <i className="fa-solid fa-bolt text-amber-400"></i>
+                        Recent Uploads
+                      </span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    </button>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-800">
+                    <div className="text-[10px] font-bold text-slate-400 tracking-wider uppercase mb-2">Lectures (L01 – L06)</div>
+                    <ul className="space-y-1 text-xs">
+                      {notesData.map(n => (
+                        <li 
+                          key={n.id}
+                          onClick={() => setFilterLecture(n.code)}
+                          className={`flex items-center justify-between px-2.5 py-1.5 rounded cursor-pointer transition ${
+                            filterLecture === n.code 
+                              ? 'bg-slate-800 text-[#52677e] font-bold' 
+                              : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
+                          }`}
+                        >
+                          <span className="truncate">{n.code} {n.title.split('—')[1]}</span>
+                          <span className="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded font-mono">1</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Metrics Box */}
+                <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm">
+                  <div className="text-[11px] font-bold tracking-wider text-slate-400 uppercase pb-3 border-b border-slate-800">
+                    Repository Metrics
+                  </div>
+                  <div className="space-y-3 mt-3 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Essential Files</span>
+                      <span className="font-bold text-white">6 Files</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Lecture Folders</span>
+                      <span className="font-bold text-white">6 Folders</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Total Package Size</span>
+                      <span className="font-bold text-white">24.3 MB</span>
+                    </div>
+                    <div className="pt-2 border-t border-slate-800">
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span className="text-slate-400 font-medium">Term Progress</span>
+                        <span className="font-bold text-emerald-700">68%</span>
+                      </div>
+                      <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                        <div className="bg-emerald-500 h-2 rounded-full w-[68%]"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              {/* Right Column: Search + Recently Uploaded + Accordion */}
+              <section className="lg:col-span-9 space-y-6">
+                {/* Banner Card */}
+                <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="p-2.5 rounded-lg bg-[#52677e] text-white flex-shrink-0 shadow-md">
+                      <i className="fa-solid fa-box-archive text-lg"></i>
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h2 className="text-base sm:text-lg font-bold text-white">Lecture Notes Repository</h2>
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                          6 Essential Files across 6 Lectures
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-400 mt-1">Curated core slides and practical Colab notebooks for each module.</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setFilterLecture('all')}
+                    className="text-xs font-semibold text-[#52677e] hover:underline self-start sm:self-center flex-shrink-0"
+                  >
+                    View All Modules
+                  </button>
+                </div>
+
+                {/* Search Bar Input */}
+                <div className="relative">
+                  <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                  <input 
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#52677e] shadow-sm" 
+                    placeholder="Search notes by file name, lecture title, or folder (e.g. EDA, Preprocessing)..." 
+                    type="text"
+                  />
+                </div>
+
+                {/* Recently Uploaded Section */}
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-white">Recently Uploaded Notes</h3>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                    </div>
+                    <span className="text-[11px] text-slate-400">Synced automatically from CET Course Cloud</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Card 1: Slides */}
+                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm hover:border-slate-700 transition flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="w-8 h-8 rounded-lg bg-rose-950 text-rose-600 flex items-center justify-center font-bold text-xs border border-rose-800">
+                            <i className="fa-solid fa-file-pdf"></i>
+                          </div>
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wide">
+                            Latest Slides
+                          </span>
+                        </div>
+                        <h4 className="font-bold text-xs sm:text-sm text-white truncate" title="L06_Advanced_Data_Visualisation_Seaborn_Matplotlib.pdf">
+                          L06_Advanced_Data_Visualisation_Seab...
+                        </h4>
+                        <p className="text-xs text-slate-400 mt-0.5">Lecture 06 — Data Visualisation</p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <div>
+                          <span className="text-slate-300 font-medium">Yesterday, 4:15 PM</span>
+                          <span className="mx-1">•</span>
+                          <span>8.4 MB</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <button onClick={() => alert("Previewing L06 visual slides...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
+                            <i className="fa-regular fa-eye"></i>
+                          </button>
+                          <button onClick={() => alert("Downloading L06 Slides (8.4MB)...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
+                            <i className="fa-solid fa-download"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card 2: Notebook */}
+                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm hover:border-slate-700 transition flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="w-8 h-8 rounded-lg bg-indigo-950 text-indigo-400 flex items-center justify-center font-bold text-xs border border-indigo-800">
+                            <i className="fa-solid fa-code"></i>
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-600 bg-indigo-950 px-2 py-0.5 rounded-full border border-indigo-800 uppercase tracking-wide">
+                            Jupyter Notebook
+                          </span>
+                        </div>
+                        <h4 className="font-bold text-xs sm:text-sm text-white truncate" title="L05_EDA_Pandas_Profiling_Walkthrough">
+                          L05_EDA_Pandas_Profiling_Walkthrough.ipynb
+                        </h4>
+                        <p className="text-xs text-slate-400 mt-0.5">Lecture 05 — Exploratory Data Analysis</p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <div>
+                          <span className="text-slate-300 font-medium">Oct 24, 2024</span>
+                          <span className="mx-1">•</span>
+                          <span>3.2 MB</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <button onClick={() => alert("Launching in Google Colab sandbox...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Open in Colab">
+                            <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                          </button>
+                          <button onClick={() => alert("Downloading L05 Jupyter Notebook...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
+                            <i className="fa-solid fa-download"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Modules Sequence */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between pt-2">
+                    <div>
+                      <h3 className="text-sm font-bold text-white">Course Lecture Modules & Folders</h3>
+                      <p className="text-xs text-slate-400">Professor's Ordered Teaching Sequence</p>
+                    </div>
+                    <span className="text-xs font-medium text-slate-400">Autumn 2024 Syllabus</span>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {filteredNotes.map((item) => (
+                      <div key={item.id} className="border border-slate-800 bg-slate-900 rounded-xl shadow-sm overflow-hidden">
+                        <div className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#52677e] text-white">
+                              {item.code}
+                            </span>
+                            <div>
+                              <h4 className="text-xs sm:text-sm font-bold text-white">{item.title}</h4>
+                              <p className="text-[11px] text-slate-400 mt-0.5">{item.subtitle}</p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3 self-end sm:self-center">
+                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${item.badgeColor}`}>
+                              {item.badge}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <button 
+                                onClick={() => alert(`Previewing ${item.filename}`)}
+                                className="px-2.5 py-1 text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
+                              >
+                                Preview
+                              </button>
+                              <button 
+                                onClick={() => alert(`Downloading ${item.filename} (${item.size})`)}
+                                className="p-1.5 text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
+                                title="Download File"
+                              >
+                                <i className="fa-solid fa-download text-xs"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* File detail bar */}
+                        <div className="px-4 py-2 bg-slate-800/40 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                          <span className="flex items-center gap-1.5 truncate">
+                            <i className="fa-regular fa-file text-slate-500"></i>
+                            <span className="text-slate-300 font-mono">{item.filename}</span>
+                          </span>
+                          <span className="shrink-0">{item.size} • {item.updated}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Academic Honour Code Callout */}
+                <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start gap-3">
+                  <div className="text-[#52677e] mt-0.5 flex-shrink-0">
+                    <i className="fa-solid fa-shield-halved text-base"></i>
+                  </div>
+                  <div>
+                    <h5 className="text-xs font-bold text-slate-200">IIT Hyderabad Academic Honour Code</h5>
+                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                      These lecture slides and Jupyter notebooks are proprietary learning materials prepared for students enrolled in BO CDA/ACS 105. Redistribution, unauthorized mirroring, or commercial dissemination is strictly prohibited under institutional IP policies.
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 4: Course Announcements & Advisory
+    // ==========================================
+    function ScreenAnnouncements() {
+      const [category, setCategory] = useState("all");
+      const [searchQuery, setSearchQuery] = useState("");
+      const [bookmarked, setBookmarked] = useState(true);
+      const [readState, setReadState] = useState(false);
+      const [replyOpen, setReplyOpen] = useState(false);
+      const [replyText, setReplyText] = useState("");
+      const [comments, setComments] = useState([
+        {
+          id: 1,
+          author: "Sneha Roy (TA)",
+          time: "1 hour ago",
+          text: "Please remember that biometric hall check-ins begin strictly at 9:40 AM. LH-101 and LH-102 have separate entrance scanners."
+        },
+        {
+          id: 2,
+          author: "Patel Vishwa",
+          time: "45 mins ago",
+          text: "Can we bring handwritten formulas for the ANOVA derivations on the permitted cheat sheet?"
+        }
+      ]);
+
+      const handleAddReply = (e) => {
+        e.preventDefault();
+        if (!replyText.trim()) return;
+        setComments(prev => [
+          ...prev, 
+          {
+            id: Date.now(),
+            author: "Patel Vishwa (You)",
+            time: "Just now",
+            text: replyText.trim()
+          }
+        ]);
+        setReplyText("");
+        setReplyOpen(false);
+        alert("Your response has been submitted to the course discussion thread.");
+      };
+
+      return (
+        <div className="flex-1 flex flex-col min-w-0">
+          <Header searchVal={searchQuery} setSearchVal={setSearchQuery} />
+
+          <main className="flex-1 bg-slate-950 flex flex-col min-w-0">
+            {/* Prototype Switcher Banner */}
+            <div className="max-w-7xl mx-auto w-full px-8 pt-6">
+              <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#52677e]"></span>
+                  <span className="text-slate-300 font-semibold">Active Screen:</span>
+                  <span className="text-white font-bold">4. Announcements & Exam Advisory</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Link to="/" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">1. My Courses</Link>
+                  <Link to="/course" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">2. Course Detail</Link>
+                  <Link to="/notes" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">3. Lecture Notes</Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Course Header and Breadcrumb */}
+            <header className="px-8 pt-6 pb-2 border-b border-slate-800 max-w-7xl mx-auto w-full">
+              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-4">
+                <Link to="/" className="hover:text-slate-200">Home</Link>
+                <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
+                <Link to="/" className="hover:text-slate-200">My courses</Link>
+                <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
+                <Link to="/course" className="text-slate-300 hover:text-white">BO CDA/ACS 105</Link>
+                <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
+                <span className="text-[#52677e] font-semibold">Announcements</span>
+              </nav>
+
+              <div className="flex items-center gap-2 mb-2 flex-wrap">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#52677e] text-white">
+                  Autumn Semester 2024–25
+                </span>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
+                  Credits: 4.0
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
+                  <i className="fa-solid fa-user-tie text-slate-400"></i>
+                  Coord: Prof. Soumya Sen (AI & Data Science)
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between mt-1 gap-2">
+                <h1 className="text-2xl font-bold tracking-tight text-white">
+                  BO CDA/ACS 105 Foundation of Data Analytics
+                </h1>
+                <button 
+                  onClick={() => alert("Subscribed to CET LMS RSS feed for BO CDA 105.")}
+                  className="flex items-center gap-1.5 text-xs font-medium text-[#52677e] hover:underline"
+                >
+                  <i className="fa-solid fa-rss"></i>
+                  <span>Forum RSS Feed</span>
+                </button>
+              </div>
+
+              <p className="text-xs text-slate-400 mt-1 mb-5">
+                Official departmental communication channel, examination advisories, lab releases, and academic guidelines.
+              </p>
+
+              {/* Sub-tabs */}
+              <nav aria-label="Course Tabs" className="flex items-center space-x-6 text-xs font-medium border-b border-slate-800 overflow-x-auto">
+                <Link to="/course" className="py-2.5 text-slate-400 hover:text-white transition">Course</Link>
+                <Link to="/course" className="py-2.5 text-slate-400 hover:text-white transition">Participants</Link>
+                <Link to="/course" className="py-2.5 text-slate-400 hover:text-white transition">Grades</Link>
+                <Link to="/notes" className="py-2.5 text-slate-400 hover:text-white transition">Lecture Notes</Link>
+                <span className="py-1 px-3 mb-1.5 rounded-full bg-[#52677e] text-white font-semibold flex items-center gap-1.5 shadow-md shadow-[#52677e]/20">
+                  <i className="fa-solid fa-bullhorn text-xs"></i>
+                  <span>Announcements</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                </span>
+              </nav>
+            </header>
+
+            {/* Split Page Content */}
+            <div className="px-4 sm:px-8 py-6 grid grid-cols-12 gap-8 items-start max-w-7xl mx-auto w-full flex-1">
+              {/* Left Filters Column */}
+              <section className="col-span-12 lg:col-span-4 space-y-6">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Notice Category</span>
+                    <button onClick={() => setCategory('all')} className="text-[11px] font-semibold text-[#52677e] hover:underline">reset</button>
+                  </div>
+                  <div className="space-y-1">
+                    <button 
+                      onClick={() => setCategory('all')}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs rounded-xl transition ${
+                        category === 'all' 
+                          ? 'font-bold text-white bg-[#52677e] shadow-md shadow-[#52677e]/20' 
+                          : 'font-medium text-slate-300 hover:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <i className="fa-solid fa-list-ul"></i>
+                        <span>All Announcements</span>
+                      </div>
+                      <span className="text-xs font-bold">1</span>
+                    </button>
+
+                    <button 
+                      onClick={() => setCategory('urgent')}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs rounded-xl transition ${
+                        category === 'urgent' 
+                          ? 'font-bold text-white bg-[#52677e]' 
+                          : 'font-medium text-slate-300 hover:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <i className="fa-solid fa-triangle-exclamation text-amber-400"></i>
+                        <span>Urgent & Exam Alerts</span>
+                      </div>
+                      <span className="text-xs font-semibold text-amber-400">1</span>
+                    </button>
+
+                    <button 
+                      onClick={() => setCategory('assignments')}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs rounded-xl transition ${
+                        category === 'assignments' 
+                          ? 'font-bold text-white bg-[#52677e]' 
+                          : 'font-medium text-slate-300 hover:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <i className="fa-solid fa-laptop-code text-slate-400"></i>
+                        <span>Assignments & Labs</span>
+                      </div>
+                      <span className="text-xs text-slate-500">0</span>
+                    </button>
+
+                    <button 
+                      onClick={() => setCategory('general')}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs rounded-xl transition ${
+                        category === 'general' 
+                          ? 'font-bold text-white bg-[#52677e]' 
+                          : 'font-medium text-slate-300 hover:bg-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <i className="fa-solid fa-info-circle text-emerald-700"></i>
+                        <span>General Notices</span>
+                      </div>
+                      <span className="text-xs text-slate-500">0</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Read State Filter */}
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Read State</p>
+                  <div className="space-y-1">
+                    <button 
+                      onClick={() => setReadState(!readState)}
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-900 rounded-xl transition"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className={`w-2 h-2 rounded-full ${readState ? 'bg-emerald-400' : 'bg-[#52677e]'}`}></span>
+                        <span>{readState ? 'Marked as Read' : 'Unread Notices'}</span>
+                      </div>
+                      <span className="text-xs font-semibold text-white">{readState ? '0 new' : '1 new'}</span>
+                    </button>
+
+                    <button 
+                      onClick={() => setBookmarked(!bookmarked)}
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-900 rounded-xl transition"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <i className={`fa-solid fa-star ${bookmarked ? 'text-amber-400' : 'text-slate-500'}`}></i>
+                        <span>Bookmarked</span>
+                      </div>
+                      <span className="text-xs font-semibold text-slate-400">{bookmarked ? '1' : '0'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Instructors & Staff */}
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Instructors & Staff</p>
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                      <div className="w-8 h-8 rounded-full bg-[#52677e] text-white font-bold text-xs flex items-center justify-center shrink-0">SS</div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-white leading-tight">Prof. Soumya Sen</p>
+                        <p className="text-[11px] text-slate-400 leading-tight">Course Coordinator</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-900 border border-transparent hover:border-slate-800 transition">
+                      <div className="w-8 h-8 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0">SR</div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-300 leading-tight">Sneha Roy</p>
+                        <p className="text-[11px] text-slate-500 leading-tight">Teaching Assistant</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-900 border border-transparent hover:border-slate-800 transition">
+                      <div className="w-8 h-8 rounded-full bg-purple-700 text-white font-bold text-xs flex items-center justify-center shrink-0">RV</div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-300 leading-tight">Rahul Verma</p>
+                        <p className="text-[11px] text-slate-500 leading-tight">Teaching Assistant</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Exam Advisory Alert Info Box */}
+                <div className="p-4 rounded-xl bg-slate-900 border border-amber-500/30 space-y-2">
+                  <div className="flex items-center gap-2 text-amber-400">
+                    <i className="fa-solid fa-shield-halved text-sm"></i>
+                    <h4 className="text-xs font-bold">Exam Advisory Alert</h4>
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-slate-400">
+                    Midterm hall assignments are verified against your biometric registration ID. Keep student identity cards accessible at the test hall entryway.
+                  </p>
+                </div>
+              </section>
+
+              {/* Right Announcements Column */}
+              <section className="col-span-12 lg:col-span-8 space-y-5">
+                {/* Search Box */}
+                <div className="relative">
+                  <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                  <input 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-12 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#52677e] transition shadow-xs" 
+                    placeholder="Search announcements by keywords, instructor, or topic..." 
+                    type="text"
+                  />
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                    <kbd className="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-slate-800 border border-slate-700 rounded-md">⌘K</kbd>
+                  </div>
+                </div>
+
+                {/* Trending Tags */}
+                <div className="flex items-center gap-1.5 flex-wrap text-xs">
+                  <span className="text-slate-400 text-xs font-medium mr-1">Trending Tags:</span>
+                  <button onClick={() => setSearchQuery("Urgent")} className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-950 text-rose-300 border border-rose-800">
+                    ! Urgent
+                  </button>
+                  <button onClick={() => setSearchQuery("Midterm")} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 transition">
+                    #Midterm
+                  </button>
+                  <button onClick={() => setSearchQuery("LabTest02")} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 transition">
+                    #LabTest02
+                  </button>
+                  <button onClick={() => setSearchQuery("Colab")} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 transition">
+                    #ColabNotebooks
+                  </button>
+                  <button onClick={() => setSearchQuery("")} className="text-slate-500 hover:text-slate-300 text-xs font-medium ml-2">Clear</button>
+                </div>
+
+                {/* Featured Notice Card */}
+                <article className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden border-t-4 border-t-[#52677e]">
+                  <div className="p-6">
+                    {/* Header: Instructor & Meta */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-[#52677e] text-white font-bold text-sm flex items-center justify-center shrink-0 shadow">
+                          SS
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-bold text-white leading-snug">Prof. Soumya Sen</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Course Coordinator</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-0.5">
+                            <span>Dept. of AI & Data Science</span>
+                            <span>•</span>
+                            <span className="flex items-center gap-1">
+                              <i className="fa-regular fa-clock text-slate-500 text-[10px]"></i>
+                              Posted 2 hours ago
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-800 tracking-wide uppercase">
+                          ! URGENT NOTICE
+                        </span>
+                        <button 
+                          onClick={() => setBookmarked(!bookmarked)}
+                          aria-label="Bookmark notice" 
+                          className="text-amber-400 hover:scale-110 transition p-1"
+                        >
+                          <i className={`fa-solid fa-star ${bookmarked ? 'text-amber-400' : 'text-slate-600'}`}></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Notice Heading */}
+                    <h2 className="text-lg sm:text-xl font-bold text-white mb-3 tracking-tight">
+                      Mid-term Examination Schedule & Seating Arrangement (Autumn 2024–25)
+                    </h2>
+
+                    <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                      Dear students, the Mid-term Examination for <span className="font-bold text-white">BO CDA/ACS 105: Foundation of Data Analytics</span> will be administered in-person on <span className="font-semibold text-[#52677e]">Saturday, November 2, 2024, from 10:00 AM to 12:30 PM IST</span>.
+                    </p>
+
+                    {/* Protocol Box */}
+                    <div className="bg-slate-800/60 border border-slate-700/80 rounded-xl p-4 mb-4">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#52677e] mb-2.5">
+                        <i className="fa-solid fa-clipboard-check"></i>
+                        <span>Mandatory Examination Protocol</span>
+                      </div>
+                      <ul className="space-y-1.5 text-xs text-slate-300 leading-relaxed pl-1">
+                        <li className="flex items-start gap-2">
+                          <span className="font-semibold text-white shrink-0">• Venues:</span>
+                          <span>Hall LH-101 (Roll No. 240101 to 240180) & Hall LH-102 (Roll No. 240181 to 240260).</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="font-semibold text-white shrink-0">• Permitted Materials:</span>
+                          <span>Exactly one A4 single-sided handwritten reference sheet and non-programmable scientific calculators.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="font-semibold text-white shrink-0">• Reporting Time:</span>
+                          <span>9:40 AM for biometric seat verification. Late admissions beyond 10:15 AM will not be entertained.</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* Seating PDF Attachment Box */}
+                    <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-lg bg-rose-600 text-white font-black text-[10px] tracking-tighter flex items-center justify-center shrink-0">
+                          PDF
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-white truncate">Midterm_Seating_Allocation_Nov2024.pdf</p>
+                          <p className="text-[11px] text-slate-400">1.84 MB • Official verified distribution list</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button 
+                          onClick={() => alert("Previewing seating allocation PDF...")}
+                          className="px-3 py-1.5 text-xs font-semibold text-slate-200 bg-slate-700 border border-slate-600 rounded-lg hover:bg-slate-600 transition flex items-center gap-1.5"
+                        >
+                          <i className="fa-regular fa-eye"></i>
+                          Preview
+                        </button>
+                        <button 
+                          onClick={() => alert("Downloading Midterm_Seating_Allocation_Nov2024.pdf (1.84 MB)...")}
+                          className="px-3 py-1.5 text-xs font-semibold text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] transition flex items-center gap-1.5 shadow-sm shadow-[#52677e]/20"
+                        >
+                          <i className="fa-solid fa-download"></i>
+                          Download
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Actions & Engagement */}
+                    <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs flex-wrap gap-3">
+                      <div className="flex items-center gap-4 text-slate-400 font-medium">
+                        <button 
+                          onClick={() => setReplyOpen(!replyOpen)}
+                          className="flex items-center gap-1.5 text-slate-300 hover:text-[#52677e] transition"
+                        >
+                          <i className="fa-regular fa-message"></i>
+                          <span>{comments.length} Discussion Replies</span>
+                        </button>
+                        <button 
+                          onClick={() => alert("Permanent link copied to clipboard.")}
+                          className="flex items-center gap-1.5 hover:text-white transition"
+                        >
+                          <i className="fa-solid fa-share-nodes"></i>
+                          <span>Share</span>
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <button 
+                          onClick={() => setReadState(!readState)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1 ${
+                            readState 
+                              ? 'text-emerald-700 bg-emerald-50/80 border border-emerald-200' 
+                              : 'text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700'
+                          }`}
+                        >
+                          <i className="fa-solid fa-check text-xs"></i>
+                          <span>{readState ? 'Marked Read' : 'Mark as Read'}</span>
+                        </button>
+                        <button 
+                          onClick={() => setReplyOpen(!replyOpen)}
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#52677e] hover:bg-[#40566f] transition flex items-center gap-1 shadow-md shadow-[#52677e]/20"
+                        >
+                          <i className="fa-solid fa-reply text-xs"></i>
+                          <span>Reply to Instructor</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Expanded Interactive Discussion / Comments Thread */}
+                    {replyOpen && (
+                      <div className="mt-5 pt-4 border-t border-slate-800 space-y-4">
+                        <h4 className="text-xs font-bold text-slate-200">Discussion Thread:</h4>
+                        
+                        <div className="space-y-3">
+                          {comments.map(c => (
+                            <div key={c.id} className="p-3 bg-slate-800/60 rounded-xl border border-slate-700/60 text-xs">
+                              <div className="flex items-center justify-between font-semibold text-slate-300 mb-1">
+                                <span className="text-white font-bold">{c.author}</span>
+                                <span className="text-[10px] text-slate-400">{c.time}</span>
+                              </div>
+                              <p className="text-slate-300 leading-relaxed">{c.text}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <form onSubmit={handleAddReply} className="space-y-2 pt-2">
+                          <textarea 
+                            value={replyText}
+                            onChange={(e) => setReplyText(e.target.value)}
+                            placeholder="Write your inquiry or question for Prof. Soumya Sen and Teaching Assistants..."
+                            rows="2"
+                            className="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#52677e]"
+                          />
+                          <div className="flex justify-end gap-2">
+                            <button 
+                              type="button" 
+                              onClick={() => setReplyOpen(false)}
+                              className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs hover:bg-slate-700"
+                            >
+                              Cancel
+                            </button>
+                            <button 
+                              type="submit" 
+                              className="px-4 py-1.5 rounded-lg bg-[#52677e] text-white font-bold text-xs hover:bg-[#40566f]"
+                            >
+                              Post Reply
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              </section>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // MAIN APP COMPONENT & ROUTER WRAPPER
+    // ==========================================
+    function AppContent() {
+      const location = useLocation();
+
+      return (
+        <div className="flex flex-col min-h-screen bg-slate-950 text-slate-100">
+          <div className="flex-1 flex w-full">
+            {/* Sidebar Navigation visible across desktop */}
+            <Sidebar currentPath={location.pathname} />
+
+            {/* Screen View Rendering with animated routing */}
+            <Routes>
+              <Route path="/" element={<ScreenMyCourses />} />
+              <Route path="/course" element={<ScreenCourseDetail />} />
+              <Route path="/notes" element={<ScreenLectureNotes />} />
+              <Route path="/announcements" element={<ScreenAnnouncements />} />
+              {/* Fallback route */}
+              <Route path="*" element={<ScreenMyCourses />} />
+            </Routes>
+          </div>
+
+          {/* Unified Institutional CET Footer */}
+          <Footer />
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <MemoryRouter initialEntries={["/"]}>
+          <AppContent />
+        </MemoryRouter>
+      );
+    }
+
+    const container = document.getElementById('root');
+    const root = createRoot(container);
+    root.render(<App />);
+  </script>
+</body>
+</html>
