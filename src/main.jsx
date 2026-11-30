@@ -11,21 +11,21 @@ import {
 import "./style.css";
 
 const initialModules = [
-  ["Foundations of Data Structures", "published", 8],
-  ["Algorithm Analysis and Complexity", "published", 7],
-  ["Arrays, Strings and Matrices", "published", 9],
+  ["Foundations of Data Structures", "published", 10],
+  ["Algorithm Analysis and Complexity", "published", 8],
+  ["Arrays, Strings and Matrices", "published", 10],
   ["Linked Lists", "published", 8],
-  ["Stacks and Queues", "published", 8],
-  ["Recursion and Backtracking", "published", 7],
-  ["Trees and Binary Search Trees", "published", 5],
-  ["Tree Traversals and AVL Trees", "draft", 2],
-  ["Heaps and Priority Queues", "published", 8],
-  ["Hashing and Hash Tables", "published", 7],
-  ["Graph Representations", "draft", 1],
-  ["Graph Traversal Algorithms", "published", 8],
+  ["Stacks and Queues", "published", 9],
+  ["Recursion and Backtracking", "published", 8],
+  ["Trees and Binary Search Trees", "published", 7],
+  ["Tree Traversals and AVL Trees", "draft", 5],
+  ["Heaps and Priority Queues", "published", 9],
+  ["Hashing and Hash Tables", "published", 8],
+  ["Graph Representations", "draft", 7],
+  ["Graph Traversal Algorithms", "published", 9],
   ["Sorting Algorithms", "published", 9],
-  ["Searching and Indexing", "draft", 2],
-  ["Revision and Practice", "published", 8]
+  ["Searching and Indexing", "draft", 6],
+  ["Revision and Practice", "published", 7]
 ].map((m, i) => ({ id: i + 1, title: m[0], status: m[1], count: m[2], description: i === 6 ? "BST properties, insertions, deletions and balancing" : "Lecture notes, examples and practice materials" }));
 
 const starterAnnouncements = [
