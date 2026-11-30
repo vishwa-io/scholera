@@ -891,6 +891,145 @@ body {
   #root .analytics-widget-card .donut-chart { width:136px !important; height:136px !important; }
 }
 
+
+/* Announcements screen — light, calm styling scoped below its main element */
+.announcements-page {
+  background:#f5f6f9 !important;
+  color:#171717 !important;
+}
+.announcements-page > div:first-child > div {
+  background:#ffffff !important;
+  border:1px solid #e5e7eb !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+}
+.announcements-page > header {
+  background:#ffffff !important;
+  border-color:#e5e7eb !important;
+}
+.announcements-page > header h1,
+.announcements-page > header h2,
+.announcements-page > header span,
+.announcements-page > header p,
+.announcements-page > header a,
+.announcements-page > header nav {
+  color:#303846;
+}
+.announcements-page > header h1 { color:#171717 !important; }
+.announcements-page > header nav[aria-label="Course Tabs"] { border-color:#e5e7eb !important; }
+.announcements-page > header nav[aria-label="Course Tabs"] a { color:#687080 !important; }
+.announcements-page > header nav[aria-label="Course Tabs"] a:hover { color:#171717 !important; }
+.announcements-page > header nav[aria-label="Course Tabs"] > span {
+  background:#171717 !important;
+  color:#ffffff !important;
+  box-shadow:none !important;
+}
+.announcements-page > header nav[aria-label="Course Tabs"] > span * { color:#ffffff !important; }
+.announcements-page [class*="text-white"],
+.announcements-page [class~="text-slate-100"],
+.announcements-page [class~="text-slate-200"],
+.announcements-page [class~="text-slate-300"] { color:#303846 !important; }
+.announcements-page [class~="text-slate-400"],
+.announcements-page [class~="text-slate-500"] { color:#687080 !important; }
+.announcements-page [class*="bg-slate-950"],
+.announcements-page [class*="bg-slate-900"],
+.announcements-page [class*="bg-slate-800"],
+.announcements-page [class*="bg-slate-700"] {
+  background:#ffffff !important;
+}
+.announcements-page [class*="bg-slate-800/"],
+.announcements-page [class*="bg-slate-700/"] { background:#f8f9fb !important; }
+.announcements-page [class*="border-slate-"] { border-color:#e5e7eb !important; }
+.announcements-page [class*="bg-[#52677e]"] {
+  background:#171717 !important;
+  color:#ffffff !important;
+}
+.announcements-page [class*="bg-[#52677e]"] * { color:#ffffff !important; }
+.announcements-page [class*="text-[#52677e]"] { color:#303846 !important; }
+.announcements-page [class*="border-[#52677e]"] { border-color:#171717 !important; }
+.announcements-page [class*="bg-[#52677e]/"] {
+  background:#f0f1f4 !important;
+  color:#171717 !important;
+  border-color:#e5e7eb !important;
+}
+.announcements-page [class*="bg-[#52677e]/"] * { color:#171717 !important; }
+.announcements-page [class*="bg-rose-950"] {
+  background:#fff1f2 !important;
+  color:#be123c !important;
+  border-color:#fecdd3 !important;
+}
+.announcements-page [class*="text-rose-300"] { color:#be123c !important; }
+.announcements-page [class*="border-rose-800"] { border-color:#fecdd3 !important; }
+.announcements-page [class*="bg-amber-"] { background:#fff7e8 !important; }
+.announcements-page [class*="text-amber-400"] { color:#a16207 !important; }
+.announcements-page [class*="bg-emerald-700"] { background:#047857 !important; }
+.announcements-page [class*="text-emerald-700"] { color:#047857 !important; }
+
+/* Filters are simple list controls, not a stack of cards */
+.announcements-page section:first-child > div:first-child button,
+.announcements-page section:first-child > div:nth-child(2) button {
+  border-radius:8px !important;
+}
+.announcements-page section:first-child > div:first-child button:not([class*="bg-[#52677e]"]),
+.announcements-page section:first-child > div:nth-child(2) button {
+  background:transparent !important;
+}
+.announcements-page section:first-child > div:nth-child(3) > div {
+  background:transparent !important;
+  border-color:transparent !important;
+  border-radius:8px !important;
+}
+.announcements-page section:first-child > div:nth-child(3) > div:first-child {
+  background:#f8f9fb !important;
+  border:1px solid #e5e7eb !important;
+}
+
+/* Main notice: one clear surface, with quiet inset details */
+.announcements-page article {
+  background:#ffffff !important;
+  border:1px solid #e5e7eb !important;
+  border-top:3px solid #171717 !important;
+  border-radius:14px !important;
+  box-shadow:0 5px 18px rgba(20,25,35,.045) !important;
+}
+.announcements-page article .bg-slate-800\/60,
+.announcements-page article .bg-slate-800\/80 {
+  background:#f8f9fb !important;
+  border-color:#e5e7eb !important;
+}
+.announcements-page article textarea,
+.announcements-page input {
+  background:#ffffff !important;
+  color:#171717 !important;
+  border-color:#dfe3e8 !important;
+}
+.announcements-page article textarea::placeholder,
+.announcements-page input::placeholder { color:#9299a5 !important; }
+.announcements-page article button[class*="bg-slate-"] {
+  background:#f3f4f6 !important;
+  color:#303846 !important;
+  border-color:#e5e7eb !important;
+}
+.announcements-page article button[class*="bg-[#52677e]"] {
+  background:#171717 !important;
+  color:#ffffff !important;
+}
+.announcements-page article button[class*="bg-[#52677e]"] * { color:#ffffff !important; }
+.announcements-page article .text-amber-400 { color:#a16207 !important; }
+.announcements-page article .text-rose-300 { color:#be123c !important; }
+.announcements-page article .bg-rose-600 { background:#e11d48 !important; }
+.announcements-page kbd {
+  background:#f3f4f6 !important;
+  color:#687080 !important;
+  border-color:#e5e7eb !important;
+}
+@media (max-width:640px) {
+  .announcements-page > header { padding-left:1rem !important; padding-right:1rem !important; }
+  .announcements-page > div:first-child { padding-left:1rem !important; padding-right:1rem !important; }
+  .announcements-page > div:nth-child(3) { gap:1.5rem !important; }
+  .announcements-page article > div { padding:1rem !important; }
+}
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
@@ -2470,7 +2609,7 @@ body {
         <div className="flex-1 flex flex-col min-w-0">
           <Header searchVal={searchQuery} setSearchVal={setSearchQuery} />
 
-          <main className="flex-1 bg-slate-950 flex flex-col min-w-0">
+          <main className="announcements-page flex-1 bg-slate-950 flex flex-col min-w-0">
             {/* Prototype Switcher Banner */}
             <div className="max-w-7xl mx-auto w-full px-8 pt-6">
               <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
