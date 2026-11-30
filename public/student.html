@@ -1030,6 +1030,15 @@ body {
   .announcements-page article > div { padding:1rem !important; }
 }
 
+
+/* Match Prof. Soumya Sen's avatar in the professor workspace */
+.announcements-page .announcement-professor-avatar {
+  background: #e9e4dc !important;
+  color: #5e5349 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
@@ -2787,7 +2796,7 @@ body {
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Instructors & Staff</p>
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <div className="w-8 h-8 rounded-full bg-[#52677e] text-white font-bold text-xs flex items-center justify-center shrink-0">SS</div>
+                      <div className="announcement-professor-avatar w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center shrink-0">SS</div>
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-white leading-tight">Prof. Soumya Sen</p>
                         <p className="text-[11px] text-slate-400 leading-tight">Course Coordinator</p>
@@ -2865,7 +2874,7 @@ body {
                     {/* Header: Instructor & Meta */}
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-[#52677e] text-white font-bold text-sm flex items-center justify-center shrink-0 shadow">
+                        <div className="announcement-professor-avatar w-10 h-10 rounded-full font-bold text-sm flex items-center justify-center shrink-0">
                           SS
                         </div>
                         <div>
