@@ -28,7 +28,7 @@
             sans: ['"Public Sans"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
           },
           colors: {
-            slate: { 50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#f5f7fa',900:'#ffffff',950:'#f7f8fa' },
+            slate: { 50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617' },
             brand: {
               orange: '#52677e',
               primary: '#52677e',
@@ -147,7 +147,7 @@
     // --- SHARED NAVIGATION SIDEBAR ---
     function Sidebar({ currentPath }) {
       return (
-        <aside className="w-[270px] bg-white border-r border-slate-200 shrink-0 hidden lg:flex flex-col justify-between py-6 px-4 select-none">
+        <aside className="w-[270px] bg-slate-900 border-r border-slate-800 shrink-0 hidden lg:flex flex-col justify-between py-6 px-4 select-none">
           <div className="space-y-6">
             {/* Institution Brand */}
             <Link to="/" className="flex items-center gap-3 px-2 group">
@@ -155,8 +155,8 @@
                 <i className="fa-solid fa-graduation-cap text-[#52677e] text-lg"></i>
               </div>
               <div className="leading-tight">
-                <h2 className="text-[12px] font-bold text-slate-100 tracking-tight">IIT Hyderabad</h2>
-                <p className="text-[9.5px] text-slate-600 font-medium">भारतीय प्रौद्योगिकी संस्थान</p>
+                <h2 className="text-[12px] font-bold text-white tracking-tight">IIT Hyderabad</h2>
+                <p className="text-[9.5px] text-slate-400 font-medium">भारतीय प्रौद्योगिकी संस्थान</p>
                 <p className="text-[9px] text-[#52677e] font-bold uppercase tracking-wider mt-0.5">CET Academic LMS</p>
               </div>
             </Link>
@@ -185,7 +185,7 @@
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition ${
                     currentPath === '/course' 
                       ? 'bg-[#52677e] text-white shadow-md shadow-[#52677e]/20 font-bold' 
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-3">
