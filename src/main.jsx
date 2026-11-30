@@ -41,6 +41,32 @@ function readSaved(key, fallback) {
 function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 }
+function openFileStore() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("This browser does not support local file storage."));
+    const request = indexedDB.open("scholera-materials", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("files");
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open local file storage."));
+  });
+}
+async function storeMaterial(key, blob) {
+  const db = await openFileStore();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("files", "readwrite");
+    tx.objectStore("files").put(blob, key);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = tx.onabort = () => { db.close(); reject(tx.error || new Error("Could not save this file.")); };
+  });
+}
+async function getMaterial(key) {
+  const db = await openFileStore();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("files", "readonly").objectStore("files").get(key);
+    request.onsuccess = () => { db.close(); resolve(request.result || null); };
+    request.onerror = () => { db.close(); reject(request.error || new Error("Could not retrieve this file.")); };
+  });
+}
 function Icon({ name, size = 17 }) {
   const props = { size, strokeWidth: 1.8 };
   const icons = { dashboard: LayoutDashboard, modules: FolderOpen, upload: CloudUpload, announcements: Megaphone };
@@ -68,6 +94,7 @@ function ProfessorApp() {
   const [announcementBody, setAnnouncementBody] = useState("");
   const [announcementCategory, setAnnouncementCategory] = useState("Course update");
   const [announcementStatus, setAnnouncementStatus] = useState("Draft");
+  const [publishingId, setPublishingId] = useState(() => announcements.find(a => a.status === "Publishing")?.id || null);
   const [notice, setNotice] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
   const fileInput = useRef(null);
@@ -75,6 +102,26 @@ function ProfessorApp() {
   useEffect(() => save("scholera-modules", modules), [modules]);
   useEffect(() => save("scholera-announcements", announcements), [announcements]);
   useEffect(() => save("scholera-files", files), [files]);
+  useEffect(() => {
+    if (!publishingId) return;
+    const timer = setInterval(() => {
+      setAnnouncements(old => old.map(a => {
+        if (a.id !== publishingId || a.status !== "Publishing") return a;
+        const progress = Math.min(100, (a.deliveryProgress || 0) + 20);
+        return progress >= 100
+          ? { ...a, status: "Published", deliveryProgress: 100, deliveryStatus: "Demo delivery complete", date: "Just now" }
+          : { ...a, deliveryProgress: progress, deliveryStatus: "Sending demo notifications" };
+      }));
+    }, 450);
+    return () => clearInterval(timer);
+  }, [publishingId]);
+  useEffect(() => {
+    const current = announcements.find(a => a.id === publishingId);
+    if (current?.status === "Published" && current.deliveryProgress === 100) {
+      setPublishingId(null);
+      setNotice("Demo publishing workflow completed for 200 students. No real notifications were sent.");
+    }
+  }, [announcements, publishingId]);
   useEffect(() => {
     if (!notice) return;
     const id = setTimeout(() => setNotice(""), 3200);
@@ -96,32 +143,58 @@ function ProfessorApp() {
     if (!chosen.length) return;
     const additions = chosen.map((file, index) => ({
       id: Date.now() + index, name: file.name, size: file.size,
-      type: file.type || "application/octet-stream", status: "uploading", progress: 8,
+      type: file.type || "application/octet-stream", status: "uploading", progress: 0,
       destination: selectedModule, title: materialTitle || file.name.replace(/\.[^.]+$/, ""),
-      category: materialType, description: materialDescription, release
+      category: materialType, description: materialDescription, release, file
     }));
     setQueue(old => [...old, ...additions]);
-    additions.forEach(item => simulateUpload(item.id, item.name));
+    additions.forEach(item => processUpload(item.id, item.file));
+    if (fileInput.current) fileInput.current.value = "";
   }
-  function simulateUpload(id, name) {
-    let progress = 8;
-    const timer = setInterval(() => {
-      progress += 18 + Math.round(Math.random() * 12);
-      if (progress >= 100) {
-        clearInterval(timer);
-        const failed = /fail|error/i.test(name);
-        setQueue(old => old.map(f => f.id === id ? { ...f, progress: failed ? 72 : 100, status: failed ? "failed" : "success", error: failed ? "Upload interrupted. Check the file and retry." : "" } : f));
-      } else setQueue(old => old.map(f => f.id === id ? { ...f, progress } : f));
-    }, 380);
+  function processUpload(id, file) {
+    const reader = new FileReader();
+    reader.onprogress = event => {
+      if (event.lengthComputable) {
+        const progress = Math.min(95, Math.round(event.loaded / event.total * 95));
+        setQueue(old => old.map(f => f.id === id ? { ...f, progress } : f));
+      }
+    };
+    reader.onerror = () => setQueue(old => old.map(f => f.id === id ? { ...f, status: "failed", error: "The file could not be read. Try selecting it again." } : f));
+    reader.onload = async () => {
+      try {
+        await storeMaterial(String(id), new Blob([reader.result], { type: file.type || "application/octet-stream" }));
+        setQueue(old => old.map(f => f.id === id ? { ...f, progress: 100, status: "success", error: "" } : f));
+      } catch (error) {
+        setQueue(old => old.map(f => f.id === id ? { ...f, status: "failed", error: error.message || "Could not save this file in browser storage." } : f));
+      }
+    };
+    reader.readAsArrayBuffer(file);
   }
   function retryUpload(id) {
-    setQueue(old => old.map(f => f.id === id ? { ...f, status: "uploading", progress: 10, error: "" } : f));
-    simulateUpload(id, "retry-file");
+    const item = queue.find(f => f.id === id);
+    if (!item?.file) {
+      setQueue(old => old.map(f => f.id === id ? { ...f, status: "failed", error: "Please select this file again to retry." } : f));
+      return;
+    }
+    setQueue(old => old.map(f => f.id === id ? { ...f, status: "uploading", progress: 0, error: "" } : f));
+    processUpload(id, item.file);
+  }
+  async function downloadMaterial(file) {
+    try {
+      const blob = await getMaterial(file.storageKey);
+      if (!blob) { setNotice("This file is no longer available in this browser."); return; }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = file.name; link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setNotice("Could not open this saved file.");
+    }
   }
   function publishMaterials() {
     const ready = queue.filter(f => f.status === "success");
     if (!ready.length) { setNotice("There are no completed files ready to publish."); return; }
-    const records = ready.map(f => ({ ...f, status: f.release === "draft" ? "Draft" : "Published", date: "Just now" }));
+    const records = ready.map(({ file, ...f }) => ({ ...f, storageKey: String(f.id), status: f.release === "draft" ? "Draft" : "Published", date: "Just now" }));
     setFiles(old => [...records, ...old]);
     setModules(old => old.map(m => m.id === Number(selectedModule) ? { ...m, count: m.count + records.length, status: fStatus(records) } : m));
     setQueue(old => old.filter(f => f.status !== "success"));
@@ -139,10 +212,13 @@ function ProfessorApp() {
   }
   function saveAnnouncement(status) {
     if (!announcementTitle.trim() || !announcementBody.trim()) { setNotice("Add a title and message before saving."); return; }
-    const item = { id: editingAnnouncement?.id || Date.now(), title: announcementTitle.trim(), body: announcementBody.trim(), category: announcementCategory, status, audience: 200, date: status === "Published" ? "Just now" : "Saved just now" };
+    const item = { id: editingAnnouncement?.id || Date.now(), title: announcementTitle.trim(), body: announcementBody.trim(), category: announcementCategory, status: status === "Published" ? "Publishing" : "Draft", audience: 200, date: status === "Published" ? "Preparing to send" : "Saved just now", deliveryProgress: status === "Published" ? 0 : undefined, deliveryStatus: status === "Published" ? "Preparing demo delivery" : undefined };
     setAnnouncements(old => editingAnnouncement ? old.map(a => a.id === item.id ? item : a) : [item, ...old]);
     setAnnouncementForm(false); setEditingAnnouncement(null);
-    setNotice(status === "Published" ? "Announcement published to 200 enrolled students." : "Announcement saved as a draft.");
+    if (status === "Published") {
+      setPublishingId(item.id);
+      setNotice("Publishing workflow started for the 200-student demo audience.");
+    } else setNotice("Announcement saved as a draft.");
   }
   function deleteAnnouncement(id) {
     setAnnouncements(old => old.filter(a => a.id !== id));
@@ -193,7 +269,7 @@ function ProfessorApp() {
           <div className="module-toolbar"><label className="search-field"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Find a module"/></label><span className="muted small">Showing {filteredModules.length} of {modules.length}</span></div>
           <div className="module-list">{filteredModules.map(m => <div className="module-item" key={m.id}>
             <button className="module-row" onClick={() => setExpanded(expanded === m.id ? 0 : m.id)}><span className="module-number">{String(m.id).padStart(2,"0")}</span><span className="module-main"><b>{m.title}</b><small>{m.count} materials <span>·</span> {m.description}</small></span><span className={"status " + (m.status === "published" ? "status-published" : "status-draft")}>{m.status === "published" ? "Published" : "Draft"}</span><span className="row-chevron">{expanded === m.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</span></button>
-            {expanded === m.id && <div className="module-expanded"><div className="expanded-info"><b>Module {String(m.id).padStart(2,"0")}</b><span>{m.description}</span></div><div className="expanded-actions">{m.status === "draft" && <button className="button primary small-button" onClick={() => publishModule(m.id)}>Publish module</button>}<button className="button secondary small-button" onClick={() => {setSelectedModule(String(m.id));setPage("upload");}}> <Plus size={14}/> Add material</button></div>{files.filter(f => Number(f.destination) === m.id).map(f => <div className="file-row" key={f.id}><FileText size={16}/><span>{f.title || f.name}</span><span className={"status " + (f.status === "Published" ? "status-published" : "status-draft")}>{f.status}</span></div>)}</div>}
+            {expanded === m.id && <div className="module-expanded"><div className="expanded-info"><b>Module {String(m.id).padStart(2,"0")}</b><span>{m.description}</span></div><div className="expanded-actions">{m.status === "draft" && <button className="button primary small-button" onClick={() => publishModule(m.id)}>Publish module</button>}<button className="button secondary small-button" onClick={() => {setSelectedModule(String(m.id));setPage("upload");}}> <Plus size={14}/> Add material</button></div>{files.filter(f => Number(f.destination) === m.id).map(f => <div className="file-row" key={f.id}><FileText size={16}/><span>{f.title || f.name}</span><span className={"status " + (f.status === "Published" ? "status-published" : "status-draft")}>{f.status}</span><button className="icon-button tiny" type="button" onClick={() => downloadMaterial(f)} title="Download saved file" aria-label={"Download " + f.name}><Download size={14}/></button></div>)}</div>}
           </div>)}</div>
         </section>}
         {page === "upload" && <div className="upload-layout">
@@ -207,13 +283,13 @@ function ProfessorApp() {
         </div>}
         {page === "announcements" && <section className="panel"><div className="panel-head"><div><h2>Course announcements</h2><p>Keep the class informed about deadlines, changes and course updates.</p></div><span className="audience-chip"><Users size={15}/> 200 students</span></div>
           <div className="announcement-tabs"><span className="tab-active">All announcements <b>{announcements.length}</b></span><span>Published <b>{announcements.filter(a=>a.status==="Published").length}</b></span><span>Drafts <b>{announcements.filter(a=>a.status==="Draft").length}</b></span></div>
-          <div className="announcement-list">{announcements.map(a => <article className="announcement-item" key={a.id}><div className="announcement-icon"><Megaphone size={18}/></div><div className="announcement-content"><div className="announcement-meta"><span>{a.category}</span><span>·</span><span>{a.date}</span></div><h3>{a.title}</h3><p>{a.body}</p><div className="announcement-bottom"><span className={"status " + (a.status === "Published" ? "status-published" : "status-draft")}>{a.status}</span><span className="audience-text"><Users size={14}/> {a.status === "Published" ? a.audience + " students notified" : "Audience · " + a.audience + " students"}</span></div></div><div className="announcement-actions"><button className="icon-button" onClick={() => openAnnouncement(a)} aria-label="Edit announcement"><Pencil size={16}/></button><button className="icon-button" onClick={() => deleteAnnouncement(a.id)} aria-label="Delete announcement"><Trash2 size={16}/></button></div></article>)}</div>
+          <div className="announcement-list">{announcements.map(a => <article className="announcement-item" key={a.id}><div className="announcement-icon"><Megaphone size={18}/></div><div className="announcement-content"><div className="announcement-meta"><span>{a.category}</span><span>·</span><span>{a.date}</span></div><h3>{a.title}</h3><p>{a.body}</p><div className="announcement-bottom"><span className={"status " + (a.status === "Published" ? "status-published" : "status-draft")}>{a.status}</span><span className="audience-text"><Users size={14}/> {a.status === "Published" ? "Demo audience · " + a.audience : "Audience · " + a.audience + " students"}</span></div>{a.status === "Publishing" && <div className="delivery-progress"><div className="queue-meta"><span>{a.deliveryStatus || "Sending demo notifications"}</span><b>{a.deliveryProgress || 0}%</b></div><div className="progress-track"><span style={{width:(a.deliveryProgress || 0)+"%"}}/></div><small>Simulated delivery to 200 students — no real notifications are sent.</small></div>}{a.status === "Published" && a.deliveryProgress === 100 && <small className="delivery-complete">Demo workflow completed for 200 students · No real notifications sent</small>}</div><div className="announcement-actions"><button className="icon-button" onClick={() => openAnnouncement(a)} aria-label="Edit announcement"><Pencil size={16}/></button><button className="icon-button" onClick={() => deleteAnnouncement(a.id)} aria-label="Delete announcement"><Trash2 size={16}/></button></div></article>)}</div>
           {announcements.length === 0 && <div className="empty-state"><Megaphone size={26}/><h3>No announcements yet</h3><p>Create your first course update to reach all enrolled students.</p><button className="button primary" onClick={() => openAnnouncement(null)}>Create announcement</button></div>}
         </section>}
       </div>
       <footer className="footer"><span>Scholera <span>·</span> Faculty workspace</span><span>Course content is saved in this browser</span></footer>
     </main>
-    {announcementForm && <div className="modal-backdrop" onMouseDown={e => {if(e.target === e.currentTarget)setAnnouncementForm(false);}}><form className="announcement-modal" onSubmit={e => {e.preventDefault();saveAnnouncement("Published");}}><div className="modal-head"><div><div className="eyebrow">COURSE COMMUNICATION</div><h2>{editingAnnouncement ? "Edit announcement" : "New announcement"}</h2></div><button type="button" className="icon-button" onClick={() => setAnnouncementForm(false)}><X size={19}/></button></div><div className="modal-body"><div className="field"><label>Announcement title</label><input autoFocus value={announcementTitle} onChange={e => setAnnouncementTitle(e.target.value)} placeholder="Give your announcement a clear title"/></div><div className="field"><label>Category</label><select value={announcementCategory} onChange={e => setAnnouncementCategory(e.target.value)}>{["Course update","Exam advisory","Reminder","Schedule change","Important notice"].map(x => <option key={x}>{x}</option>)}</select></div><div className="field"><label>Message</label><textarea rows="7" value={announcementBody} onChange={e => setAnnouncementBody(e.target.value)} placeholder="Write your message to students..."/></div><div className="recipient-box"><div className="recipient-icon"><Users size={17}/></div><div><b>All enrolled students</b><span>This announcement will be sent to the full course roster.</span></div><strong>200</strong></div></div><div className="modal-footer"><span className="muted small">You can save this as a draft first.</span><button type="button" className="button secondary" onClick={() => saveAnnouncement("Draft")}>Save draft</button><button type="submit" className="button primary"><Send size={15}/> Publish to 200</button></div></form></div>}
+    {announcementForm && <div className="modal-backdrop" onMouseDown={e => {if(e.target === e.currentTarget)setAnnouncementForm(false);}}><form className="announcement-modal" onSubmit={e => {e.preventDefault();saveAnnouncement("Published");}}><div className="modal-head"><div><div className="eyebrow">COURSE COMMUNICATION</div><h2>{editingAnnouncement ? "Edit announcement" : "New announcement"}</h2></div><button type="button" className="icon-button" onClick={() => setAnnouncementForm(false)}><X size={19}/></button></div><div className="modal-body"><div className="field"><label>Announcement title</label><input autoFocus value={announcementTitle} onChange={e => setAnnouncementTitle(e.target.value)} placeholder="Give your announcement a clear title"/></div><div className="field"><label>Category</label><select value={announcementCategory} onChange={e => setAnnouncementCategory(e.target.value)}>{["Course update","Exam advisory","Reminder","Schedule change","Important notice"].map(x => <option key={x}>{x}</option>)}</select></div><div className="field"><label>Message</label><textarea rows="7" value={announcementBody} onChange={e => setAnnouncementBody(e.target.value)} placeholder="Write your message to students..."/></div><div className="recipient-box"><div className="recipient-icon"><Users size={17}/></div><div><b>All enrolled students</b><span>This announcement will be sent to the full course roster.</span></div><strong>200</strong></div></div><div className="modal-footer"><span className="muted small">Publishing is a simulated 200-student demo workflow.</span><button type="button" className="button secondary" onClick={() => saveAnnouncement("Draft")}>Save draft</button><button type="submit" className="button primary"><Send size={15}/> Start publishing</button></div></form></div>}
     {notice && <div className="toast"><CheckCircle2 size={17}/>{notice}<button onClick={() => setNotice("")}><X size={15}/></button></div>}
   </div>;
 }
