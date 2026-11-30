@@ -727,6 +727,69 @@ body {
   .lecture-notes-page { padding-left: 1rem !important; padding-right: 1rem !important; }
 }
 
+
+/* Lecture notes layout repair: undo global workspace-sidebar rules inside the page grid */
+.lecture-notes-page aside {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  flex: initial !important;
+}
+.lecture-notes-page aside > div {
+  gap: 0 !important;
+}
+.lecture-notes-page aside > div:last-child > div {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.lecture-notes-page aside > div:last-child > div * {
+  color: inherit;
+}
+.lecture-notes-page aside > div:last-child .space-y-3 > div {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.lecture-notes-page aside > div:last-child .space-y-3 > div + div {
+  border-top: 1px solid #eef0f3 !important;
+  padding-top: .65rem !important;
+}
+.lecture-notes-page aside > div:first-child,
+.lecture-notes-page aside > div:last-child {
+  width: 100% !important;
+  min-width: 0 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+.lecture-notes-page section {
+  min-width: 0 !important;
+}
+.lecture-notes-page section > div,
+.lecture-notes-page section article {
+  min-width: 0;
+}
+.lecture-notes-page .grid {
+  min-width: 0;
+}
+.lecture-notes-page .truncate {
+  min-width: 0;
+}
+.lecture-notes-page .space-y-3 > div,
+.lecture-notes-page .space-y-2\.5 > div {
+  box-shadow: none !important;
+}
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
