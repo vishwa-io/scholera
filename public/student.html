@@ -353,6 +353,79 @@ body {
 }
 #root aside > div:last-child > div * { color:#52677e !important; }
 
+
+/* Final light-theme correction: remove navy from the student shell and sidebar */
+#root > div,
+#root header,
+#root aside {
+  background: #ffffff !important;
+  color: var(--student-ink) !important;
+}
+#root header {
+  border-bottom: 1px solid var(--student-border) !important;
+}
+#root aside {
+  width: 270px !important;
+  min-width: 270px !important;
+  border-right: 1px solid var(--student-border) !important;
+  padding: 1.5rem 1rem !important;
+}
+#root aside > div:first-child { gap: 1.5rem !important; }
+#root aside nav { display: flex !important; flex-direction: column !important; gap: .25rem !important; }
+#root aside nav a,
+#root aside nav button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: .75rem !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: .625rem .875rem !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #596273 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+#root aside nav a > div { display: flex !important; align-items: center !important; gap: .75rem !important; }
+#root aside nav a *,
+#root aside nav button * { color: inherit !important; }
+#root aside nav a[class*="bg-[#52677e]"],
+#root aside nav button[class*="bg-[#52677e]"] {
+  background: #171717 !important;
+  color: #ffffff !important;
+  border-color: #171717 !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.12) !important;
+  font-weight: 700 !important;
+}
+#root aside nav a[class*="bg-[#52677e]"] *,
+#root aside nav button[class*="bg-[#52677e]"] * { color: #ffffff !important; }
+#root aside nav a:not([class*="bg-[#52677e]"]):hover,
+#root aside nav button:not([class*="bg-[#52677e]"]):hover {
+  background: #f0f1f4 !important;
+  color: #171717 !important;
+  border-color: #e4e6eb !important;
+}
+#root aside nav p {
+  color: #9299a5 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+#root aside > div:last-child > div {
+  background: #f5f6f9 !important;
+  border: 1px solid var(--student-border) !important;
+  border-radius: 12px !important;
+}
+#root aside > div:last-child > div * { color: #596273 !important; }
+#root aside > div:first-child > a h2 { color: #171717 !important; }
+#root aside > div:first-child > a p { color: #687080 !important; }
+#root aside > div:first-child > a i { color: #171717 !important; }
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
