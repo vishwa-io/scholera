@@ -6,3 +6,28 @@
 
 /* Workspace selection and role switching */
 .role-gate{min-height:100vh;background:#f7f8fa;color:#263447;display:flex;flex-direction:column;padding:34px 6vw;font-family:Inter,system-ui,sans-serif}.role-brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.7px}.role-brand svg{color:#52677e}.role-content{width:min(880px,100%);margin:auto}.role-content .eyebrow{color:#718096;font-size:11px;font-weight:800;letter-spacing:1.4px}.role-content h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.8px;margin:12px 0 8px}.role-content>p{color:#718096;margin:0 0 34px}.role-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.role-card{background:#fff;border:1px solid #e2e7ed;border-radius:16px;padding:26px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-height:245px;cursor:pointer;transition:.18s}.role-card:hover{border-color:#9aaabd;transform:translateY(-2px);box-shadow:0 12px 30px #26344712}.role-card-icon{width:46px;height:46px;border-radius:12px;background:#edf1f5;color:#52677e;display:grid;place-items:center}.role-card b{font-size:20px}.role-card>span:not(.role-card-icon){color:#718096;font-size:14px;line-height:1.6}.role-card strong{display:flex;align-items:center;gap:8px;color:#52677e;font-size:13px;margin-top:auto}.role-foot{color:#9aa4b2;text-align:center;font-size:12px}.role-switch{position:fixed;right:22px;bottom:20px;z-index:1000;background:#fff;border:1px solid #dce2e9;color:#52677e;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700;box-shadow:0 4px 16px #26344714;cursor:pointer}.student-frame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f7f8fa}.role-switch:has(+ .student-frame){bottom:20px}@media(max-width:640px){.role-gate{padding:24px 18px}.role-cards{grid-template-columns:1fr}.role-card{min-height:190px;padding:22px}}
+
+
+/* Scholera visual refinement */
+.role-gate{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#f8fafc 0%,#f1f4f8 55%,#edf1f6 100%);padding:30px clamp(22px,6vw,88px) 24px}
+.role-gate:before,.role-gate:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.role-gate:before{width:520px;height:520px;right:-190px;top:-230px;background:radial-gradient(circle,#dfe7f0 0%,rgba(223,231,240,0) 70%)}
+.role-gate:after{width:420px;height:420px;left:-210px;bottom:-230px;background:radial-gradient(circle,#e5eaf1 0%,rgba(229,234,241,0) 70%)}
+.role-brand{font-size:23px;letter-spacing:-.9px;color:#263447}
+.role-brand svg{width:35px;height:35px;padding:7px;border-radius:10px;background:#263447;color:#fff}
+.role-content{max-width:920px;padding:56px 0 64px}
+.role-content .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #dce3eb;border-radius:999px;background:#ffffffa8;color:#66778b;font-size:10px;letter-spacing:1.5px}
+.role-content h1{font:600 clamp(38px,5.5vw,58px)/1.08 Newsreader,Georgia,serif;letter-spacing:-1.8px;color:#202b3b;margin:20px 0 12px}
+.role-content>p{font-size:14px;line-height:1.7;color:#718096;margin:0 0 38px}
+.role-cards{gap:16px}
+.role-card{position:relative;min-height:260px;padding:27px 28px 25px;border:1px solid #dfe5ec;border-radius:15px;background:rgba(255,255,255,.88);box-shadow:0 8px 24px rgba(38,52,71,.035);gap:14px}
+.role-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px #fff}
+.role-card:hover{transform:translateY(-4px);border-color:#aab8c8;box-shadow:0 18px 40px rgba(38,52,71,.09)}
+.role-card-icon{width:48px;height:48px;border-radius:12px;background:#edf1f5;color:#42566f}
+.role-card b{font:600 23px Newsreader,Georgia,serif;color:#253246}
+.role-card>span:not(.role-card-icon){max-width:330px;font-size:13px;line-height:1.75;color:#778394}
+.role-card strong{font-size:12px;color:#405873;padding-top:12px}
+.role-foot{font-size:11px;color:#8b96a5;letter-spacing:.2px}
+.role-switch{right:24px;bottom:22px;padding:10px 15px;border-radius:8px;background:#fff;border-color:#dce3eb;color:#455b74;box-shadow:0 5px 18px rgba(31,45,63,.1)}
+.role-switch:hover{background:#f5f7fa}
+@media(max-width:640px){.role-gate{padding:22px 18px 18px}.role-content{padding:46px 0}.role-content h1{font-size:39px}.role-content>p{margin-bottom:26px}.role-card{min-height:210px;padding:22px}.role-cards{gap:12px}}
