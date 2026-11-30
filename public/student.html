@@ -1891,10 +1891,10 @@ body {
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <button onClick={() => alert("Previewing PDF Syllabus for BO CDA 105...")} className="px-3 py-1.5 text-xs font-medium text-slate-300 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 transition">
+                          <button onClick={() => window.previewDummyPdf()} className="px-3 py-1.5 text-xs font-medium text-slate-300 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 transition">
                             Preview
                           </button>
-                          <button onClick={() => alert("Downloading Syllabus_CDA105.pdf")} className="px-3 py-1.5 text-xs font-medium text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] transition">
+                          <button onClick={() => window.downloadDummyPdf()} className="px-3 py-1.5 text-xs font-medium text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] transition">
                             Download
                           </button>
                         </div>
@@ -2449,10 +2449,10 @@ body {
                           <span>8.4 MB</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <button onClick={() => alert("Previewing L06 visual slides...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
+                          <button onClick={() => window.previewDummyPdf()} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
                             <i className="fa-regular fa-eye"></i>
                           </button>
-                          <button onClick={() => alert("Downloading L06 Slides (8.4MB)...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
+                          <button onClick={() => window.downloadDummyPdf()} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
                             <i className="fa-solid fa-download"></i>
                           </button>
                         </div>
@@ -2524,13 +2524,13 @@ body {
                             </span>
                             <div className="flex items-center gap-1.5">
                               <button 
-                                onClick={() => alert(`Previewing ${item.filename}`)}
+                                onClick={() => window.previewDummyPdf()}
                                 className="px-2.5 py-1 text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
                               >
                                 Preview
                               </button>
                               <button 
-                                onClick={() => alert(`Downloading ${item.filename} (${item.size})`)}
+                                onClick={() => window.downloadDummyPdf()}
                                 className="p-1.5 text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
                                 title="Download File"
                               >
@@ -2951,14 +2951,14 @@ body {
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <button 
-                          onClick={() => alert("Previewing seating allocation PDF...")}
+                          onClick={() => window.previewDummyPdf()}
                           className="px-3 py-1.5 text-xs font-semibold text-slate-200 bg-slate-700 border border-slate-600 rounded-lg hover:bg-slate-600 transition flex items-center gap-1.5"
                         >
                           <i className="fa-regular fa-eye"></i>
                           Preview
                         </button>
                         <button 
-                          onClick={() => alert("Downloading Midterm_Seating_Allocation_Nov2024.pdf (1.84 MB)...")}
+                          onClick={() => window.downloadDummyPdf()}
                           className="px-3 py-1.5 text-xs font-semibold text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] transition flex items-center gap-1.5 shadow-sm shadow-[#52677e]/20"
                         >
                           <i className="fa-solid fa-download"></i>
@@ -3088,6 +3088,68 @@ body {
         </div>
       );
     }
+
+    // Shared dummy PDF preview used by every PDF Preview action in the student workspace.
+    window.previewDummyPdf = function () {
+      const existing = document.getElementById("dummy-pdf-viewer");
+      if (existing) existing.remove();
+      const modal = document.createElement("div");
+      modal.id = "dummy-pdf-viewer";
+      modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,18,24,.78);display:flex;align-items:center;justify-content:center;padding:18px;";
+      modal.innerHTML = `
+        <section style="width:min(1100px,100%);height:min(850px,94vh);background:#f4f5f7;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.35)">
+          <header style="height:54px;flex:none;background:#fff;border-bottom:1px solid #e2e5ea;display:flex;align-items:center;gap:10px;padding:0 16px;color:#171717;font:600 13px Arial,sans-serif">
+            <span style="flex:1">dummy_university_sample.pdf</span>
+            <button id="pdf-doodle-toggle" type="button" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#171717;cursor:pointer">Draw</button>
+            <button id="pdf-doodle-clear" type="button" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#171717;cursor:pointer">Clear</button>
+            <a href="/dummy_university_sample.pdf" download="dummy_university_sample.pdf" style="padding:8px 12px;border-radius:7px;background:#171717;color:#fff;text-decoration:none">Download</a>
+            <button id="pdf-viewer-close" type="button" aria-label="Close PDF preview" style="padding:8px 12px;border:0;border-radius:7px;background:#e8eaf0;color:#171717;cursor:pointer">Close</button>
+          </header>
+          <div id="pdf-viewer-stage" style="position:relative;flex:1;min-height:0;background:#52565e">
+            <iframe title="Dummy university sample PDF" src="/dummy_university_sample.pdf#toolbar=1&navpanes=1&view=FitH" style="width:100%;height:100%;border:0;background:#fff"></iframe>
+            <canvas id="pdf-doodle-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none"></canvas>
+          </div>
+          <footer id="pdf-viewer-hint" style="padding:7px 14px;background:#fff;border-top:1px solid #e2e5ea;color:#697386;font:12px Arial,sans-serif">Sample document for demonstration only · Not an official university document</footer>
+        </section>`;
+      document.body.appendChild(modal);
+      const canvas = modal.querySelector("#pdf-doodle-canvas");
+      const stage = modal.querySelector("#pdf-viewer-stage");
+      const ctx = canvas.getContext("2d");
+      let drawing = false, enabled = false;
+      const resize = () => {
+        const rect = stage.getBoundingClientRect();
+        const old = document.createElement("canvas");
+        old.width = canvas.width; old.height = canvas.height;
+        old.getContext("2d").drawImage(canvas,0,0);
+        canvas.width = Math.max(1,Math.round(rect.width * devicePixelRatio));
+        canvas.height = Math.max(1,Math.round(rect.height * devicePixelRatio));
+        ctx.drawImage(old,0,0,canvas.width,canvas.height);
+        ctx.strokeStyle = "#e53935"; ctx.lineWidth = 3 * devicePixelRatio; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      };
+      resize();
+      const point = e => { const r=canvas.getBoundingClientRect(); return {x:(e.clientX-r.left)*devicePixelRatio,y:(e.clientY-r.top)*devicePixelRatio}; };
+      modal.querySelector("#pdf-doodle-toggle").onclick = e => {
+        enabled = !enabled;
+        canvas.style.pointerEvents = enabled ? "auto" : "none";
+        e.currentTarget.textContent = enabled ? "Drawing on" : "Draw";
+        e.currentTarget.style.background = enabled ? "#fee2e2" : "#fff";
+        modal.querySelector("#pdf-viewer-hint").textContent = enabled ? "Red doodle mode · Draw over the page with your mouse or finger · Turn Draw off to scroll the PDF" : "Sample document for demonstration only · Not an official university document";
+      };
+      canvas.addEventListener("pointerdown",e=>{if(!enabled)return;drawing=true;canvas.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+      canvas.addEventListener("pointermove",e=>{if(!drawing||!enabled)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+      ["pointerup","pointercancel","lostpointercapture"].forEach(name=>canvas.addEventListener(name,()=>{drawing=false;}));
+      modal.querySelector("#pdf-doodle-clear").onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);
+      modal.querySelector("#pdf-viewer-close").onclick=()=>modal.remove();
+      modal.addEventListener("click",e=>{if(e.target===modal)modal.remove();});
+      const onKey=e=>{if(e.key==="Escape"){modal.remove();document.removeEventListener("keydown",onKey);}};
+      document.addEventListener("keydown",onKey);
+    };
+    window.downloadDummyPdf = function () {
+      const link = document.createElement("a");
+      link.href = "/dummy_university_sample.pdf";
+      link.download = "dummy_university_sample.pdf";
+      document.body.appendChild(link); link.click(); link.remove();
+    };
 
     function App() {
       return (
