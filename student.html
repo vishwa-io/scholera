@@ -289,6 +289,70 @@ body {
   #root main > div.max-w-7xl { border-radius: 12px !important; }
   #root article.group { border-radius: 11px !important; }
 }
+
+/* Restore the original student sidebar/navigation appearance */
+#root aside {
+  width:270px !important;
+  background:#ffffff !important;
+  border-right:1px solid #e2e8f0 !important;
+  padding:1.5rem 1rem !important;
+}
+#root aside > div { gap:1.5rem !important; }
+#root aside nav { display:flex; flex-direction:column; gap:.25rem !important; }
+#root aside nav a,
+#root aside nav button {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100%;
+  min-height:40px;
+  padding:.625rem .875rem !important;
+  border-radius:.5rem !important;
+  border:1px solid transparent !important;
+  background:transparent !important;
+  color:#64748b !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  box-shadow:none !important;
+  text-decoration:none !important;
+}
+#root aside nav a *,
+#root aside nav button * { color:inherit !important; }
+#root aside nav a[class*="bg-[#52677e]"],
+#root aside nav button[class*="bg-[#52677e]"] {
+  background:#52677e !important;
+  color:#ffffff !important;
+  border-color:#52677e !important;
+  box-shadow:0 4px 10px rgba(82,103,126,.18) !important;
+  font-weight:700 !important;
+}
+#root aside nav a[class*="bg-[#52677e]"] *,
+#root aside nav button[class*="bg-[#52677e]"] * { color:#ffffff !important; }
+#root aside nav a:not([class*="bg-[#52677e]"]):hover,
+#root aside nav button:not([class*="bg-[#52677e]"]):hover {
+  background:#f1f3f6 !important;
+  color:#334155 !important;
+  border-color:#e7eaf0 !important;
+}
+#root aside nav a:focus-visible,
+#root aside nav button:focus-visible {
+  outline:2px solid #94a3b8 !important;
+  outline-offset:2px;
+}
+#root aside nav p {
+  color:#94a3b8 !important;
+  font-size:10px !important;
+  font-weight:700 !important;
+  letter-spacing:.08em !important;
+  text-transform:uppercase !important;
+}
+#root aside > div:last-child > div {
+  background:#f1f3f6 !important;
+  border:1px solid #e2e8f0 !important;
+  border-radius:12px !important;
+}
+#root aside > div:last-child > div * { color:#52677e !important; }
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
