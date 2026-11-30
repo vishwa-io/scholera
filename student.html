@@ -127,46 +127,61 @@
       background: #475569;
     }
     
-    /* Full student workspace light theme: match Professor workspace */
-    html, body, #root { background:#f7f8fa !important; color:#202733 !important; color-scheme:light !important; }
+    
+    /* Student-only pastel design system. Professor workspace is untouched. */
+    :root { color-scheme:light; --stu-ink:#202124; --stu-muted:#626875; --stu-line:#e9e6ee; --stu-paper:#fff; --stu-bg:#fbfafc; --stu-lav:#eee8fb; --stu-lav-strong:#ddd0f5; --stu-pink:#fbe8ef; --stu-mint:#e4f3eb; --stu-peach:#fff0e3; --stu-sky:#e7f1fb; }
+    html, body, #root { background:var(--stu-bg) !important; color:var(--stu-ink) !important; color-scheme:light !important; }
     body { font-family:Inter,Arial,sans-serif !important; }
+    #root main, #root section, #root article { color:var(--stu-ink); }
     #root .bg-slate-950, #root .bg-slate-900, #root .bg-slate-800,
-    #root .bg-slate-700, #root .bg-slate-800\/30, #root .bg-slate-800\/40,
-    #root .bg-slate-800\/50, #root .bg-slate-800\/60, #root .bg-slate-800\/80,
-    #root .bg-slate-800\/90, #root .bg-slate-900\/60, #root .bg-slate-900\/80 {
-      background-color:#ffffff !important;
+    #root .bg-slate-700, #root [class*="bg-slate-800/"], #root [class*="bg-slate-900/"] {
+      background-color:#fff !important;
     }
-    #root .bg-slate-700, #root .bg-slate-800\/30, #root .bg-slate-800\/40,
-    #root .bg-slate-800\/50, #root .bg-slate-800\/60, #root .bg-slate-800\/80,
-    #root .bg-slate-800\/90, #root .bg-slate-900\/60, #root .bg-slate-900\/80 {
-      background-color:#f5f6f8 !important;
-    }
-    #root [class*="border-slate-"] { border-color:#e7e9ed !important; }
+    #root [class*="border-slate-"] { border-color:var(--stu-line) !important; }
     #root .text-white, #root .text-slate-100, #root .text-slate-200,
-    #root .text-slate-300, #root .text-slate-400 { color:#66717f !important; }
-    #root .text-slate-500 { color:#78818d !important; }
+    #root .text-slate-300, #root .text-slate-400, #root .text-slate-500,
     #root .text-slate-600, #root .text-slate-700, #root .text-slate-800,
-    #root .text-slate-900 { color:#354151 !important; }
-    #root .bg-\\[\\#52677e\\] { background-color:#263447 !important; }
-    #root .bg-\\[\\#52677e\\] .text-white,
-    #root .bg-\\[\\#40566f\\] .text-white { color:#ffffff !important; }
-    #root .text-\\[\\#52677e\\] { color:#536275 !important; }
-    #root .border-\\[\\#52677e\\] { border-color:#dfe3e8 !important; }
+    #root .text-slate-900 { color:var(--stu-ink) !important; }
+    #root .text-\\[\\#52677e\\] { color:#6d5b91 !important; }
+    #root .bg-\\[\\#52677e\\], #root .bg-\\[\\#40566f\\] {
+      background-color:var(--stu-lav-strong) !important; color:var(--stu-ink) !important;
+      border-color:#d6c8ee !important; box-shadow:0 2px 7px rgba(105,83,145,.08) !important;
+    }
+    #root .bg-\\[\\#52677e\\] *, #root .bg-\\[\\#40566f\\] * { color:var(--stu-ink) !important; }
     #root .hover\\:bg-slate-700:hover, #root .hover\\:bg-slate-800:hover,
     #root .hover\\:bg-slate-900:hover, #root .hover\\:bg-slate-800\\/80:hover {
-      background-color:#f1f3f5 !important;
+      background-color:#f3eff9 !important;
     }
-    #root .hover\\:text-white:hover { color:#263447 !important; }
+    #root .hover\\:text-white:hover { color:var(--stu-ink) !important; }
+    #root button[class*="bg-slate-"], #root a[class*="bg-slate-"] {
+      background-color:#f1edf8 !important; color:var(--stu-ink) !important;
+      border-color:#e5ddef !important;
+    }
+    #root button[class*="bg-slate-"]:hover, #root a[class*="bg-slate-"]:hover {
+      background-color:#e8e0f4 !important;
+    }
+    #root aside { background:#fff !important; border-color:var(--stu-line) !important; }
+    #root aside a, #root aside button { color:#292733 !important; }
+    #root aside a.bg-\\[\\#52677e\\], #root aside a.bg-\\[\\#52677e\\] * {
+      background-color:var(--stu-lav) !important; color:#29223a !important;
+    }
+    #root header { background:rgba(255,255,255,.96) !important; border-color:var(--stu-line) !important; }
+    #root input, #root select, #root textarea {
+      color:var(--stu-ink) !important; background:#fff !important; border-color:#e4dfea !important;
+    }
+    #root input::placeholder, #root textarea::placeholder { color:#85818d !important; }
+    #root .bg-emerald-50 { background:#e4f3eb !important; }
+    #root .bg-rose-50 { background:#fbe8ef !important; }
+    #root .bg-amber-50 { background:#fff0df !important; }
+    #root .bg-sky-50, #root .bg-blue-50 { background:#e7f1fb !important; }
+    #root .bg-purple-50, #root .bg-violet-50 { background:#eee8fb !important; }
+    #root .donut-chart { background:conic-gradient(#cdb8ed 0deg 216deg,#e5eaf0 216deg 360deg) !important; }
     #root .shadow-md, #root .shadow-xl, #root .shadow-2xl {
-      box-shadow:0 4px 16px rgba(38,52,71,.06) !important;
+      box-shadow:0 5px 18px rgba(42,34,58,.07) !important;
     }
-    #root .donut-chart { background:conic-gradient(#52677e 0deg 216deg,#dfe4ea 216deg 360deg) !important; }
-    #root aside, #root header { color:#354151; }
-    #root aside a, #root aside button { color:#626d7a; }
-    #root aside a.bg-\\[\\#52677e\\], #root aside a.bg-\\[\\#52677e\\] * { color:#fff !important; }
-    ::-webkit-scrollbar-track { background:#f7f8fa !important; }
-    ::-webkit-scrollbar-thumb { background:#d5d9df !important; border-radius:999px; }
-    ::-webkit-scrollbar-thumb:hover { background:#b9c0ca !important; }
+    ::-webkit-scrollbar-track { background:var(--stu-bg) !important; }
+    ::-webkit-scrollbar-thumb { background:#dcd5e6 !important; border-radius:999px; }
+    ::-webkit-scrollbar-thumb:hover { background:#c9bddb !important; }
   </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
