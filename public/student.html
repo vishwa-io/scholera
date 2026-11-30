@@ -115,31 +115,39 @@ body {
 #root [class*="bg-slate-900/"], #root [class*="bg-slate-800/"],
 #root [class*="bg-slate-700/"] { background-color: #fff !important; }
 
-/* Sidebar navigation */
-#root aside a, #root aside button {
-  color: #414754 !important;
+/* Sidebar navigation — restore the original student workspace navbar */
+#root aside nav a,
+#root aside nav button {
+  color: #52677e !important;
   background: transparent !important;
   border: 1px solid transparent !important;
   border-radius: 9px !important;
   box-shadow: none !important;
-  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+  padding: .625rem .875rem !important;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
 }
-#root aside a:hover, #root aside button:hover {
-  color: #111 !important;
-  background: var(--student-hover) !important;
-  border-color: #e8e9ed !important;
+#root aside nav a:hover,
+#root aside nav button:hover {
+  color: #26384b !important;
+  background: #edf1f5 !important;
+  border-color: #e1e6ed !important;
 }
-#root aside a:focus-visible, #root aside button:focus-visible {
-  outline: 2px solid #8b93a1 !important;
+#root aside nav a[class*="bg-[#52677e]"],
+#root aside nav button[class*="bg-[#52677e]"] {
+  color: #fff !important;
+  background: #52677e !important;
+  border: 1px solid #52677e !important;
+  box-shadow: 0 3px 8px rgba(82,103,126,.16) !important;
+}
+#root aside nav a[class*="bg-[#52677e]"] *,
+#root aside nav button[class*="bg-[#52677e]"] * {
+  color: #fff !important;
+}
+#root aside nav a:focus-visible,
+#root aside nav button:focus-visible {
+  outline: 2px solid #8b9bad !important;
   outline-offset: 2px;
 }
-#root aside a[class*="bg-"], #root aside button[class*="bg-"] {
-  background: #f0f1f4 !important;
-  color: #111 !important;
-  border-color: #dfe2e8 !important;
-}
-#root aside a[class*="bg-"] *, #root aside button[class*="bg-"] * { color: #111 !important; }
-
 /* Buttons: black primary, white outlined secondary */
 #root button, #root a[role="button"] {
   transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
