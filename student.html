@@ -46,147 +46,242 @@
     }
   </script>
 
-  <style>
-    /* Custom visual patterns for course banners */
-    .bg-pattern-yellow-dots {
-      background-color: #fef9c3;
-      background-image: radial-gradient(#93c5fd 2.5px, transparent 2.5px);
-      background-size: 20px 20px;
-    }
-    .dark .bg-pattern-yellow-dots {
-      background-color: #422006;
-      background-image: radial-gradient(#60a5fa 2px, transparent 2px);
-    }
-    
-    .bg-pattern-blue-gingham {
-      background-color: #dbeafe;
-      background-image: 
-        linear-gradient(rgba(147, 197, 253, 0.4) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(147, 197, 253, 0.4) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-    .dark .bg-pattern-blue-gingham {
-      background-color: #1e3a5f;
-      background-image: 
-        linear-gradient(rgba(147, 197, 253, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(147, 197, 253, 0.15) 1px, transparent 1px);
-    }
-    
-    .bg-pattern-pink-grid {
-      background-color: #fce7f3;
-      background-image: 
-        linear-gradient(rgba(244, 114, 182, 0.45) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 114, 182, 0.45) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-    .dark .bg-pattern-pink-grid {
-      background-color: #4c0519;
-      background-image: 
-        linear-gradient(rgba(244, 114, 182, 0.2) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 114, 182, 0.2) 1px, transparent 1px);
-    }
+  
+<style>
+/* ==========================================================
+   SCHOLERA — STUDENT WORKSPACE DESIGN SYSTEM
+   Scoped to the standalone student application only.
+   ========================================================== */
+:root {
+  color-scheme: light;
+  --student-black: #000000;
+  --student-ink: #171717;
+  --student-muted: #687080;
+  --student-subtle: #9299a5;
+  --student-bg: #f5f6f9;
+  --student-surface: #ffffff;
+  --student-border: #e4e6eb;
+  --student-hover: #f0f1f4;
+  --student-radius: 12px;
+  --student-shadow: 0 2px 8px rgba(20, 24, 32, .045);
+  --student-shadow-hover: 0 9px 22px rgba(20, 24, 32, .09);
+  --course-pink: #f8b8c8;
+  --course-lavender: #bdbbfa;
+  --course-peach: #ffd0b3;
+  --course-purple: #e7b8f5;
+  --course-rose: #f5b9e8;
+  --course-mint: #aef0cc;
+}
+html, body, #root {
+  min-height: 100%;
+  background: var(--student-bg) !important;
+  color: var(--student-ink) !important;
+  color-scheme: light !important;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+#root { background: var(--student-bg) !important; }
+#root > div { background: var(--student-bg) !important; color: var(--student-ink); }
 
-    .bg-pattern-pink-dots {
-      background-color: #fdf2f8;
-      background-image: radial-gradient(#4a044e 2.5px, transparent 2.5px);
-      background-size: 16px 16px;
-    }
-    .dark .bg-pattern-pink-dots {
-      background-color: #3b0764;
-      background-image: radial-gradient(#f472b6 2px, transparent 2px);
-    }
+/* Surfaces and page structure */
+#root header,
+#root aside {
+  background: #fff !important;
+  color: var(--student-ink) !important;
+  border-color: var(--student-border) !important;
+}
+#root main { background: var(--student-bg) !important; color: var(--student-ink) !important; }
+#root main > div.max-w-7xl {
+  background: #fff !important;
+  border: 1px solid var(--student-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--student-shadow) !important;
+}
+#root main section { color: var(--student-ink); }
+#root h1, #root h2, #root h3, #root h4,
+#root p, #root label, #root li, #root small { color: var(--student-ink); }
+#root .text-white, #root [class~="text-slate-50"],
+#root [class~="text-slate-100"], #root [class~="text-slate-200"],
+#root [class~="text-slate-300"], #root [class~="text-slate-400"],
+#root [class~="text-slate-500"], #root [class~="text-slate-600"],
+#root [class~="text-slate-700"], #root [class~="text-slate-800"],
+#root [class~="text-slate-900"] { color: var(--student-ink) !important; }
+#root [class*="border-slate-"] { border-color: var(--student-border) !important; }
+#root [class~="bg-slate-950"], #root [class~="bg-slate-900"],
+#root [class~="bg-slate-800"], #root [class~="bg-slate-700"],
+#root [class*="bg-slate-900/"], #root [class*="bg-slate-800/"],
+#root [class*="bg-slate-700/"] { background-color: #fff !important; }
 
-    .bg-pattern-stars {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-    }
-    .dark .bg-pattern-stars {
-      background: linear-gradient(135deg, #2e1065 0%, #172554 100%);
-    }
+/* Sidebar navigation */
+#root aside a, #root aside button {
+  color: #414754 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+#root aside a:hover, #root aside button:hover {
+  color: #111 !important;
+  background: var(--student-hover) !important;
+  border-color: #e8e9ed !important;
+}
+#root aside a:focus-visible, #root aside button:focus-visible {
+  outline: 2px solid #8b93a1 !important;
+  outline-offset: 2px;
+}
+#root aside a[class*="bg-"], #root aside button[class*="bg-"] {
+  background: #f0f1f4 !important;
+  color: #111 !important;
+  border-color: #dfe2e8 !important;
+}
+#root aside a[class*="bg-"] *, #root aside button[class*="bg-"] * { color: #111 !important; }
 
-    .donut-chart {
-      background: conic-gradient(
-        #38bdf8 0deg 216deg,
-        #52677e 216deg 360deg
-      );
-      border-radius: 50%;
-    }
+/* Buttons: black primary, white outlined secondary */
+#root button, #root a[role="button"] {
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+#root button[class*="bg-[#52677e]"], #root a[class*="bg-[#52677e]"],
+#root button[class*="bg-[#40566f]"], #root a[class*="bg-[#40566f]"] {
+  background: var(--student-black) !important;
+  color: #fff !important;
+  border: 1px solid var(--student-black) !important;
+}
+#root button[class*="bg-[#52677e]"] *, #root a[class*="bg-[#52677e]"] *,
+#root button[class*="bg-[#40566f]"] *, #root a[class*="bg-[#40566f]"] * { color: #fff !important; }
+#root button[class*="bg-[#52677e]"]:hover, #root a[class*="bg-[#52677e]"]:hover,
+#root button[class*="bg-[#40566f]"]:hover, #root a[class*="bg-[#40566f]"]:hover {
+  background: #292929 !important;
+  color: #fff !important;
+}
+#root button[class*="bg-slate-"], #root a[class*="bg-slate-"] {
+  background: #fff !important;
+  color: #171717 !important;
+  border-color: #dfe2e8 !important;
+}
+#root button[class*="bg-slate-"]:hover, #root a[class*="bg-slate-"]:hover {
+  background: var(--student-hover) !important;
+  color: #111 !important;
+}
+#root button[class*="bg-slate-"] *, #root a[class*="bg-slate-"] * { color: inherit !important; }
 
-    /* Scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
-    
-    
-    
-    
-    
-    
-    /* Student workspace visual direction: clean LMS with soft course-card colours */
-    :root{color-scheme:light;--student-ink:#172033;--student-muted:#718096;--student-line:#e2e7ef;--student-bg:#f3f6fb;--student-paper:#fff}
-    html,body,#root{min-height:100%;background:var(--student-bg)!important;color:var(--student-ink)!important;color-scheme:light!important}
-    body{font-family:Inter,Arial,sans-serif!important}
-    #root>div{background:var(--student-bg)!important}
-    #root aside{background:#fff!important;border-right:1px solid var(--student-line)!important}
-    #root header{background:#fff!important;border-bottom:1px solid var(--student-line)!important}
-    #root main{background:var(--student-bg)!important}
-    #root main>div.max-w-7xl:first-child{background:#fff!important;border:1px solid #d8dee8!important;border-radius:18px!important;box-shadow:0 8px 28px rgba(29,43,65,.035)!important}
-    #root main>div.max-w-7xl:nth-child(2){background:#f7f8fc!important;border:1px solid #3f4652!important;border-radius:18px!important;box-shadow:none!important}
-    #root [class*="border-slate-"]{border-color:var(--student-line)!important}
-    #root [class~="bg-slate-950"],#root [class~="bg-slate-900"],#root [class~="bg-slate-800"],
-    #root [class~="bg-slate-700"],#root [class*="bg-slate-800/"],#root [class*="bg-slate-900/"]{background:#fff!important}
-    #root [class~="text-white"],#root [class~="text-slate-100"],#root [class~="text-slate-200"],
-    #root [class~="text-slate-300"],#root [class~="text-slate-400"],#root [class~="text-slate-500"],
-    #root [class~="text-slate-600"],#root [class~="text-slate-700"],#root [class~="text-slate-800"],
-    #root [class~="text-slate-900"]{color:var(--student-ink)!important}
-    #root aside a,#root aside button{background:transparent!important;color:#526078!important;border:0!important;border-radius:9px!important}
-    #root aside a:hover,#root aside button:hover{background:#f2f4f8!important;color:#172033!important}
-    #root aside a[class*="bg-[#52677e]"],#root aside a[class*="bg-[#52677e]"] *{background:#eef1f7!important;color:#172033!important}
-    #root a[class*="bg-[#52677e]"],#root button[class*="bg-[#52677e]"],
-    #root a[class*="bg-[#40566f]"],#root button[class*="bg-[#40566f]"]{
-      background:#52677e!important;color:#fff!important;border:1px solid #52677e!important;box-shadow:none!important
-    }
-    #root a[class*="bg-[#52677e]"] *,#root button[class*="bg-[#52677e]"] *,
-    #root a[class*="bg-[#40566f]"] *,#root button[class*="bg-[#40566f]"] *{color:#fff!important}
-    #root a[class~="bg-slate-800"],#root button[class~="bg-slate-800"],#root button[class*="border-slate-"]{
-      background:#fff!important;color:#364256!important;border:1px solid #dce2eb!important
-    }
-    #root a[class~="bg-slate-800"]:hover,#root button[class~="bg-slate-800"]:hover,
-    #root button[class*="border-slate-"]:hover{background:#f1f4f8!important;color:#172033!important}
-    #root input,#root select,#root textarea{background:#fff!important;color:#172033!important;border:1px solid #dce2eb!important}
-    #root input::placeholder,#root textarea::placeholder{color:#8a95a7!important}
-    /* Pastel course tiles like the supplied LMS reference */
-    #root article.group{background:#fff!important;border:1px solid #e2e6ed!important;border-radius:12px!important;box-shadow:0 3px 10px rgba(28,40,60,.045)!important}
-    #root article.group>div:nth-child(1)>div:nth-child(2){border:0!important}
-    #root article.group:nth-child(6n+1)>div:nth-child(1)>div:nth-child(2){background:#f8b5c4!important}
-    #root article.group:nth-child(6n+2)>div:nth-child(1)>div:nth-child(2){background:#b9b9f5!important}
-    #root article.group:nth-child(6n+3)>div:nth-child(1)>div:nth-child(2){background:#ffd0b2!important}
-    #root article.group:nth-child(6n+4)>div:nth-child(1)>div:nth-child(2){background:#e5b5f5!important}
-    #root article.group:nth-child(6n+5)>div:nth-child(1)>div:nth-child(2){background:#f4b7ed!important}
-    #root article.group:nth-child(6n)>div:nth-child(1)>div:nth-child(2){background:#a9f0c9!important}
-    #root article.group>div:nth-child(1)>div:nth-child(2) a{color:#172033!important;font-weight:750!important}
-    #root article.group>div:nth-child(2){background:transparent!important}
-    #root article.group>div:nth-child(2) span,#root article.group>div:nth-child(2) a{color:#536176!important}
-    #root article.group>div:nth-child(2) .bg-slate-700{background:rgba(255,255,255,.72)!important}
-    #root article.group>div:nth-child(1)>div:first-child span{background:rgba(255,255,255,.94)!important;color:#172033!important;border:1px solid #e5e7eb!important}
-    #root .donut-chart{background:conic-gradient(#f05b78 0deg 120deg,#35b8e9 120deg 360deg)!important}
-    #root .donut-chart>div{background:#fff!important}
-    #root section.pt-8>div.border{background:#fffaf1!important;border-color:#eee8dc!important}
-    #root .shadow-md,#root .shadow-xl,#root .shadow-2xl{box-shadow:0 3px 12px rgba(29,43,65,.05)!important}
-    ::-webkit-scrollbar-track{background:var(--student-bg)!important}
-    ::-webkit-scrollbar-thumb{background:#cbd3df!important;border-radius:999px}
-    ::-webkit-scrollbar-thumb:hover{background:#aeb9c9!important}
-  </style>
+/* Inputs and selects */
+#root input, #root select, #root textarea {
+  background: #fff !important;
+  color: var(--student-ink) !important;
+  border: 1px solid #dfe2e8 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+#root input::placeholder, #root textarea::placeholder { color: #9299a5 !important; }
+#root input:focus, #root select:focus, #root textarea:focus {
+  border-color: #9299a5 !important;
+  outline: 2px solid rgba(0,0,0,.06) !important;
+}
+
+/* Course cards — pastel colour fills cover the whole card */
+#root article.group {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(23,23,23,.08) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 2px 7px rgba(20,24,32,.035) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+#root article.group:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--student-shadow-hover) !important;
+  border-color: rgba(23,23,23,.14) !important;
+  background: inherit !important;
+}
+#root article.group:nth-child(6n+1) { background: var(--course-pink) !important; }
+#root article.group:nth-child(6n+2) { background: var(--course-lavender) !important; }
+#root article.group:nth-child(6n+3) { background: var(--course-peach) !important; }
+#root article.group:nth-child(6n+4) { background: var(--course-purple) !important; }
+#root article.group:nth-child(6n+5) { background: var(--course-rose) !important; }
+#root article.group:nth-child(6n) { background: var(--course-mint) !important; }
+#root article.group > div:first-child,
+#root article.group > div:first-child > div,
+#root article.group > div:nth-child(2) {
+  background: transparent !important;
+  border-color: rgba(23,23,23,.09) !important;
+}
+#root article.group > div:first-child > div:first-child {
+  border-bottom: 1px solid rgba(23,23,23,.08) !important;
+}
+#root article.group > div:first-child > div:first-child img {
+  transition: transform .25s ease;
+}
+#root article.group:hover > div:first-child > div:first-child img { transform: scale(1.025); }
+#root article.group a, #root article.group span,
+#root article.group button, #root article.group i {
+  color: #171717 !important;
+}
+#root article.group a:hover { color: #000 !important; text-decoration: underline; }
+#root article.group > div:first-child > div:first-child > span {
+  background: rgba(255,255,255,.88) !important;
+  color: #171717 !important;
+  border: 1px solid rgba(23,23,23,.1) !important;
+  backdrop-filter: blur(5px);
+}
+#root article.group > div:nth-child(2) .bg-slate-700,
+#root article.group > div:nth-child(2) [class*="bg-slate-"] {
+  background: rgba(255,255,255,.62) !important;
+}
+#root article.group > div:nth-child(2) .bg-emerald-500 { background: #159b70 !important; }
+
+/* Course banner pattern classes stay decorative, never dark */
+.bg-pattern-yellow-dots { background-color: #fff2b8 !important; }
+.bg-pattern-blue-gingham { background-color: #dce8ff !important; }
+.bg-pattern-pink-grid { background-color: #f7dce8 !important; }
+.bg-pattern-pink-dots { background-color: #f8e0ef !important; }
+.bg-pattern-stars { background: linear-gradient(135deg,#fff1d9,#ffe0c7) !important; }
+.dark .bg-pattern-yellow-dots, .dark .bg-pattern-blue-gingham,
+.dark .bg-pattern-pink-grid, .dark .bg-pattern-pink-dots,
+.dark .bg-pattern-stars { filter: none !important; }
+
+/* Announcements, course structure, notes, assignments and analytics */
+#root [class*="rounded-xl"][class*="border"],
+#root [class*="rounded-lg"][class*="border"] {
+  border-color: var(--student-border);
+}
+#root [class*="hover:bg-slate-900"]:hover,
+#root [class*="hover:bg-slate-800"]:hover,
+#root [class*="hover:bg-slate-700"]:hover {
+  background: var(--student-hover) !important;
+  color: var(--student-ink) !important;
+}
+#root [class*="hover:bg-slate-900"]:hover *,
+#root [class*="hover:bg-slate-800"]:hover *,
+#root [class*="hover:bg-slate-700"]:hover * { color: var(--student-ink) !important; }
+#root [class*="bg-[#52677e]/20"], #root [class*="bg-[#52677e]/30"] {
+  background: #edf0f5 !important;
+  color: #39465a !important;
+  border-color: #dce2eb !important;
+}
+#root [class*="bg-[#52677e]/20"] *, #root [class*="bg-[#52677e]/30"] * { color: #39465a !important; }
+#root .donut-chart { background: conic-gradient(#f06b86 0deg 120deg,#45b9e8 120deg 360deg) !important; }
+#root .donut-chart > div { background: #fff !important; }
+#root section.pt-8 > div.border { background: #fffaf2 !important; border-color: #eee8dc !important; }
+#root [class*="shadow-md"], #root [class*="shadow-xl"], #root [class*="shadow-2xl"] { box-shadow: var(--student-shadow) !important; }
+
+/* Keep the workspace switch floating above the student app */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--student-bg); }
+::-webkit-scrollbar-thumb { background: #cbd0d8; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #aeb5c0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media (max-width: 640px) {
+  #root main > div.max-w-7xl { border-radius: 12px !important; }
+  #root article.group { border-radius: 11px !important; }
+}
+</style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
