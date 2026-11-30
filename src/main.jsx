@@ -47,7 +47,7 @@ function Icon({ name, size = 17 }) {
   const Component = icons[name] || FileText;
   return <Component {...props} />;
 }
-function App() {
+function ProfessorApp() {
   const [page, setPage] = useState("dashboard");
   const [modules, setModules] = useState(() => readSaved("scholera-modules", initialModules));
   const [announcements, setAnnouncements] = useState(() => readSaved("scholera-announcements", starterAnnouncements));
@@ -218,7 +218,14 @@ function App() {
   </div>;
 }
 
-function Dashboard({ modules, publishedModules, totalMaterials, announcements, setPage, openAnnouncement }) {
+
+function App() {
+  const [role, setRole] = useState(() => localStorage.getItem("scholera-role") || "");
+  const chooseRole = (next) => { localStorage.setItem("scholera-role", next); setRole(next); };
+  if (!role) return <div className="role-gate"><div className="role-brand"><GraduationCap size={22}/> scholera</div><div className="role-content"><span className="eyebrow">YOUR LEARNING SPACE</span><h1>Welcome to Scholera</h1><p>Choose how you’d like to enter your course workspace.</p><div className="role-cards"><button onClick={() => chooseRole("professor")} className="role-card"><span className="role-card-icon"><LayoutDashboard size={24}/></span><b>Professor</b><span>Manage modules, upload course materials and communicate with your students.</span><strong>Enter faculty workspace <ArrowRight size={16}/></strong></button><button onClick={() => chooseRole("student")} className="role-card"><span className="role-card-icon"><GraduationCap size={24}/></span><b>Student</b><span>Explore your courses, find lecture notes and keep up with announcements.</span><strong>Enter student workspace <ArrowRight size={16}/></strong></button></div></div><div className="role-foot">Scholera · Course learning and management</div></div>;
+  return <><button className="role-switch" onClick={() => {localStorage.removeItem("scholera-role");setRole("");}}>Switch workspace</button>{role === "student" ? <iframe title="Student workspace" className="student-frame" src="/student.html"/> : <ProfessorApp/>}</>;
+}
+\nfunction Dashboard({ modules, publishedModules, totalMaterials, announcements, setPage, openAnnouncement }) {
   const recent = announcements.filter(a => a.status === "Published").slice(0,2);
   return <div className="dashboard-content">
     <section className="welcome-strip"><div><span className="eyebrow">AUTUMN SEMESTER · 2026</span><h2>Good morning, Professor.</h2><p>Here’s what’s happening in your course today.</p></div><div className="welcome-date"><CalendarDays size={17}/><span>Week 14 · Course wrap-up</span></div></section>
