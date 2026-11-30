@@ -2182,7 +2182,7 @@ body {
     // SCREEN 3: Lecture Notes Repository
     // ==========================================
     function ScreenLectureNotes() {
-      const readPreference = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
+      const readPreference = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch (error) { return fallback; } };
       const [searchTerm, setSearchTerm] = useState(() => readPreference("scholera-notes-search", ""));
       const [filterLecture, setFilterLecture] = useState(() => readPreference("scholera-notes-filter", "all"));
       const [notesPage, setNotesPage] = useState(() => readPreference("scholera-notes-page", 1));
@@ -2613,7 +2613,7 @@ body {
     // SCREEN 4: Course Announcements & Advisory
     // ==========================================
     function ScreenAnnouncements() {
-      const getSaved = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
+      const getSaved = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch (error) { return fallback; } };
       const [category, setCategory] = useState(() => getSaved("scholera-announcement-category", "all"));
       const [searchQuery, setSearchQuery] = useState(() => getSaved("scholera-announcement-search", ""));
       const [bookmarked, setBookmarked] = useState(() => getSaved("scholera-announcement-bookmarked", true));
