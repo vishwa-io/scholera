@@ -759,6 +759,86 @@ body {
   .lecture-notes-page .grid { min-width: 0 !important; }
 }
 
+
+/* Lecture Notes — reduce the boxed-in look */
+.lecture-notes-page aside > div,
+#root .lecture-notes-page aside > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.lecture-notes-page aside > div > div:first-child {
+  border-bottom: 1px solid #e5e7eb !important;
+  padding-bottom: .75rem !important;
+}
+.lecture-notes-page aside > div + div {
+  border-top: 1px solid #e5e7eb !important;
+  padding-top: 1rem !important;
+}
+.lecture-notes-page aside > div:last-child > div:first-child {
+  border: 0 !important;
+  padding-bottom: .25rem !important;
+}
+.lecture-notes-page aside > div:last-child .space-y-3 > div + div {
+  border-top: 0 !important;
+}
+.lecture-notes-page section > div.bg-slate-900 {
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.lecture-notes-page section > div.bg-slate-900:first-child {
+  background: #ffffff !important;
+  padding: 1rem 0 !important;
+}
+.lecture-notes-page section > div:nth-child(3) .grid > div {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #f5f6f9 !important;
+  box-shadow: none !important;
+  padding: 1rem !important;
+}
+.lecture-notes-page section > div:nth-child(3) .grid > div > div:last-child {
+  border-top: 1px solid #e1e4e9 !important;
+}
+.lecture-notes-page section > div:nth-child(4) .space-y-2\.5 > div {
+  border: 0 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+.lecture-notes-page section > div:nth-child(4) .space-y-2\.5 > div:last-child {
+  border-bottom: 0 !important;
+}
+.lecture-notes-page section > div:nth-child(4) .space-y-2\.5 > div > div:first-child {
+  padding-left: .5rem !important;
+  padding-right: .5rem !important;
+}
+.lecture-notes-page section > div:nth-child(4) .space-y-2\.5 > div > div:last-child {
+  background: #f8f9fb !important;
+  border-top: 1px solid #eef0f3 !important;
+}
+.lecture-notes-page section > div:last-child {
+  border: 0 !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 1rem 0 0 !important;
+}
+.lecture-notes-page input {
+  border: 1px solid #dfe3e8 !important;
+  box-shadow: none !important;
+}
+.lecture-notes-page .notes-banner-icon,
+.lecture-notes-page .notes-code-chip,
+.lecture-notes-page .notes-active-filter {
+  border-radius: 7px !important;
+}
+
 </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
