@@ -2612,7 +2612,8 @@ body {
     // ==========================================
     // SCREEN 4: Course Announcements & Advisory
     // ==========================================
-          const getSaved = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
+    function ScreenAnnouncements() {
+      const getSaved = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
       const [category, setCategory] = useState(() => getSaved("scholera-announcement-category", "all"));
       const [searchQuery, setSearchQuery] = useState(() => getSaved("scholera-announcement-search", ""));
       const [bookmarked, setBookmarked] = useState(() => getSaved("scholera-announcement-bookmarked", true));
