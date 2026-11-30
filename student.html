@@ -429,62 +429,102 @@ body {
 
 
 
-/* Course detail visual correction: softer assignment card and explicit contrast */
-.course-detail-page .bg-\\[\\#52677e\\] {
-  background-color: #171717 !important;
-  color: #ffffff !important;
+/* Course detail page theme — scoped to this page; navbar/sidebar are untouched */
+.course-detail-page {
+  color: #171717 !important;
+  background: #f5f6f9 !important;
 }
-.course-detail-page .bg-\\[\\#52677e\\] * {
-  color: #ffffff !important;
-}
-.course-detail-page .border-2.border-\\[\\#52677e\\] {
-  border: 1px solid #e5e7eb !important;
-  box-shadow: none !important;
-  background: #f8f9fb !important;
-}
-.course-detail-page .border-2.border-\\[\\#52677e\\] .bg-\\[\\#52677e\\] {
+.course-detail-page > div:first-child {
   background: #ffffff !important;
-  color: #171717 !important;
   border: 1px solid #e5e7eb !important;
-  box-shadow: none !important;
+  color: #596273 !important;
 }
-.course-detail-page .border-2.border-\\[\\#52677e\\] .bg-\\[\\#52677e\\] i {
-  color: #171717 !important;
+.course-detail-page > div:nth-child(2) {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 8px 24px rgba(20, 25, 35, .05) !important;
 }
-.course-detail-page .border-2.border-\\[\\#52677e\\] .text-white {
-  color: #171717 !important;
+.course-detail-page .course-index-panel,
+.course-detail-page .course-content-panel {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
 }
-.course-detail-page .border-2.border-\\[\\#52677e\\] button {
-  background: #171717 !important;
-  color: #ffffff !important;
-}
-.course-detail-page .border-2.border-\\[\\#52677e\\] button * {
-  color: #ffffff !important;
-}
-.course-detail-page .pl-4 > .bg-\\[\\#52677e\\] {
+.course-detail-page .course-index-active {
   display: block !important;
   min-height: 30px !important;
   padding: 7px 10px !important;
+  border-radius: 6px !important;
   background: #171717 !important;
   color: #ffffff !important;
   line-height: 1.3 !important;
 }
+.course-detail-page .course-index-active * { color: #ffffff !important; }
+.course-detail-page .course-section-card {
+  background: #f8f9fb !important;
+  border-color: #e5e7eb !important;
+}
+.course-detail-page .course-detail-heading { color: #171717 !important; }
+.course-detail-page .course-detail-muted { color: #687080 !important; }
+.course-detail-page .course-detail-link { color: #303846 !important; }
+.course-detail-page .course-detail-link:hover { color: #000000 !important; }
+.course-detail-page .course-detail-tab-active {
+  color: #171717 !important;
+  border-bottom-color: #171717 !important;
+}
+.course-detail-page .course-detail-tab-inactive {
+  color: #687080 !important;
+}
+.course-detail-page .course-detail-tab-inactive:hover { color: #171717 !important; }
+.course-detail-page .course-due-badge {
+  background: #fff7e8 !important;
+  color: #8a5700 !important;
+  border: 1px solid #f1d9a8 !important;
+}
+.course-detail-page .course-complete-badge {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+.course-detail-page .course-upcoming-badge {
+  background: #fff7e8 !important;
+  color: #8a5700 !important;
+  border: 1px solid #f1d9a8 !important;
+}
 
-/* Course detail page — light theme only; sidebar/navbar are intentionally untouched */
-.course-detail-page,
-.course-detail-page > div,
-.course-detail-page > div > div {
-  color: var(--student-ink) !important;
+/* Assignment 3: quiet card, neutral icon tile, readable copy */
+.course-detail-page .assignment-due-card {
+  background: #f8f9fb !important;
+  border: 1px solid #dfe3e8 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
 }
-.course-detail-page > div:first-child {
-  background: #f5f6f9 !important;
-  border-color: var(--student-border) !important;
+.course-detail-page .assignment-due-card,
+.course-detail-page .assignment-due-card p,
+.course-detail-page .assignment-due-card span {
+  color: #171717 !important;
 }
-.course-detail-page > div:nth-child(2) {
+.course-detail-page .assignment-due-icon {
   background: #ffffff !important;
-  border-color: var(--student-border) !important;
-  box-shadow: var(--student-shadow) !important;
+  color: #171717 !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
 }
+.course-detail-page .assignment-due-icon i { color: #171717 !important; }
+.course-detail-page .assignment-due-button {
+  background: #171717 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.course-detail-page .assignment-due-button,
+.course-detail-page .assignment-due-button * { color: #ffffff !important; }
+.course-detail-page .course-primary-button {
+  background: #171717 !important;
+  color: #ffffff !important;
+}
+.course-detail-page .course-primary-button * { color: #ffffff !important; }
+
+/* Neutralise the old dark utility colours without overriding semantic status colours */
 .course-detail-page [class*="bg-slate-950"],
 .course-detail-page [class*="bg-slate-900"],
 .course-detail-page [class*="bg-slate-800"],
@@ -493,12 +533,10 @@ body {
 }
 .course-detail-page [class*="bg-slate-800/"],
 .course-detail-page [class*="bg-slate-700/"] {
-  background-color: #f5f6f9 !important;
+  background-color: #f8f9fb !important;
 }
-.course-detail-page [class*="border-slate-"] {
-  border-color: var(--student-border) !important;
-}
-.course-detail-page .text-white,
+.course-detail-page [class*="border-slate-"] { border-color: #e5e7eb !important; }
+.course-detail-page .text-white { color: #171717 !important; }
 .course-detail-page [class~="text-slate-50"],
 .course-detail-page [class~="text-slate-100"],
 .course-detail-page [class~="text-slate-200"],
@@ -508,31 +546,17 @@ body {
 .course-detail-page [class~="text-slate-600"],
 .course-detail-page [class~="text-slate-700"],
 .course-detail-page [class~="text-slate-800"],
-.course-detail-page [class~="text-slate-900"] {
-  color: var(--student-ink) !important;
-}
-.course-detail-page h1,
-.course-detail-page h2,
-.course-detail-page h3,
-.course-detail-page h4,
-.course-detail-page p,
-.course-detail-page span,
-.course-detail-page label,
-.course-detail-page li {
-  color: inherit;
-}
+.course-detail-page [class~="text-slate-900"] { color: #303846 !important; }
 .course-detail-page [class*="bg-[#52677e]"] {
   background: #171717 !important;
   color: #ffffff !important;
 }
-.course-detail-page [class*="bg-[#52677e]"] * { color: #ffffff !important; }
 .course-detail-page [class*="text-[#52677e]"] { color: #171717 !important; }
 .course-detail-page [class*="border-[#52677e]"] { border-color: #171717 !important; }
 .course-detail-page [class*="bg-[#52677e]/"] {
   background: #f0f1f4 !important;
   color: #171717 !important;
 }
-.course-detail-page [class*="bg-[#52677e]/"] * { color: #171717 !important; }
 .course-detail-page [class*="bg-amber-950"],
 .course-detail-page [class*="bg-purple-950"] {
   background: #fff7e8 !important;
@@ -547,28 +571,18 @@ body {
 .course-detail-page [class*="bg-emerald-50"] { background: #ecfdf5 !important; }
 .course-detail-page [class*="text-emerald-700"] { color: #047857 !important; }
 .course-detail-page [class*="border-emerald-200"] { border-color: #a7f3d0 !important; }
-.course-detail-page button[class*="border-b-2"] { border-bottom-color: transparent !important; }
-.course-detail-page button[class*="border-[#52677e]"] {
-  color: #171717 !important;
-  border-bottom-color: #171717 !important;
-}
-.course-detail-page button[class*="border-[#52677e]"] * { color: #171717 !important; }
 .course-detail-page [class*="hover:bg-slate-"]:hover {
   background: #f0f1f4 !important;
   color: #171717 !important;
 }
-.course-detail-page [class*="hover:text-white"]:hover { color: #171717 !important; }
-.course-detail-page [class*="hover:text-white"]:hover * { color: #171717 !important; }
-.course-detail-page > div:last-of-type .bg-black\/80 {
-  background-color: rgba(0,0,0,.55) !important;
-}
-.course-detail-page > div:last-of-type > div {
+.course-detail-page .course-detail-modal-backdrop { background: rgba(0,0,0,.55) !important; }
+.course-detail-page .course-detail-modal {
   background: #ffffff !important;
-  color: var(--student-ink) !important;
-  border-color: var(--student-border) !important;
+  color: #171717 !important;
+  border-color: #e5e7eb !important;
 }
-.course-detail-page [class*="border-dashed"] {
-  background: #f5f6f9 !important;
+.course-detail-page .course-detail-upload-zone {
+  background: #f8f9fb !important;
   border-color: #cbd0d8 !important;
 }
 .course-detail-page code { color: #171717 !important; }
@@ -1293,7 +1307,7 @@ body {
               {/* Main Content Split */}
               <div className="grid grid-cols-12 gap-6 items-start">
                 {/* Course Index Sidebar Tree */}
-                <div className="col-span-12 lg:col-span-3 border border-slate-800 rounded-xl p-4 bg-slate-800/40">
+                <div className="course-index-panel col-span-12 lg:col-span-3 border border-slate-800 rounded-xl p-4 bg-slate-800/40">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">COURSE INDEX</span>
                     <button onClick={() => alert("Index docked.")} className="text-slate-400 hover:text-slate-200">
@@ -1320,7 +1334,7 @@ body {
                         </span>
                       </div>
                       <div className="pl-4 mt-1">
-                        <div className="bg-[#52677e] text-white rounded px-2.5 py-1 text-[11px] font-medium">
+                        <div className="course-index-active rounded px-2.5 py-1 text-[11px] font-medium">
                           BO CDA 105 Overview
                         </div>
                       </div>
@@ -1367,7 +1381,7 @@ body {
                 </div>
 
                 {/* Main Course Structure Body */}
-                <div className="col-span-12 lg:col-span-9 border border-slate-800 rounded-xl p-6 bg-slate-900 space-y-7">
+                <div className="course-content-panel col-span-12 lg:col-span-9 border border-slate-800 rounded-xl p-6 bg-slate-900 space-y-7">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-800">
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">COURSE STRUCTURE</span>
                     <button 
@@ -1504,9 +1518,9 @@ body {
                         </div>
 
                         {/* Assignment 3 - ACTIVE DUE SOON */}
-                        <div className="border-2 border-[#52677e] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#52677e]/5 shadow-md">
+                        <div className="assignment-due-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div className="flex items-start space-x-3.5">
-                            <div className="w-8 h-8 rounded-lg bg-[#52677e] text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="assignment-due-icon w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
                               <i className="fa-solid fa-upload text-xs"></i>
                             </div>
                             <div>
@@ -1520,7 +1534,7 @@ body {
                           </div>
                           <button 
                             onClick={() => setShowSubmitModal(true)}
-                            className="px-4 py-2 text-xs font-bold text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] shadow-md shadow-[#52677e]/20 transition shrink-0"
+                            className="assignment-due-button px-4 py-2 text-xs font-bold rounded-lg transition shrink-0"
                           >
                             Submit Assignment
                           </button>
@@ -1615,8 +1629,8 @@ body {
 
             {/* Submission Modal for Assignment 3 */}
             {showSubmitModal && (
-              <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+              <div className="course-detail-modal-backdrop fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="course-detail-modal bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
                       <i className="fa-solid fa-cloud-arrow-up text-[#52677e]"></i>
@@ -1630,7 +1644,7 @@ body {
                     Upload your finalized Jupyter Notebook (<code className="text-[#52677e]">.ipynb</code>) and comprehensive report PDF. Maximum upload size: 25MB.
                   </p>
                   
-                  <div className="border-2 border-dashed border-slate-700 rounded-xl p-6 text-center bg-slate-800/50 hover:border-[#52677e] transition cursor-pointer">
+                  <div className="course-detail-upload-zone border-2 border-dashed border-slate-700 rounded-xl p-6 text-center bg-slate-800/50 hover:border-[#52677e] transition cursor-pointer">
                     <i className="fa-solid fa-file-arrow-up text-3xl text-slate-400 mb-2"></i>
                     <p className="text-xs font-semibold text-slate-200">Drag & drop your files here, or <span className="text-[#52677e]">Browse</span></p>
                     <p className="text-[10px] text-slate-500 mt-1">Accepts: .ipynb, .pdf, .zip (Max 25MB)</p>
