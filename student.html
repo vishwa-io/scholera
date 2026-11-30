@@ -126,6 +126,61 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
+    
+    /* Scholera shared light design system — aligned with the professor workspace */
+    :root {
+      color-scheme: light;
+      --sch-ink: #202733;
+      --sch-muted: #78818d;
+      --sch-line: #e7e9ed;
+      --sch-paper: #ffffff;
+      --sch-soft: #f5f6f8;
+      --sch-navy: #263447;
+      --sch-green: #27765b;
+      --sch-green-bg: #eaf5ef;
+      --sch-amber: #916b2d;
+      --sch-amber-bg: #fbf3e5;
+    }
+    html, body, #root { min-height: 100%; background: #f7f8fa !important; color: var(--sch-ink) !important; }
+    body { font-family: Inter, Arial, sans-serif !important; }
+    body.bg-slate-50 { background: #f7f8fa !important; }
+    aside.bg-slate-900, nav.bg-slate-900, header.bg-slate-900,
+    .bg-slate-900, .bg-slate-950, .bg-slate-800 {
+      background-color: #ffffff !important;
+    }
+    .bg-slate-800\/30, .bg-slate-800\/40, .bg-slate-800\/60,
+    .bg-slate-800\/80, .bg-slate-800\/90, .bg-slate-900\/60,
+    .bg-slate-900\/80, .bg-slate-800\/50, .bg-slate-700 {
+      background-color: #f5f6f8 !important;
+    }
+    .border-slate-800, .border-slate-700, .border-slate-700\/60,
+    .border-slate-800\/60, .border-slate-800\/80 {
+      border-color: #e7e9ed !important;
+    }
+    .text-slate-100, .text-slate-200, .text-slate-300,
+    .text-slate-400 { color: #78818d !important; }
+    .text-slate-500 { color: #78818d !important; }
+    .text-slate-600, .text-slate-700, .text-slate-800,
+    .text-slate-900 { color: #354151 !important; }
+    .bg-slate-900.text-white, .bg-slate-950.text-white,
+    .bg-slate-800.text-white { color: #263447 !important; }
+    .bg-slate-900 .text-white, .bg-slate-950 .text-white,
+    .bg-slate-800 .text-white { color: #263447 !important; }
+    .bg-\[\#52677e\] { background-color: #263447 !important; }
+    .text-\[\#52677e\] { color: #536275 !important; }
+    .border-\[\#52677e\] { border-color: #dfe3e8 !important; }
+    .hover\\:bg-slate-700:hover, .hover\\:bg-slate-800:hover,
+    .hover\\:bg-slate-900:hover, .hover\\:bg-slate-800\\/80:hover {
+      background-color: #f1f3f5 !important;
+    }
+    .hover\\:text-white:hover { color: #263447 !important; }
+    .shadow-md, .shadow-xl, .shadow-2xl {
+      box-shadow: 0 4px 16px rgba(38,52,71,.06) !important;
+    }
+    .donut-chart { background: conic-gradient(#52677e 0deg 216deg, #dfe4ea 216deg 360deg) !important; }
+    ::-webkit-scrollbar-track { background: #f7f8fa !important; }
+    ::-webkit-scrollbar-thumb { background: #d5d9df !important; }
+    ::-webkit-scrollbar-thumb:hover { background: #b9c0ca !important; }
   </style>
 
   <!-- React 18, React Router v6.3.0, Babel Standalone -->
