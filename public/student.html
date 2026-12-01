@@ -1215,7 +1215,7 @@ body {
                   <span>Notifications</span>
                   <span className="ml-auto bg-[#52677e]/20 text-[#52677e] font-bold text-[10px] px-1.5 py-0.5 rounded">2</span>
                 </a>
-                <a href="#settings" onClick={(e) => { e.preventDefault(); alert("Profile and CET LMS Preferences panel."); }} className="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+                <a href="#settings" onClick={(e) => { e.preventDefault(); alert("Scholera workspace preferences."); }} className="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
                   <i className="fa-solid fa-gear text-sm w-4"></i>
                   <span>Settings</span>
                 </a>
@@ -1278,7 +1278,7 @@ body {
 
           {/* Right User Actions */}
           <div className="flex items-center gap-5 ml-4">
-            <div className="relative cursor-pointer text-slate-400 hover:text-slate-200 transition" onClick={() => alert("Notification: Mid-Term Seating Schedule published.")}>
+            <div className="relative cursor-pointer text-slate-400 hover:text-slate-200 transition" onClick={() => alert("A new course notification is available.")}>
               <i className="fa-regular fa-bell text-lg"></i>
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#52677e] rounded-full ring-2 ring-slate-900"></span>
             </div>
@@ -1349,7 +1349,7 @@ body {
           </div>
 
           <div className="bg-[#52677e] py-2 px-4 text-center text-xs font-semibold text-white tracking-wide">
-            This portal is powered by <span className="font-black">Scholera CET LMS Engine</span>
+            This portal is powered by <span className="font-black">Scholera course workspace</span>
           </div>
 
           <button 
@@ -1740,7 +1740,7 @@ body {
                     activeTab === 'participants' ? 'text-[#52677e] border-[#52677e]' : 'text-slate-400 border-transparent hover:text-slate-200'
                   }`}
                 >
-                  Participants (64)
+                  Participants (200)
                 </button>
                 <button 
                   onClick={() => setActiveTab("grades")}
@@ -1866,7 +1866,7 @@ body {
                           </div>
                           <div>
                             <h4 className="text-xs font-bold text-white">Course Announcements Channel</h4>
-                            <p className="text-[11px] text-slate-400">Official instructor notices, midterm venue seating & lab instructions</p>
+                            <p className="text-[11px] text-slate-400">Official course updates, assessment information and learning resources</p>
                           </div>
                         </div>
                         <Link to="/announcements" className="text-xs font-semibold text-[#52677e] hover:text-white flex items-center space-x-1">
@@ -1895,7 +1895,7 @@ body {
                           </div>
                           <div>
                             <h4 className="text-xs font-bold text-white">Syllabus: CS 201</h4>
-                            <p className="text-[11px] text-slate-400">Comprehensive course schedule, weightages (Quizzes 20%, Midterm 30%, Endterm 50%)</p>
+                            <p className="text-[11px] text-slate-400">Course topics, learning outcomes and assessment guidance</p>
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
@@ -1984,8 +1984,8 @@ body {
                                 <span className="text-xs font-bold text-white">Assignment 3</span>
                                 <span className="text-[9px] font-bold bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-800">DUE SOON</span>
                               </div>
-                              <p className="text-[11px] text-slate-300 mt-0.5">Multivariate Linear & Logistic Regression models</p>
-                              <p className="text-[11px] font-semibold text-[#52677e] mt-1">Deadline: Sunday, 27 October 2024, 11:59 PM (IST)</p>
+                              <p className="text-[11px] text-slate-300 mt-0.5">Implement and compare sorting and searching algorithms</p>
+                              <p className="text-[11px] font-semibold text-[#52677e] mt-1">Deadline: Check the latest course announcement</p>
                             </div>
                           </div>
                           <button 
@@ -2007,10 +2007,10 @@ body {
                                 <span className="text-xs font-bold text-white">Quiz - II</span>
                                 <span className="text-[9px] font-bold bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-800">UPCOMING</span>
                               </div>
-                              <p className="text-[11px] text-slate-400 mt-0.5">Machine Learning Algorithms and Model Evaluation Metrics</p>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Graph traversal algorithms and complexity analysis</p>
                             </div>
                           </div>
-                          <span className="text-xs font-medium text-slate-400">Nov 10, 2024</span>
+                          <span className="text-xs font-medium text-slate-400">To be announced</span>
                         </div>
 
                         {/* End Semester Exam */}
@@ -2027,7 +2027,7 @@ body {
                               <p className="text-[11px] text-slate-400 mt-0.5">Theory Final Examination Portal & Question Paper</p>
                             </div>
                           </div>
-                          <span className="text-xs font-medium text-slate-400">Dec 02, 2024</span>
+                          <span className="text-xs font-medium text-slate-400">To be announced</span>
                         </div>
                       </div>
                     </div>
@@ -2050,11 +2050,11 @@ body {
                             <div className="w-8 h-8 rounded-lg bg-slate-800 text-[#52677e] flex items-center justify-center mb-3">
                               <i className="fa-solid fa-video text-sm"></i>
                             </div>
-                            <h4 className="text-xs font-bold text-white leading-tight">Virtual Lecture Hall (CET Cloud)</h4>
-                            <p className="text-[10px] text-slate-400 mt-1 leading-snug">Every Tuesday & Thursday (11:30 AM - 1:00 PM IST)</p>
+                            <h4 className="text-xs font-bold text-white leading-tight">Virtual Lecture Room (Demo)</h4>
+                            <p className="text-[10px] text-slate-400 mt-1 leading-snug">See the latest schedule published by your professor.</p>
                           </div>
                           <div className="pt-4 mt-2">
-                            <button onClick={() => alert("Connecting to BigBlueButton virtual class server...")} className="text-xs font-semibold text-[#52677e] hover:underline flex items-center space-x-1">
+                            <button onClick={() => alert("This is a virtual classroom demo link.")} className="text-xs font-semibold text-[#52677e] hover:underline flex items-center space-x-1">
                               <span>Join Virtual Lecture Room</span>
                               <span>&rarr;</span>
                             </button>
@@ -2071,7 +2071,7 @@ body {
                           </div>
                           <div className="pt-4 mt-2">
                             <Link to="/notes" className="text-xs font-semibold text-sky-400 hover:underline flex items-center space-x-1">
-                              <span>Browse 22 recordings & notes</span>
+                              <span>Browse course notes and materials</span>
                               <span>&rarr;</span>
                             </Link>
                           </div>
@@ -2253,7 +2253,7 @@ body {
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
                     <i className="fa-solid fa-user-tie text-slate-400"></i>
-                    Prof. Soumya Sen (Dept. of AI & Data Science)
+                    Course Instructor (Demo)
                   </span>
                 </div>
               </div>
@@ -2635,7 +2635,7 @@ body {
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
                   <i className="fa-solid fa-user-tie text-slate-400"></i>
-                  Coord: Prof. Soumya Sen (AI & Data Science)
+                  Course Coordinator (Demo)
                 </span>
               </div>
 
