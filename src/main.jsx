@@ -127,7 +127,7 @@ function ProfessorApp() {
     return () => clearTimeout(id);
   }, [notice]);
 
-  const totalMaterials = modules.reduce((sum, item) => sum + item.count, 0) + files.filter(f => f.status === "Published").length;
+  const totalMaterials = modules.reduce((sum, item) => sum + item.count, 0);
   const publishedModules = modules.filter(m => m.status === "published").length;
   const filteredModules = useMemo(() => modules.filter(m => (m.title + " " + m.id).toLowerCase().includes(query.toLowerCase())), [modules, query]);
 
@@ -235,7 +235,10 @@ function ProfessorApp() {
     setNotice("Announcement deleted.");
   }
   function publishMaterial(id) {
-    setFiles(old => old.map(file => file.id === id ? { ...file, status: "Published", date: "Just now" } : file));
+    const file = files.find(item => item.id === id);
+    if (!file) return;
+    setFiles(old => old.map(item => item.id === id ? { ...item, status: "Published", date: "Just now" } : item));
+    setModules(old => old.map(module => module.id === Number(file.destination) ? { ...module, status: "published" } : module));
     setNotice("Material published to the student workspace.");
   }
   function publishModule(id) {
