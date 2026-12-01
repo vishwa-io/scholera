@@ -1,16 +1,18 @@
-# Scholera · Professor workspace
+# Scholera · CS 201 learning workspace
 
-A lightweight React + Vite prototype for the professor side of Scholera.
+A responsive course prototype with separate professor and student workspaces for **CS 201 · Data Structures and Algorithms**.
 
 ## Included
 
-- Course dashboard with a 15-module course and 120 seeded materials
-- Module list with expand/collapse, search, draft/published states and module creation
+- Professor dashboard with 15 modules and 120 seeded learning resources
+- Module search, expand/collapse, draft/published states and module creation
 - File picker and drag-and-drop upload queue with progress, failure and retry states
-- Material destination, type, instructions and draft/publish controls
-- Announcement creation, editing, draft saving and publishing to a 200-student demo audience
-- Responsive layout for desktop and phone widths
-- Browser persistence using localStorage
+- Material destination, type, description and draft/publish controls
+- Student course catalog, course structure and searchable lecture-material repository
+- Published professor uploads surfaced in the student repository
+- Professor announcements surfaced in the student workspace after publishing
+- Announcement draft, edit and simulated publishing workflow for a 200-student demo audience
+- Responsive layouts for desktop and phone widths
 
 ## Run locally
 
@@ -19,6 +21,8 @@ npm install
 npm run dev
 ```
 
+Open the app in one browser profile. Choose **Professor** to add and publish a material, then use **Change workspace → Student** to see published materials and announcements.
+
 ## Build
 
 ```bash
@@ -26,8 +30,12 @@ npm run build
 npm run preview
 ```
 
-## Prototype notes
+## Prototype and data notes
 
-This is a front-end prototype. Course data and announcement records persist in the current browser via localStorage. Upload progress is simulated; the selected file's metadata is stored, but file bytes are not uploaded to a server. Publishing an announcement updates the prototype's course state and displays the 200-student audience confirmation; it does not send real email, push notifications or LMS messages.
+- Professor and student workspaces run on the same origin and share browser storage.
+- Course records, published material metadata and announcement records use `localStorage`.
+- Uploaded file bytes are stored in browser `IndexedDB` under `scholera-materials`; student preview/download retrieves those bytes from the same browser profile.
+- Browser-local data is not synced between different devices, browsers or user profiles. This is a front-end demonstration, not a multi-user backend.
+- Announcement delivery to 200 students is simulated. No real email, push notification or LMS message is sent.
 
-To make this production-ready, connect authentication, a database, file storage and a notification service.
+For production use, connect authentication, a shared database, hosted file storage and a notification service.
