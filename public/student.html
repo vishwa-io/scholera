@@ -1298,7 +1298,7 @@ body {
                     <span className="text-xs font-bold text-slate-200">Patel Vishwa</span>
                     <i className="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
                   </div>
-                  <p className="text-[10px] text-slate-400 font-medium">B.Tech Student (CET)</p>
+                  <p className="text-[10px] text-slate-400 font-medium">CS 201 Student (Demo)</p>
                 </div>
               </div>
 
@@ -1326,7 +1326,7 @@ body {
         <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 relative shrink-0 mt-auto">
           <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col items-center justify-center text-center space-y-3">
             <button 
-              onClick={() => alert("CET Helpdesk Ticket form opened. Priority response within 2 business hours.")}
+              onClick={() => alert("This is a support interaction demo.")}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition"
             >
               <i className="fa-regular fa-comment-dots text-sm text-[#52677e]"></i>
@@ -1340,9 +1340,9 @@ body {
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-slate-500">
               <a className="hover:text-slate-300 transition" href="#support" onClick={(e) => { e.preventDefault(); alert("Scholera CET Contact: support@scholera.demo"); }}>Contact us</a>
               <span>•</span>
-              <a className="hover:text-slate-300 transition" href="#follow" onClick={(e) => { e.preventDefault(); alert("Official CET Socials: @scholera"); }}>Follow us</a>
+              <a className="hover:text-slate-300 transition" href="#follow" onClick={(e) => { e.preventDefault(); alert("Scholera community links (demo)."); }}>Follow us</a>
               <span>•</span>
-              <a className="hover:text-slate-300 transition" href="#retention" onClick={(e) => { e.preventDefault(); alert("Data retained for 4 full academic years compliant with UGC."); }}>Data retention summary</a>
+              <a className="hover:text-slate-300 transition" href="#retention" onClick={(e) => { e.preventDefault(); alert("Privacy and data handling details are not configured in this demo."); }}>Data retention summary</a>
               <span>•</span>
               <a className="hover:text-slate-300 transition" href="#tour" onClick={(e) => { e.preventDefault(); alert("Tour reset."); }}>Reset user tour on this page</a>
             </div>
@@ -2390,7 +2390,7 @@ body {
                           {notesData.length} materials across 15 modules
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400 mt-1">Curated core slides and practical Colab notebooks for each module.</p>
+                      <p className="text-xs text-slate-400 mt-1">120 sample learning resources across the CS 201 module sequence.</p>
                     </div>
                   </div>
                   <button 
@@ -2874,7 +2874,7 @@ body {
                     #LabTest02
                   </button>
                   <button onClick={() => setSearchQuery("Colab")} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 transition">
-                    #ColabNotebooks
+                    #PracticeProblems
                   </button>
                   <button onClick={() => setSearchQuery("")} className="text-slate-500 hover:text-slate-300 text-xs font-medium ml-2">Clear</button>
                 </div>
@@ -2913,7 +2913,7 @@ body {
             </Routes>
           </div>
 
-          {/* Unified Institutional CET Footer */}
+          {/* Scholera Student Workspace Footer */}
           <Footer />
         </div>
       );
