@@ -234,6 +234,10 @@ function ProfessorApp() {
     setAnnouncements(old => old.filter(a => a.id !== id));
     setNotice("Announcement deleted.");
   }
+  function publishMaterial(id) {
+    setFiles(old => old.map(file => file.id === id ? { ...file, status: "Published", date: "Just now" } : file));
+    setNotice("Material published to the student workspace.");
+  }
   function publishModule(id) {
     setModules(old => old.map(m => m.id === id ? { ...m, status: "published" } : m));
     setNotice("Module published to enrolled students.");
@@ -279,7 +283,7 @@ function ProfessorApp() {
           <div className="module-toolbar"><label className="search-field"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Find a module"/></label><span className="muted small">Showing {filteredModules.length} of {modules.length}</span></div>
           <div className="module-list">{filteredModules.map(m => <div className="module-item" key={m.id}>
             <button className="module-row" onClick={() => setExpanded(expanded === m.id ? 0 : m.id)}><span className="module-number">{String(m.id).padStart(2,"0")}</span><span className="module-main"><b>{m.title}</b><small>{m.count} materials <span>·</span> {m.description}</small></span><span className={"status " + (m.status === "published" ? "status-published" : "status-draft")}>{m.status === "published" ? "Published" : "Draft"}</span><span className="row-chevron">{expanded === m.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</span></button>
-            {expanded === m.id && <div className="module-expanded"><div className="expanded-info"><b>Module {String(m.id).padStart(2,"0")}</b><span>{m.description}</span></div><div className="expanded-actions">{m.status === "draft" && <button className="button primary small-button" onClick={() => publishModule(m.id)}>Publish module</button>}<button className="button secondary small-button" onClick={() => {setSelectedModule(String(m.id));setPage("upload");}}> <Plus size={14}/> Add material</button></div>{files.filter(f => Number(f.destination) === m.id).map(f => <div className="file-row" key={f.id}><FileText size={16}/><span>{f.title || f.name}</span><span className={"status " + (f.status === "Published" ? "status-published" : "status-draft")}>{f.status}</span><button className="icon-button tiny" type="button" onClick={() => downloadMaterial(f)} title="Download saved file" aria-label={"Download " + f.name}><Download size={14}/></button></div>)}</div>}
+            {expanded === m.id && <div className="module-expanded"><div className="expanded-info"><b>Module {String(m.id).padStart(2,"0")}</b><span>{m.description}</span></div><div className="expanded-actions">{m.status === "draft" && <button className="button primary small-button" onClick={() => publishModule(m.id)}>Publish module</button>}<button className="button secondary small-button" onClick={() => {setSelectedModule(String(m.id));setPage("upload");}}> <Plus size={14}/> Add material</button></div>{files.filter(f => Number(f.destination) === m.id).map(f => <div className="file-row" key={f.id}><FileText size={16}/><span>{f.title || f.name}</span><span className={"status " + (f.status === "Published" ? "status-published" : "status-draft")}>{f.status}</span>{f.status !== "Published" && <button className="button primary small-button" type="button" onClick={() => publishMaterial(f.id)}>Publish</button>}<button className="icon-button tiny" type="button" onClick={() => downloadMaterial(f)} title="Download saved file" aria-label={"Download " + f.name}><Download size={14}/></button></div>)}</div>}
           </div>)}</div>
         </section>}
         {page === "upload" && <div className="upload-layout">
