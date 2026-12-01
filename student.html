@@ -2274,7 +2274,7 @@ body {
         return {
           id: "M" + number + "-R" + String(ri + 1).padStart(2, "0"),
           code: "L" + number,
-          title: "Module " + number + " — " + module[0] + ": " + resource[0],
+          title: "Week " + number + " · Module " + number + " — " + module[0] + ": " + resource[0],
           subtitle: module[1],
           filename: "M" + number + "_" + resource[1].replace(/ /g, "-"),
           size: ri === 5 ? "1.2 MB" : (2.1 + ((mi + ri) % 6) * 0.4).toFixed(1) + " MB",
