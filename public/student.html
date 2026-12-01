@@ -1627,14 +1627,14 @@ body {
               <nav className="text-xs text-slate-500 font-medium flex items-center gap-2">
                 <Link to="/" className="hover:underline">My Courses</Link>
                 <span>›</span>
-                <span>BO CDA 310</span>
+                <span>CS 202 · DEMO</span>
               </nav>
               <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-6">
                   <div>
-                    <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Semester IV · Enrolled course</p>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Introduction to Research Methods</h1>
-                    <p className="text-sm text-slate-500 mt-2">BO CDA 310 · Autumn 2026</p>
+                    <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Empty-state demonstration</p>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Empty Course Example</h1>
+                    <p className="text-sm text-slate-500 mt-2">CS 202 · Demo only</p>
                   </div>
                   <span className="rounded-full border border-amber-200 bg-amber-50 text-amber-800 px-3 py-1.5 text-xs font-semibold">Content not published</span>
                 </div>
@@ -2550,13 +2550,13 @@ body {
           id: 1,
           author: "Sneha Roy (TA)",
           time: "1 hour ago",
-          text: "Please remember that biometric hall check-ins begin strictly at 9:40 AM. LH-101 and LH-102 have separate entrance scanners."
+          text: "Please check the course page for updated class and assessment instructions."
         },
         {
           id: 2,
           author: "Patel Vishwa",
           time: "45 mins ago",
-          text: "Can we bring handwritten formulas for the ANOVA derivations on the permitted cheat sheet?"
+          text: "Could you clarify which practice problems we should review before the next class?"
         }
       ]));
       useEffect(() => { localStorage.setItem("scholera-announcement-category", JSON.stringify(category)); }, [category]);
@@ -2644,7 +2644,7 @@ body {
                   CS 201 Data Structures and Algorithms
                 </h1>
                 <button 
-                  onClick={() => alert("Subscribed to CET LMS RSS feed for CS 201.")}
+                  onClick={() => alert("Subscribed to the Scholera CS 201 course feed (demo).")}
                   className="flex items-center gap-1.5 text-xs font-medium text-[#52677e] hover:underline"
                 >
                   <i className="fa-solid fa-rss"></i>
@@ -2653,7 +2653,7 @@ body {
               </div>
 
               <p className="text-xs text-slate-400 mt-1 mb-5">
-                Official departmental communication channel, examination advisories, lab releases, and academic guidelines.
+                Course updates, learning resources, assessment information and class guidance.
               </p>
 
               {/* Sub-tabs */}
@@ -2807,7 +2807,7 @@ body {
                     <h4 className="text-xs font-bold">Exam Advisory Alert</h4>
                   </div>
                   <p className="text-[11px] leading-relaxed text-slate-400">
-                    Midterm hall assignments are verified against your biometric registration ID. Keep student identity cards accessible at the test hall entryway.
+                    Check the latest announcement from your professor for any assessment instructions or room changes.
                   </p>
                 </div>
               </section>
