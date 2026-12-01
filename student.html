@@ -1129,9 +1129,9 @@ body {
                 <i className="fa-solid fa-graduation-cap text-[#52677e] text-lg"></i>
               </div>
               <div className="leading-tight">
-                <h2 className="text-[12px] font-bold text-white tracking-tight">IIT Hyderabad</h2>
-                <p className="text-[9.5px] text-slate-400 font-medium">भारतीय प्रौद्योगिकी संस्थान</p>
-                <p className="text-[9px] text-[#52677e] font-bold uppercase tracking-wider mt-0.5">CET Academic LMS</p>
+                <h2 className="text-[12px] font-bold text-white tracking-tight">Scholera</h2>
+                <p className="text-[9.5px] text-slate-400 font-medium">CS 201 · Student Workspace</p>
+                <p className="text-[9px] text-[#52677e] font-bold uppercase tracking-wider mt-0.5">COURSE LEARNING WORKSPACE</p>
               </div>
             </Link>
 
@@ -1215,7 +1215,7 @@ body {
                   <span>Notifications</span>
                   <span className="ml-auto bg-[#52677e]/20 text-[#52677e] font-bold text-[10px] px-1.5 py-0.5 rounded">2</span>
                 </a>
-                <a href="#settings" onClick={(e) => { e.preventDefault(); alert("Profile and CET LMS Preferences panel."); }} className="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+                <a href="#settings" onClick={(e) => { e.preventDefault(); alert("Scholera workspace preferences."); }} className="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
                   <i className="fa-solid fa-gear text-sm w-4"></i>
                   <span>Settings</span>
                 </a>
@@ -1278,7 +1278,7 @@ body {
 
           {/* Right User Actions */}
           <div className="flex items-center gap-5 ml-4">
-            <div className="relative cursor-pointer text-slate-400 hover:text-slate-200 transition" onClick={() => alert("Notification: Mid-Term Seating Schedule published.")}>
+            <div className="relative cursor-pointer text-slate-400 hover:text-slate-200 transition" onClick={() => alert("A new course notification is available.")}>
               <i className="fa-regular fa-bell text-lg"></i>
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#52677e] rounded-full ring-2 ring-slate-900"></span>
             </div>
@@ -1338,9 +1338,9 @@ body {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-slate-500">
-              <a className="hover:text-slate-300 transition" href="#support" onClick={(e) => { e.preventDefault(); alert("IIT Hyderabad CET Contact: support@cet.iith.ac.in"); }}>Contact us</a>
+              <a className="hover:text-slate-300 transition" href="#support" onClick={(e) => { e.preventDefault(); alert("Scholera CET Contact: support@scholera.demo"); }}>Contact us</a>
               <span>•</span>
-              <a className="hover:text-slate-300 transition" href="#follow" onClick={(e) => { e.preventDefault(); alert("Official CET Socials: @IITHyderabad"); }}>Follow us</a>
+              <a className="hover:text-slate-300 transition" href="#follow" onClick={(e) => { e.preventDefault(); alert("Official CET Socials: @scholera"); }}>Follow us</a>
               <span>•</span>
               <a className="hover:text-slate-300 transition" href="#retention" onClick={(e) => { e.preventDefault(); alert("Data retained for 4 full academic years compliant with UGC."); }}>Data retention summary</a>
               <span>•</span>
@@ -1349,11 +1349,11 @@ body {
           </div>
 
           <div className="bg-[#52677e] py-2 px-4 text-center text-xs font-semibold text-white tracking-wide">
-            This portal is powered by <span className="font-black">IIT Hyderabad CET LMS Engine</span>
+            This portal is powered by <span className="font-black">Scholera course workspace</span>
           </div>
 
           <button 
-            onClick={() => alert("Quick Help Desk: Reach Teaching Assistant Sneha Roy or CET SysAdmin via Q&A.")}
+            onClick={() => alert("Quick Help Desk: Reach Teaching Assistant Sneha Roy or Course Support via Q&A.")}
             className="fixed bottom-10 right-6 w-9 h-9 rounded-full bg-[#52677e] text-white flex items-center justify-center shadow-2xl hover:scale-105 transition z-50 text-sm font-bold border border-white/20" 
             title="Help & FAQ"
           >
@@ -1373,130 +1373,20 @@ body {
 
       const courses = [
         {
-          id: "cda105",
+          id: "cs201",
           code: "CS 201",
           title: "Data Structures and Algorithms",
-          semester: "Semester - I",
+          semester: "Autumn Semester · 2026",
           progress: 68,
           bannerClass: "bg-pattern-yellow-dots",
           cardTint: "bg-slate-50 border-slate-200 text-slate-600",
           link: "/course"
         },
         {
-          id: "fe207",
-          code: "BO CDA/ACS 207",
-          title: "Financial Economics",
-          semester: "Semester - III",
-          progress: 0,
-          bannerClass: "bg-pattern-blue-gingham",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "nm106",
-          code: "BO CDA 106",
-          title: "Numerical Methods for Data Science",
-          semester: "Semester - II",
-          progress: 0,
-          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBfXxWWg8DNlh-roMCcAvZh2LCjXkMrqZQP2wzsIS5nDjEjT5WUtzSh_OvH2q72Eipk5pXF4xwYTdUk8Sdr3JMH5bXLtYszegDayi4cqaGkYQJQPBnvunK9kaWgPGhma0ABO1yVv9djAPl8qHd8_D0TyExBUf8UXm-TfnywnD1iPDFr8ga9AYv4KKM9mSjsF1aFpC3YviagQne14PsPr74fIqSQ1EN6tWpvZlywkhMe",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "sds201",
-          code: "BO CDA 201",
-          title: "Statistics for Data Science",
-          semester: "Semester - II",
-          progress: 0,
-          bannerClass: "bg-pattern-pink-grid",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "doa203",
-          code: "BO CDA/ACS 203",
-          title: "Designs of Algorithms",
-          semester: "Semester - III",
-          progress: 0,
-          bannerClass: "bg-pattern-pink-dots",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "mlt205",
-          code: "BO CDA/ACS 205",
-          title: "Machine Learning Techniques",
-          semester: "Semester - III",
-          progress: 0,
-          bannerClass: "bg-pattern-stars",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "cda105-lab",
-          code: "CS 201",
-          title: "Data Structures and Algorithms [Lab Portal]",
-          semester: "Semester - I",
-          progress: 68,
-          bannerClass: "bg-pattern-yellow-dots",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/notes"
-        },
-        {
-          id: "fe207-secB",
-          code: "BO CDA/ACS 207",
-          title: "Financial Economics [Section B]",
-          semester: "Semester - III",
-          progress: 0,
-          bannerClass: "bg-pattern-blue-gingham",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "nm106-rev",
-          code: "BO CDA 106",
-          title: "Numerical Methods for Data Science (Theory)",
-          semester: "Semester - II",
-          progress: 0,
-          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuD13_OX4XFyhZpCNqxT6WecxE9hA5VISyljX3t2f5-WxOMwmN6XD9rbYyNssGpRgfHbBmC49kl1sCRyGF5MbX8-zo-JRXULguWnB-sywTlEZJC4U6YS0Ncw4Wxxf-A6Dprf8iUrenJwfhdnAEg-LpXVXq9-q-9o1_BO3mwLRiK-BOwvSfUlrS4PqKN969kKduuUZdRgfrNTCxWZB5XjMXDvlCCZywotCXVKUenZcWsb",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "sds201-tut",
-          code: "BO CDA 201",
-          title: "Statistics for Data Science [Tutorial]",
-          semester: "Semester - II",
-          progress: 0,
-          bannerClass: "bg-pattern-pink-grid",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "doa203-hon",
-          code: "BO CDA/ACS 203",
-          title: "Designs of Algorithms [Problem Solving]",
-          semester: "Semester - III",
-          progress: 0,
-          bannerClass: "bg-pattern-pink-dots",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "mlt205-prac",
-          code: "BO CDA/ACS 205",
-          title: "Machine Learning Techniques [Colab Series]",
-          semester: "Semester - III",
-          progress: 0,
-          bannerClass: "bg-pattern-stars",
-          cardTint: "bg-slate-50 border-slate-200 text-slate-600",
-          link: "/course"
-        },
-        {
-          id: "empty310",
-          code: "BO CDA 310",
-          title: "Introduction to Research Methods",
-          semester: "Semester - IV",
+          id: "cs202-empty",
+          code: "CS 202 · DEMO",
+          title: "Empty Course Example",
+          semester: "Empty-state preview",
           progress: 0,
           bannerClass: "bg-pattern-blue-gingham",
           cardTint: "bg-slate-50 border-slate-200 text-slate-600",
@@ -1737,14 +1627,14 @@ body {
               <nav className="text-xs text-slate-500 font-medium flex items-center gap-2">
                 <Link to="/" className="hover:underline">My Courses</Link>
                 <span>›</span>
-                <span>BO CDA 310</span>
+                <span>CS 202 · DEMO</span>
               </nav>
               <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-6">
                   <div>
-                    <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Semester IV · Enrolled course</p>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Introduction to Research Methods</h1>
-                    <p className="text-sm text-slate-500 mt-2">BO CDA 310 · Autumn 2026</p>
+                    <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Empty-state demonstration</p>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Empty Course Example</h1>
+                    <p className="text-sm text-slate-500 mt-2">CS 202 · Demo only</p>
                   </div>
                   <span className="rounded-full border border-amber-200 bg-amber-50 text-amber-800 px-3 py-1.5 text-xs font-semibold">Content not published</span>
                 </div>
@@ -1850,7 +1740,7 @@ body {
                     activeTab === 'participants' ? 'text-[#52677e] border-[#52677e]' : 'text-slate-400 border-transparent hover:text-slate-200'
                   }`}
                 >
-                  Participants (64)
+                  Participants (200)
                 </button>
                 <button 
                   onClick={() => setActiveTab("grades")}
@@ -1940,7 +1830,7 @@ body {
                     <div className="pt-2 border-t border-slate-800">
                       <Link to="/notes" className="flex items-center gap-2 text-slate-300 hover:text-white py-1">
                         <i className="fa-solid fa-folder-open text-[#52677e]"></i>
-                        <span>Lecture Notes (6)</span>
+                        <span>Lecture Notes (120+)</span>
                       </Link>
                     </div>
                   </div>
@@ -1976,7 +1866,7 @@ body {
                           </div>
                           <div>
                             <h4 className="text-xs font-bold text-white">Course Announcements Channel</h4>
-                            <p className="text-[11px] text-slate-400">Official instructor notices, midterm venue seating & lab instructions</p>
+                            <p className="text-[11px] text-slate-400">Official course updates, assessment information and learning resources</p>
                           </div>
                         </div>
                         <Link to="/announcements" className="text-xs font-semibold text-[#52677e] hover:text-white flex items-center space-x-1">
@@ -2005,7 +1895,7 @@ body {
                           </div>
                           <div>
                             <h4 className="text-xs font-bold text-white">Syllabus: CS 201</h4>
-                            <p className="text-[11px] text-slate-400">Comprehensive course schedule, weightages (Quizzes 20%, Midterm 30%, Endterm 50%)</p>
+                            <p className="text-[11px] text-slate-400">Course topics, learning outcomes and assessment guidance</p>
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
@@ -2094,8 +1984,8 @@ body {
                                 <span className="text-xs font-bold text-white">Assignment 3</span>
                                 <span className="text-[9px] font-bold bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-800">DUE SOON</span>
                               </div>
-                              <p className="text-[11px] text-slate-300 mt-0.5">Multivariate Linear & Logistic Regression models</p>
-                              <p className="text-[11px] font-semibold text-[#52677e] mt-1">Deadline: Sunday, 27 October 2024, 11:59 PM (IST)</p>
+                              <p className="text-[11px] text-slate-300 mt-0.5">Implement and compare sorting and searching algorithms</p>
+                              <p className="text-[11px] font-semibold text-[#52677e] mt-1">Deadline: Check the latest course announcement</p>
                             </div>
                           </div>
                           <button 
@@ -2117,10 +2007,10 @@ body {
                                 <span className="text-xs font-bold text-white">Quiz - II</span>
                                 <span className="text-[9px] font-bold bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-800">UPCOMING</span>
                               </div>
-                              <p className="text-[11px] text-slate-400 mt-0.5">Machine Learning Algorithms and Model Evaluation Metrics</p>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Graph traversal algorithms and complexity analysis</p>
                             </div>
                           </div>
-                          <span className="text-xs font-medium text-slate-400">Nov 10, 2024</span>
+                          <span className="text-xs font-medium text-slate-400">To be announced</span>
                         </div>
 
                         {/* End Semester Exam */}
@@ -2137,7 +2027,7 @@ body {
                               <p className="text-[11px] text-slate-400 mt-0.5">Theory Final Examination Portal & Question Paper</p>
                             </div>
                           </div>
-                          <span className="text-xs font-medium text-slate-400">Dec 02, 2024</span>
+                          <span className="text-xs font-medium text-slate-400">To be announced</span>
                         </div>
                       </div>
                     </div>
@@ -2160,11 +2050,11 @@ body {
                             <div className="w-8 h-8 rounded-lg bg-slate-800 text-[#52677e] flex items-center justify-center mb-3">
                               <i className="fa-solid fa-video text-sm"></i>
                             </div>
-                            <h4 className="text-xs font-bold text-white leading-tight">Virtual Lecture Hall (CET Cloud)</h4>
-                            <p className="text-[10px] text-slate-400 mt-1 leading-snug">Every Tuesday & Thursday (11:30 AM - 1:00 PM IST)</p>
+                            <h4 className="text-xs font-bold text-white leading-tight">Virtual Lecture Room (Demo)</h4>
+                            <p className="text-[10px] text-slate-400 mt-1 leading-snug">See the latest schedule published by your professor.</p>
                           </div>
                           <div className="pt-4 mt-2">
-                            <button onClick={() => alert("Connecting to BigBlueButton virtual class server...")} className="text-xs font-semibold text-[#52677e] hover:underline flex items-center space-x-1">
+                            <button onClick={() => alert("This is a virtual classroom demo link.")} className="text-xs font-semibold text-[#52677e] hover:underline flex items-center space-x-1">
                               <span>Join Virtual Lecture Room</span>
                               <span>&rarr;</span>
                             </button>
@@ -2181,7 +2071,7 @@ body {
                           </div>
                           <div className="pt-4 mt-2">
                             <Link to="/notes" className="text-xs font-semibold text-sky-400 hover:underline flex items-center space-x-1">
-                              <span>Browse 22 recordings & notes</span>
+                              <span>Browse course notes and materials</span>
                               <span>&rarr;</span>
                             </Link>
                           </div>
@@ -2363,7 +2253,7 @@ body {
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
                     <i className="fa-solid fa-user-tie text-slate-400"></i>
-                    Prof. Soumya Sen (Dept. of AI & Data Science)
+                    Course Instructor (Demo)
                   </span>
                 </div>
               </div>
@@ -2497,7 +2387,7 @@ body {
                       <div className="flex flex-wrap items-center gap-2.5">
                         <h2 className="text-base sm:text-lg font-bold text-white">Lecture Notes Repository</h2>
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-                          120 materials across 15 modules
+                          {notesData.length} materials across 15 modules
                         </span>
                       </div>
                       <p className="text-xs text-slate-400 mt-1">Curated core slides and practical Colab notebooks for each module.</p>
@@ -2527,79 +2417,32 @@ body {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-bold text-white">Recently Uploaded Notes</h3>
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                      <h3 className="text-sm font-bold text-white">Recently Published by Professor</h3>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
                     </div>
-                    <span className="text-[11px] text-slate-400">Synced automatically from CET Course Cloud</span>
+                    <span className="text-[11px] text-slate-400">Published course materials</span>
                   </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Card 1: Slides */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm hover:border-slate-700 transition flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="w-8 h-8 rounded-lg bg-rose-950 text-rose-600 flex items-center justify-center font-bold text-xs border border-rose-800">
-                            <i className="fa-solid fa-file-pdf"></i>
-                          </div>
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wide">
-                            Latest Slides
-                          </span>
-                        </div>
-                        <h4 className="font-bold text-xs sm:text-sm text-white truncate" title="L06_Advanced_Data_Visualisation_Seaborn_Matplotlib.pdf">
-                          L06_Advanced_Data_Visualisation_Seab...
-                        </h4>
-                        <p className="text-xs text-slate-400 mt-0.5">Lecture 06 — Data Visualisation</p>
-                      </div>
-                      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                        <div>
-                          <span className="text-slate-300 font-medium">Yesterday, 4:15 PM</span>
-                          <span className="mx-1">•</span>
-                          <span>8.4 MB</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <button onClick={() => item.storageKey ? window.previewSavedMaterial(item.storageKey, item.filename) : window.previewDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
-                            <i className="fa-regular fa-eye"></i>
-                          </button>
-                          <button onClick={() => item.storageKey ? window.downloadSavedMaterial(item.storageKey, item.filename) : window.downloadDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
-                            <i className="fa-solid fa-download"></i>
-                          </button>
-                        </div>
-                      </div>
+                  {sharedPublishedFiles.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-slate-700 bg-slate-900 p-5 text-center text-xs text-slate-400">
+                      No new professor uploads yet. Published materials will appear here.
                     </div>
-
-                    {/* Card 2: Notebook */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm hover:border-slate-700 transition flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="w-8 h-8 rounded-lg bg-indigo-950 text-indigo-400 flex items-center justify-center font-bold text-xs border border-indigo-800">
-                            <i className="fa-solid fa-code"></i>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {sharedPublishedFiles.slice(0, 2).map(file => (
+                        <article key={file.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <span className="text-[10px] uppercase tracking-wide text-emerald-400 font-semibold">Professor upload</span>
+                            <h4 className="text-xs font-bold text-white truncate mt-1">{file.title}</h4>
+                            <p className="text-[11px] text-slate-400 truncate">{file.filename} · {file.size}</p>
                           </div>
-                          <span className="text-[10px] font-bold text-slate-600 bg-indigo-950 px-2 py-0.5 rounded-full border border-indigo-800 uppercase tracking-wide">
-                            Jupyter Notebook
-                          </span>
-                        </div>
-                        <h4 className="font-bold text-xs sm:text-sm text-white truncate" title="L05_EDA_Pandas_Profiling_Walkthrough">
-                          L05_EDA_Pandas_Profiling_Walkthrough.ipynb
-                        </h4>
-                        <p className="text-xs text-slate-400 mt-0.5">Lecture 05 — Exploratory Data Analysis</p>
-                      </div>
-                      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                        <div>
-                          <span className="text-slate-300 font-medium">Oct 24, 2024</span>
-                          <span className="mx-1">•</span>
-                          <span>3.2 MB</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <button onClick={() => alert("Launching in Google Colab sandbox...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Open in Colab">
-                            <i className="fa-solid fa-arrow-up-right-from-square"></i>
-                          </button>
-                          <button onClick={() => alert("Downloading L05 Jupyter Notebook...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
-                            <i className="fa-solid fa-download"></i>
-                          </button>
-                        </div>
-                      </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button onClick={() => window.previewSavedMaterial(file.storageKey, file.filename)} className="px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-800 border border-slate-700 rounded">Preview</button>
+                            <button onClick={() => window.downloadSavedMaterial(file.storageKey, file.filename)} className="p-2 text-slate-200 bg-slate-800 border border-slate-700 rounded" title="Download"><i className="fa-solid fa-download text-xs"></i></button>
+                          </div>
+                        </article>
+                      ))}
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 {/* Modules Sequence */}
@@ -2632,13 +2475,13 @@ body {
                             </span>
                             <div className="flex items-center gap-1.5">
                               <button 
-                                onClick={() => window.previewDummyPdf()}
+                                onClick={() => item.storageKey ? window.previewSavedMaterial(item.storageKey, item.filename) : window.previewDummyPdf() }
                                 className="px-2.5 py-1 text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
                               >
                                 Preview
                               </button>
                               <button 
-                                onClick={() => window.downloadDummyPdf()}
+                                onClick={() => item.storageKey ? window.downloadSavedMaterial(item.storageKey, item.filename) : window.downloadDummyPdf() }
                                 className="p-1.5 text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
                                 title="Download File"
                               >
@@ -2661,7 +2504,7 @@ body {
                   </div>
                   {filteredNotes.length > 0 && (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200 pt-4 mt-4 text-xs text-slate-600">
-                      <span>Showing {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredNotes.length)} of {filteredNotes.length} matching materials · 120 total</span>
+                      <span>Showing {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredNotes.length)} of {filteredNotes.length} matching materials · {notesData.length} total</span>
                       <div className="flex items-center gap-2">
                         <button type="button" disabled={safePage === 1} onClick={() => setNotesPage(Math.max(1, safePage - 1))} className="px-3 py-2 rounded border border-slate-200 bg-white disabled:opacity-40">Previous</button>
                         <span className="font-semibold">Page {safePage} of {pageCount}</span>
@@ -2678,7 +2521,7 @@ body {
                     <i className="fa-solid fa-shield-halved text-base"></i>
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-slate-200">IIT Hyderabad Academic Honour Code</h5>
+                    <h5 className="text-xs font-bold text-slate-200">Scholera Academic Honour Code</h5>
                     <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                       These lecture slides and Jupyter notebooks are proprietary learning materials prepared for students enrolled in CS 201. Redistribution, unauthorized mirroring, or commercial dissemination is strictly prohibited under institutional IP policies.
                     </p>
@@ -2707,13 +2550,13 @@ body {
           id: 1,
           author: "Sneha Roy (TA)",
           time: "1 hour ago",
-          text: "Please remember that biometric hall check-ins begin strictly at 9:40 AM. LH-101 and LH-102 have separate entrance scanners."
+          text: "Please check the course page for updated class and assessment instructions."
         },
         {
           id: 2,
           author: "Patel Vishwa",
           time: "45 mins ago",
-          text: "Can we bring handwritten formulas for the ANOVA derivations on the permitted cheat sheet?"
+          text: "Could you clarify which practice problems we should review before the next class?"
         }
       ]));
       useEffect(() => { localStorage.setItem("scholera-announcement-category", JSON.stringify(category)); }, [category]);
@@ -2726,7 +2569,11 @@ body {
         try {
           return JSON.parse(localStorage.getItem("scholera-announcements") || "[]")
             .filter(item => item.status === "Published")
-            .filter(item => (item.title + " " + item.body + " " + item.category).toLowerCase().includes(searchQuery.toLowerCase()));
+            .filter(item => (item.title + " " + item.body + " " + item.category).toLowerCase().includes(searchQuery.toLowerCase()))
+            .filter(item => category === "all" ||
+              (category === "urgent" && /urgent|exam|assessment/i.test(item.category + " " + item.title)) ||
+              (category === "assignments" && /assignment|lab|practical/i.test(item.category + " " + item.title)) ||
+              (category === "general" && /general|course update|notice/i.test(item.category)));
         } catch (error) { return []; }
       })();
 
@@ -2788,7 +2635,7 @@ body {
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
                   <i className="fa-solid fa-user-tie text-slate-400"></i>
-                  Coord: Prof. Soumya Sen (AI & Data Science)
+                  Course Coordinator (Demo)
                 </span>
               </div>
 
@@ -2797,7 +2644,7 @@ body {
                   CS 201 Data Structures and Algorithms
                 </h1>
                 <button 
-                  onClick={() => alert("Subscribed to CET LMS RSS feed for CS 201.")}
+                  onClick={() => alert("Subscribed to the Scholera CS 201 course feed (demo).")}
                   className="flex items-center gap-1.5 text-xs font-medium text-[#52677e] hover:underline"
                 >
                   <i className="fa-solid fa-rss"></i>
@@ -2806,7 +2653,7 @@ body {
               </div>
 
               <p className="text-xs text-slate-400 mt-1 mb-5">
-                Official departmental communication channel, examination advisories, lab releases, and academic guidelines.
+                Course updates, learning resources, assessment information and class guidance.
               </p>
 
               {/* Sub-tabs */}
@@ -2960,7 +2807,7 @@ body {
                     <h4 className="text-xs font-bold">Exam Advisory Alert</h4>
                   </div>
                   <p className="text-[11px] leading-relaxed text-slate-400">
-                    Midterm hall assignments are verified against your biometric registration ID. Keep student identity cards accessible at the test hall entryway.
+                    Check the latest announcement from your professor for any assessment instructions or room changes.
                   </p>
                 </div>
               </section>
@@ -3025,192 +2872,10 @@ body {
                   <button onClick={() => setSearchQuery("")} className="text-slate-500 hover:text-slate-300 text-xs font-medium ml-2">Clear</button>
                 </div>
 
-                {/* Featured Notice Card */}
-                <article className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden border-t-4 border-t-[#52677e]">
-                  <div className="p-6">
-                    {/* Header: Instructor & Meta */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="announcement-professor-avatar w-10 h-10 rounded-full font-bold text-sm flex items-center justify-center shrink-0">
-                          SS
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-white leading-snug">Prof. Soumya Sen</span>
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Course Coordinator</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-0.5">
-                            <span>Dept. of AI & Data Science</span>
-                            <span>•</span>
-                            <span className="flex items-center gap-1">
-                              <i className="fa-regular fa-clock text-slate-500 text-[10px]"></i>
-                              Posted 2 hours ago
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-800 tracking-wide uppercase">
-                          ! URGENT NOTICE
-                        </span>
-                        <button 
-                          onClick={() => setBookmarked(!bookmarked)}
-                          aria-label="Bookmark notice" 
-                          className="text-amber-400 hover:scale-110 transition p-1"
-                        >
-                          <i className={`fa-solid fa-star ${bookmarked ? 'text-amber-400' : 'text-slate-600'}`}></i>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Notice Heading */}
-                    <h2 className="text-lg sm:text-xl font-bold text-white mb-3 tracking-tight">
-                      Mid-term Examination Schedule & Seating Arrangement (Autumn 2026)
-                    </h2>
-
-                    <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                      Dear students, please review the latest CS 201 course materials and assessment instructions. The student workspace now reflects the Data Structures and Algorithms module sequence.
-                    </p>
-
-                    {/* Protocol Box */}
-                    <div className="bg-slate-800/60 border border-slate-700/80 rounded-xl p-4 mb-4">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#52677e] mb-2.5">
-                        <i className="fa-solid fa-clipboard-check"></i>
-                        <span>Mandatory Examination Protocol</span>
-                      </div>
-                      <ul className="space-y-1.5 text-xs text-slate-300 leading-relaxed pl-1">
-                        <li className="flex items-start gap-2">
-                          <span className="font-semibold text-white shrink-0">• Venues:</span>
-                          <span>Check the course page for your assigned assessment details.</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="font-semibold text-white shrink-0">• Permitted Materials:</span>
-                          <span>Follow the permitted-material instructions published with each assessment.</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="font-semibold text-white shrink-0">• Reporting Time:</span>
-                          <span>Check the published assessment start time and arrive before it begins.</span>
-                        </li>
-                      </ul>
-                    </div>
-
-                    {/* Seating PDF Attachment Box */}
-                    <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-lg bg-rose-600 text-white font-black text-[10px] tracking-tighter flex items-center justify-center shrink-0">
-                          PDF
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-white truncate">CS201_Assessment_Guidelines.pdf</p>
-                          <p className="text-[11px] text-slate-400">Course reference document</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button 
-                          onClick={() => window.previewDummyPdf()}
-                          className="px-3 py-1.5 text-xs font-semibold text-slate-200 bg-slate-700 border border-slate-600 rounded-lg hover:bg-slate-600 transition flex items-center gap-1.5"
-                        >
-                          <i className="fa-regular fa-eye"></i>
-                          Preview
-                        </button>
-                        <button 
-                          onClick={() => window.downloadDummyPdf()}
-                          className="px-3 py-1.5 text-xs font-semibold text-white bg-[#52677e] rounded-lg hover:bg-[#40566f] transition flex items-center gap-1.5 shadow-sm shadow-[#52677e]/20"
-                        >
-                          <i className="fa-solid fa-download"></i>
-                          Download
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Actions & Engagement */}
-                    <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs flex-wrap gap-3">
-                      <div className="flex items-center gap-4 text-slate-400 font-medium">
-                        <button 
-                          onClick={() => setReplyOpen(!replyOpen)}
-                          className="flex items-center gap-1.5 text-slate-300 hover:text-[#52677e] transition"
-                        >
-                          <i className="fa-regular fa-message"></i>
-                          <span>{comments.length} Discussion Replies</span>
-                        </button>
-                        <button 
-                          onClick={() => alert("Permanent link copied to clipboard.")}
-                          className="flex items-center gap-1.5 hover:text-white transition"
-                        >
-                          <i className="fa-solid fa-share-nodes"></i>
-                          <span>Share</span>
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <button 
-                          onClick={() => setReadState(!readState)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1 ${
-                            readState 
-                              ? 'text-emerald-700 bg-emerald-50/80 border border-emerald-200' 
-                              : 'text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700'
-                          }`}
-                        >
-                          <i className="fa-solid fa-check text-xs"></i>
-                          <span>{readState ? 'Marked Read' : 'Mark as Read'}</span>
-                        </button>
-                        <button 
-                          onClick={() => setReplyOpen(!replyOpen)}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#52677e] hover:bg-[#40566f] transition flex items-center gap-1 shadow-md shadow-[#52677e]/20"
-                        >
-                          <i className="fa-solid fa-reply text-xs"></i>
-                          <span>Reply to Instructor</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Expanded Interactive Discussion / Comments Thread */}
-                    {replyOpen && (
-                      <div className="mt-5 pt-4 border-t border-slate-800 space-y-4">
-                        <h4 className="text-xs font-bold text-slate-200">Discussion Thread:</h4>
-                        
-                        <div className="space-y-3">
-                          {comments.map(c => (
-                            <div key={c.id} className="p-3 bg-slate-800/60 rounded-xl border border-slate-700/60 text-xs">
-                              <div className="flex items-center justify-between font-semibold text-slate-300 mb-1">
-                                <span className="text-white font-bold">{c.author}</span>
-                                <span className="text-[10px] text-slate-400">{c.time}</span>
-                              </div>
-                              <p className="text-slate-300 leading-relaxed">{c.text}</p>
-                            </div>
-                          ))}
-                        </div>
-
-                        <form onSubmit={handleAddReply} className="space-y-2 pt-2">
-                          <textarea 
-                            value={replyText}
-                            onChange={(e) => setReplyText(e.target.value)}
-                            placeholder="Write your inquiry or question for Prof. Soumya Sen and Teaching Assistants..."
-                            rows="2"
-                            className="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#52677e]"
-                          />
-                          <div className="flex justify-end gap-2">
-                            <button 
-                              type="button" 
-                              onClick={() => setReplyOpen(false)}
-                              className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs hover:bg-slate-700"
-                            >
-                              Cancel
-                            </button>
-                            <button 
-                              type="submit" 
-                              className="px-4 py-1.5 rounded-lg bg-[#52677e] text-white font-bold text-xs hover:bg-[#40566f]"
-                            >
-                              Post Reply
-                            </button>
-                          </div>
-                        </form>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              </section>
+                <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 text-xs text-slate-400">
+                  Announcements published by the professor appear in the course announcements feed above. Use the search field to find a specific update.
+                </div>
+                            </section>
             </div>
           </main>
         </div>
