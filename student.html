@@ -2557,10 +2557,10 @@ body {
                           <span>8.4 MB</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <button onClick={() => window.previewDummyPdf()} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
+                          <button onClick={() => item.storageKey ? window.previewSavedMaterial(item.storageKey, item.filename) : window.previewDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
                             <i className="fa-regular fa-eye"></i>
                           </button>
-                          <button onClick={() => window.downloadDummyPdf()} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
+                          <button onClick={() => item.storageKey ? window.downloadSavedMaterial(item.storageKey, item.filename) : window.downloadDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
                             <i className="fa-solid fa-download"></i>
                           </button>
                         </div>
@@ -3302,6 +3302,45 @@ body {
       const onKey=e=>{if(e.key==="Escape"){modal.remove();document.removeEventListener("keydown",onKey);}};
       document.addEventListener("keydown",onKey);
     };
+    async function getSavedMaterialBlob(key) {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("scholera-materials", 1);
+        request.onsuccess = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains("files")) { db.close(); resolve(null); return; }
+          const getRequest = db.transaction("files", "readonly").objectStore("files").get(String(key));
+          getRequest.onsuccess = () => { db.close(); resolve(getRequest.result || null); };
+          getRequest.onerror = () => { db.close(); reject(getRequest.error); };
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }
+    window.downloadSavedMaterial = async function (key, filename) {
+      try {
+        const blob = await getSavedMaterialBlob(key);
+        if (!blob) { alert("This uploaded file is not available in this browser. The professor and student views must be opened in the same browser profile."); return; }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url; link.download = filename || "course-material"; document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (error) { alert("Could not retrieve this uploaded material."); }
+    };
+    window.previewSavedMaterial = async function (key, filename) {
+      try {
+        const blob = await getSavedMaterialBlob(key);
+        if (!blob) { alert("This uploaded file is not available in this browser. The professor and student views must be opened in the same browser profile."); return; }
+        const url = URL.createObjectURL(blob);
+        const modal = document.createElement("div");
+        modal.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(15,18,24,.82);display:flex;align-items:center;justify-content:center;padding:18px";
+        modal.innerHTML = '<section style="width:min(1100px,100%);height:min(90vh,850px);background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column"><header style="padding:14px 18px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:12px;font:600 13px Arial;color:#171717"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><a style="padding:8px 12px;background:#171717;color:white;border-radius:7px;text-decoration:none" download>Download</a><button style="padding:8px 12px;border:0;border-radius:7px;background:#e8eaf0;color:#171717">Close</button></header><iframe title="Uploaded course material preview" style="flex:1;width:100%;border:0;background:#f4f5f7"></iframe></section>';
+        modal.querySelector("header span").textContent = filename || "Course material";
+        modal.querySelector("a").href = url; modal.querySelector("a").download = filename || "course-material";
+        modal.querySelector("iframe").src = url;
+        modal.querySelector("button").onclick = () => { URL.revokeObjectURL(url); modal.remove(); };
+        document.body.appendChild(modal);
+      } catch (error) { alert("Could not preview this uploaded material."); }
+    };
+
     window.downloadDummyPdf = function () {
       const link = document.createElement("a");
       link.href = "/dummy_university_sample.pdf";
