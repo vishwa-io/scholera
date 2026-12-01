@@ -2107,7 +2107,7 @@ body {
                   </div>
 
                   <div className="flex items-center justify-between text-xs text-slate-400 pt-2">
-                    <span>Due: Oct 27, 2024 (11:59 PM)</span>
+                    <span>Due: Oct 27, 2026 (11:59 PM)</span>
                     <div className="flex items-center gap-2">
                       <button onClick={() => setShowSubmitModal(false)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
                         Cancel
@@ -2168,7 +2168,7 @@ body {
           subtitle: module[1],
           filename: "M" + number + "_" + resource[1].replace(/ /g, "-"),
           size: ri === 5 ? "1.2 MB" : (2.1 + ((mi + ri) % 6) * 0.4).toFixed(1) + " MB",
-          updated: mi >= 13 ? "Nov " + (18 + mi - 13) + ", 2024" : "Oct " + (3 + mi * 2) + ", 2024",
+          updated: mi >= 13 ? "Nov " + (18 + mi - 13) + ", 2026" : "Oct " + (3 + mi * 2) + ", 2026",
           badge: mi === 14 ? "Final Module" : (ri === 3 ? "Practical Lab" : (ri === 0 ? "Lecture Slides" : "Course Resource")),
           badgeColor: ri === 3 ? "bg-[#52677e]/20 text-[#52677e] border-[#52677e]/30" : "bg-emerald-50 text-emerald-700 border-emerald-200",
           type: resource[2],
