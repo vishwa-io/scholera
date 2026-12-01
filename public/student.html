@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>IIT Hyderabad CET LMS - Scholera Academic Portal</title>
+  <title>Scholera · CS 201 Student Workspace</title>
   
   <!-- Tailwind CSS v3 CDN with forms and container queries -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -1374,8 +1374,8 @@ body {
       const courses = [
         {
           id: "cda105",
-          code: "BO CDA/ACS 105",
-          title: "Foundation of Data Analytics",
+          code: "CS 201",
+          title: "Data Structures and Algorithms",
           semester: "Semester - I",
           progress: 68,
           bannerClass: "bg-pattern-yellow-dots",
@@ -1434,8 +1434,8 @@ body {
         },
         {
           id: "cda105-lab",
-          code: "BO CDA/ACS 105",
-          title: "Foundation of Data Analytics [Lab Portal]",
+          code: "CS 201",
+          title: "Data Structures and Algorithms [Lab Portal]",
           semester: "Semester - I",
           progress: 68,
           bannerClass: "bg-pattern-yellow-dots",
@@ -1744,7 +1744,7 @@ body {
                   <div>
                     <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">Semester IV · Enrolled course</p>
                     <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Introduction to Research Methods</h1>
-                    <p className="text-sm text-slate-500 mt-2">BO CDA 310 · Autumn 2024–25</p>
+                    <p className="text-sm text-slate-500 mt-2">BO CDA 310 · Autumn 2026</p>
                   </div>
                   <span className="rounded-full border border-amber-200 bg-amber-50 text-amber-800 px-3 py-1.5 text-xs font-semibold">Content not published</span>
                 </div>
@@ -1772,7 +1772,7 @@ body {
     }
 
     // ==========================================
-    // SCREEN 2: BO CDA/ACS 105 Course Detail / Structure
+    // SCREEN 2: CS 201 Course Detail / Structure
     // ==========================================
     function ScreenCourseDetail() {
       const [collapsedSections, setCollapsedSections] = useState({});
@@ -1794,7 +1794,7 @@ body {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#52677e]"></span>
                 <span className="text-slate-300 font-semibold">Active Screen:</span>
-                <span className="text-white font-bold">2. Course Structure (BO CDA/ACS 105)</span>
+                <span className="text-white font-bold">2. Course Structure (CS 201)</span>
               </div>
               <div className="flex items-center gap-2">
                 <Link to="/" className="px-2.5 py-1 bg-slate-800 hover:bg-[#52677e] text-slate-200 hover:text-white rounded transition">Catalog</Link>
@@ -1811,16 +1811,16 @@ body {
                 <span>›</span>
                 <Link to="/" className="hover:text-slate-200">My courses</Link>
                 <span>›</span>
-                <span className="text-[#52677e] font-bold">BO CDA/ACS 105 Foundation of Data Analytics</span>
+                <span className="text-[#52677e] font-bold">CS 201 Data Structures and Algorithms</span>
               </nav>
 
               {/* Course Title and Metadata */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                   <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                    BO CDA/ACS 105 Foundation of Data Analytics
+                    CS 201 Data Structures and Algorithms
                   </h1>
-                  <p className="text-xs text-slate-400 mt-1">Instructor: Prof. Soumya Sen • Autumn 2024–25 • Center for Educational Technology</p>
+                  <p className="text-xs text-slate-400 mt-1">Instructor: Prof. Soumya Sen • Autumn 2026 • Center for Educational Technology</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <Link to="/announcements" className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5">
@@ -1901,7 +1901,7 @@ body {
                       </div>
                       <div className="pl-4 mt-1">
                         <div className="course-index-active rounded px-2.5 py-1 text-[11px] font-medium">
-                          BO CDA 105 Overview
+                          CS 201 Overview
                         </div>
                       </div>
                     </div>
@@ -2004,7 +2004,7 @@ body {
                             <i className="fa-solid fa-file-pdf text-rose-500 text-sm"></i>
                           </div>
                           <div>
-                            <h4 className="text-xs font-bold text-white">Syllabus: BO CDA 105</h4>
+                            <h4 className="text-xs font-bold text-white">Syllabus: CS 201</h4>
                             <p className="text-[11px] text-slate-400">Comprehensive course schedule, weightages (Quizzes 20%, Midterm 30%, Endterm 50%)</p>
                           </div>
                         </div>
@@ -2043,7 +2043,7 @@ body {
                                 <span className="text-xs font-bold text-white">Assignment - 1</span>
                                 <span className="text-[9px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">GRADED: 95/100</span>
                               </div>
-                              <p className="text-[11px] text-slate-400 mt-0.5">Exploratory Data Analysis with Pandas & Seaborn</p>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Tree traversals, binary search trees and balancing</p>
                             </div>
                           </div>
                           <span className="text-xs font-semibold text-slate-400 hover:text-white cursor-pointer" onClick={() => alert("Submission: Score 95/100. Excellent visual representations.")}>View submission</span>
@@ -2060,7 +2060,7 @@ body {
                                 <span className="text-xs font-bold text-white">Quiz - I</span>
                                 <span className="text-[9px] font-bold bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">COMPLETED</span>
                               </div>
-                              <p className="text-[11px] text-slate-400 mt-0.5">Probability Distributions and Random Variables</p>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Stacks, queues and their applications</p>
                             </div>
                           </div>
                           <span className="text-xs font-semibold text-emerald-700">Score: 18/20</span>
@@ -2077,7 +2077,7 @@ body {
                                 <span className="text-xs font-bold text-white">Assignment - 2</span>
                                 <span className="text-[9px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">GRADED: 92/100</span>
                               </div>
-                              <p className="text-[11px] text-slate-400 mt-0.5">Hypothesis Testing, ANOVA, and Sampling Frameworks</p>
+                              <p className="text-[11px] text-slate-400 mt-0.5">Graph traversal, searching and algorithm analysis</p>
                             </div>
                           </div>
                           <span className="text-xs font-semibold text-slate-400 hover:text-white cursor-pointer" onClick={() => alert("Submission: Score 92/100. Strong theoretical derivation.")}>View submission</span>
@@ -2247,21 +2247,21 @@ body {
       useEffect(() => { localStorage.setItem("scholera-notes-filter", JSON.stringify(filterLecture)); }, [filterLecture]);
       useEffect(() => { localStorage.setItem("scholera-notes-page", JSON.stringify(notesPage)); }, [notesPage]);
       const moduleCatalog = [
-        ["Introduction to Data Analytics","Course orientation, analytics lifecycle and data-driven decisions"],
-        ["Data Types and Variables","Discrete, continuous, nominal and ordinal measurement"],
-        ["Data Collection and Ingestion","REST APIs, web scraping, SQL dumps and ETL pipelines"],
-        ["Data Preprocessing","Missing values, outliers, imputation and feature scaling"],
-        ["Exploratory Data Analysis","Pandas profiling, distributions and correlation analysis"],
-        ["Data Visualisation","Matplotlib, Seaborn, charts and visual storytelling"],
-        ["Probability Foundations","Events, conditional probability and Bayes theorem"],
-        ["Descriptive Statistics","Measures of centre, spread and distribution shape"],
-        ["Sampling and Estimation","Sampling strategies, confidence intervals and standard errors"],
-        ["Hypothesis Testing","Null hypotheses, p-values, t-tests and statistical decisions"],
-        ["Correlation and Regression","Linear models, assumptions and residual diagnostics"],
-        ["Classification Methods","Logistic regression, decision trees and model evaluation"],
-        ["Clustering and Segmentation","K-means, hierarchical clustering and cluster validation"],
-        ["Time Series Analysis","Trend, seasonality, forecasting and moving averages"],
-        ["Capstone and Model Reporting","End-to-end analytics project, reproducibility and communication"]
+        ["Foundations of Data Structures","Core concepts, abstract data types and algorithmic thinking"],
+        ["Algorithm Analysis and Complexity","Asymptotic notation, time and space complexity"],
+        ["Arrays, Strings and Matrices","Array operations, string processing and matrix traversal"],
+        ["Linked Lists","Singly, doubly and circular linked list operations"],
+        ["Stacks and Queues","Linear data structures and their applications"],
+        ["Recursion and Backtracking","Recursive problem solving and search strategies"],
+        ["Trees and Binary Search Trees","Tree properties, traversals, insertion and deletion"],
+        ["Tree Traversals and AVL Trees","Balanced trees, rotations and traversal algorithms"],
+        ["Heaps and Priority Queues","Heap operations and priority-based processing"],
+        ["Hashing and Hash Tables","Hash functions, collision handling and lookup"],
+        ["Graph Representations","Adjacency lists, matrices and graph models"],
+        ["Graph Traversal Algorithms","Breadth-first and depth-first search"],
+        ["Sorting Algorithms","Comparison sorting and sorting analysis"],
+        ["Searching and Indexing","Search strategies, indexing and retrieval"],
+        ["Revision and Practice","Integrated problem solving and course review"]
       ];
       const resourceKinds = [
         ["Lecture slides","slides.pdf","PDF Slides"],["Reading notes","reading-notes.pdf","PDF Reading"],
@@ -2269,12 +2269,12 @@ body {
         ["Lab exercise","lab-exercise.pdf","PDF Lab"],["Dataset and data dictionary","dataset.csv","CSV Dataset"],
         ["Practice questions","practice-questions.pdf","PDF Worksheet"],["Revision summary","revision-summary.pdf","PDF Notes"]
       ];
-      const notesData = moduleCatalog.flatMap((module, mi) => resourceKinds.map((resource, ri) => {
+      const seededNotes = moduleCatalog.flatMap((module, mi) => resourceKinds.map((resource, ri) => {
         const number = String(mi + 1).padStart(2, "0");
         return {
           id: "M" + number + "-R" + String(ri + 1).padStart(2, "0"),
           code: "L" + number,
-          title: "Module " + number + " — " + module[0] + ": " + resource[0],
+          title: "Week " + number + " · Module " + number + " — " + module[0] + ": " + resource[0],
           subtitle: module[1],
           filename: "M" + number + "_" + resource[1].replace(/ /g, "-"),
           size: ri === 5 ? "1.2 MB" : (2.1 + ((mi + ri) % 6) * 0.4).toFixed(1) + " MB",
@@ -2285,6 +2285,31 @@ body {
           moduleTitle: module[0]
         };
       }));
+      const sharedPublishedFiles = (() => {
+        try {
+          return JSON.parse(localStorage.getItem("scholera-files") || "[]")
+            .filter(file => file.status === "Published")
+            .map(file => {
+              const moduleIndex = Math.max(0, Number(file.destination || 1) - 1);
+              const module = moduleCatalog[moduleIndex] || moduleCatalog[0];
+              return {
+                id: "uploaded-" + file.id,
+                code: "L" + String(moduleIndex + 1).padStart(2, "0"),
+                title: (file.title || file.name) + " · " + module[0],
+                subtitle: file.description || module[1],
+                filename: file.name,
+                size: file.size ? (file.size / (1024 * 1024)).toFixed(2) + " MB" : "Uploaded material",
+                updated: file.date || "Recently published",
+                badge: "Professor upload",
+                badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                type: file.category || "Course material",
+                moduleTitle: module[0],
+                storageKey: file.storageKey
+              };
+            });
+        } catch (error) { return []; }
+      })();
+      const notesData = [...seededNotes, ...sharedPublishedFiles];
       const filteredNotes = notesData.filter(item => (filterLecture === "all" || item.code === filterLecture) && (item.title + " " + item.filename + " " + item.subtitle).toLowerCase().includes(searchTerm.toLowerCase()));
       const pageSize = 10;
       const pageCount = Math.max(1, Math.ceil(filteredNotes.length / pageSize));
@@ -2316,7 +2341,7 @@ body {
               <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
               <Link to="/" className="hover:text-slate-200 hover:underline">My courses</Link>
               <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
-              <Link to="/course" className="hover:text-slate-200 hover:underline">BO CDA/ACS 105</Link>
+              <Link to="/course" className="hover:text-slate-200 hover:underline">CS 201</Link>
               <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
               <span className="text-[#52677e] font-semibold">Lecture Notes</span>
             </nav>
@@ -2325,12 +2350,12 @@ body {
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
               <div>
                 <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-white leading-snug">
-                  BO CDA/ACS 105 Foundation of Data Analytics
+                  CS 201 Data Structures and Algorithms
                 </h1>
                 <div className="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-400 font-medium">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
                     <i className="fa-regular fa-calendar text-[#52677e]"></i>
-                    Autumn Semester 2024–25
+                    Autumn Semester 2026
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
                     <i className="fa-solid fa-award text-amber-400"></i>
@@ -2532,10 +2557,10 @@ body {
                           <span>8.4 MB</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <button onClick={() => window.previewDummyPdf()} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
+                          <button onClick={() => item.storageKey ? window.previewSavedMaterial(item.storageKey, item.filename) : window.previewDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
                             <i className="fa-regular fa-eye"></i>
                           </button>
-                          <button onClick={() => window.downloadDummyPdf()} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
+                          <button onClick={() => item.storageKey ? window.downloadSavedMaterial(item.storageKey, item.filename) : window.downloadDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
                             <i className="fa-solid fa-download"></i>
                           </button>
                         </div>
@@ -2584,7 +2609,7 @@ body {
                       <h3 className="text-sm font-bold text-white">Course Lecture Modules & Folders</h3>
                       <p className="text-xs text-slate-400">Professor's Ordered Teaching Sequence</p>
                     </div>
-                    <span className="text-xs font-medium text-slate-400">Autumn 2024 Syllabus</span>
+                    <span className="text-xs font-medium text-slate-400">Autumn 2026 Syllabus</span>
                   </div>
 
                   <div className="space-y-2.5">
@@ -2655,7 +2680,7 @@ body {
                   <div>
                     <h5 className="text-xs font-bold text-slate-200">IIT Hyderabad Academic Honour Code</h5>
                     <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                      These lecture slides and Jupyter notebooks are proprietary learning materials prepared for students enrolled in BO CDA/ACS 105. Redistribution, unauthorized mirroring, or commercial dissemination is strictly prohibited under institutional IP policies.
+                      These lecture slides and Jupyter notebooks are proprietary learning materials prepared for students enrolled in CS 201. Redistribution, unauthorized mirroring, or commercial dissemination is strictly prohibited under institutional IP policies.
                     </p>
                   </div>
                 </div>
@@ -2696,6 +2721,14 @@ body {
       useEffect(() => { localStorage.setItem("scholera-announcement-bookmarked", JSON.stringify(bookmarked)); }, [bookmarked]);
       useEffect(() => { localStorage.setItem("scholera-announcement-read", JSON.stringify(readState)); }, [readState]);
       useEffect(() => { localStorage.setItem("scholera-announcement-comments", JSON.stringify(comments)); }, [comments]);
+
+      const publishedCourseAnnouncements = (() => {
+        try {
+          return JSON.parse(localStorage.getItem("scholera-announcements") || "[]")
+            .filter(item => item.status === "Published")
+            .filter(item => (item.title + " " + item.body + " " + item.category).toLowerCase().includes(searchQuery.toLowerCase()));
+        } catch (error) { return []; }
+      })();
 
       const handleAddReply = (e) => {
         e.preventDefault();
@@ -2741,14 +2774,14 @@ body {
                 <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
                 <Link to="/" className="hover:text-slate-200">My courses</Link>
                 <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
-                <Link to="/course" className="text-slate-300 hover:text-white">BO CDA/ACS 105</Link>
+                <Link to="/course" className="text-slate-300 hover:text-white">CS 201</Link>
                 <i className="fa-solid fa-chevron-right text-[9px] text-slate-600"></i>
                 <span className="text-[#52677e] font-semibold">Announcements</span>
               </nav>
 
               <div className="flex items-center gap-2 mb-2 flex-wrap">
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#52677e] text-white">
-                  Autumn Semester 2024–25
+                  Autumn Semester 2026
                 </span>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
                   Credits: 4.0
@@ -2761,10 +2794,10 @@ body {
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mt-1 gap-2">
                 <h1 className="text-2xl font-bold tracking-tight text-white">
-                  BO CDA/ACS 105 Foundation of Data Analytics
+                  CS 201 Data Structures and Algorithms
                 </h1>
                 <button 
-                  onClick={() => alert("Subscribed to CET LMS RSS feed for BO CDA 105.")}
+                  onClick={() => alert("Subscribed to CET LMS RSS feed for CS 201.")}
                   className="flex items-center gap-1.5 text-xs font-medium text-[#52677e] hover:underline"
                 >
                   <i className="fa-solid fa-rss"></i>
@@ -2934,7 +2967,32 @@ body {
 
               {/* Right Announcements Column */}
               <section className="col-span-12 lg:col-span-8 space-y-5">
-                {/* Search Box */}
+                <section className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-sm font-bold text-white">Course announcements</h2>
+                    <p className="text-[11px] text-slate-400">Published by your professor</p>
+                  </div>
+                  <span className="text-[11px] text-slate-400">{publishedCourseAnnouncements.length} published</span>
+                </div>
+                {publishedCourseAnnouncements.length === 0 ? (
+                  <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-xs text-slate-400">
+                    No matching professor announcements yet.
+                  </div>
+                ) : publishedCourseAnnouncements.map(item => (
+                  <article key={item.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-semibold text-[#9db2c9]">{item.category || "Course update"}</span>
+                      <span className="text-[10px] text-slate-500">{item.date || "Recently published"}</span>
+                    </div>
+                    <h3 className="text-sm font-bold text-white">{item.title}</h3>
+                    <p className="text-xs leading-relaxed text-slate-300 whitespace-pre-wrap">{item.body}</p>
+                    <p className="text-[10px] text-slate-500">Shared with the {item.audience || 200}-student demo audience · simulated delivery</p>
+                  </article>
+                ))}
+              </section>
+
+              {/* Search Box */}
                 <div className="relative">
                   <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                   <input 
@@ -3008,11 +3066,11 @@ body {
 
                     {/* Notice Heading */}
                     <h2 className="text-lg sm:text-xl font-bold text-white mb-3 tracking-tight">
-                      Mid-term Examination Schedule & Seating Arrangement (Autumn 2024–25)
+                      Mid-term Examination Schedule & Seating Arrangement (Autumn 2026)
                     </h2>
 
                     <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                      Dear students, the Mid-term Examination for <span className="font-bold text-white">BO CDA/ACS 105: Foundation of Data Analytics</span> will be administered in-person on <span className="font-semibold text-[#52677e]">Saturday, November 2, 2024, from 10:00 AM to 12:30 PM IST</span>.
+                      Dear students, please review the latest CS 201 course materials and assessment instructions. The student workspace now reflects the Data Structures and Algorithms module sequence.
                     </p>
 
                     {/* Protocol Box */}
@@ -3024,15 +3082,15 @@ body {
                       <ul className="space-y-1.5 text-xs text-slate-300 leading-relaxed pl-1">
                         <li className="flex items-start gap-2">
                           <span className="font-semibold text-white shrink-0">• Venues:</span>
-                          <span>Hall LH-101 (Roll No. 240101 to 240180) & Hall LH-102 (Roll No. 240181 to 240260).</span>
+                          <span>Check the course page for your assigned assessment details.</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="font-semibold text-white shrink-0">• Permitted Materials:</span>
-                          <span>Exactly one A4 single-sided handwritten reference sheet and non-programmable scientific calculators.</span>
+                          <span>Follow the permitted-material instructions published with each assessment.</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="font-semibold text-white shrink-0">• Reporting Time:</span>
-                          <span>9:40 AM for biometric seat verification. Late admissions beyond 10:15 AM will not be entertained.</span>
+                          <span>Check the published assessment start time and arrive before it begins.</span>
                         </li>
                       </ul>
                     </div>
@@ -3044,8 +3102,8 @@ body {
                           PDF
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-white truncate">Midterm_Seating_Allocation_Nov2024.pdf</p>
-                          <p className="text-[11px] text-slate-400">1.84 MB • Official verified distribution list</p>
+                          <p className="text-xs font-bold text-white truncate">CS201_Assessment_Guidelines.pdf</p>
+                          <p className="text-[11px] text-slate-400">Course reference document</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -3244,6 +3302,45 @@ body {
       const onKey=e=>{if(e.key==="Escape"){modal.remove();document.removeEventListener("keydown",onKey);}};
       document.addEventListener("keydown",onKey);
     };
+    async function getSavedMaterialBlob(key) {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("scholera-materials", 1);
+        request.onsuccess = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains("files")) { db.close(); resolve(null); return; }
+          const getRequest = db.transaction("files", "readonly").objectStore("files").get(String(key));
+          getRequest.onsuccess = () => { db.close(); resolve(getRequest.result || null); };
+          getRequest.onerror = () => { db.close(); reject(getRequest.error); };
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }
+    window.downloadSavedMaterial = async function (key, filename) {
+      try {
+        const blob = await getSavedMaterialBlob(key);
+        if (!blob) { alert("This uploaded file is not available in this browser. The professor and student views must be opened in the same browser profile."); return; }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url; link.download = filename || "course-material"; document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (error) { alert("Could not retrieve this uploaded material."); }
+    };
+    window.previewSavedMaterial = async function (key, filename) {
+      try {
+        const blob = await getSavedMaterialBlob(key);
+        if (!blob) { alert("This uploaded file is not available in this browser. The professor and student views must be opened in the same browser profile."); return; }
+        const url = URL.createObjectURL(blob);
+        const modal = document.createElement("div");
+        modal.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(15,18,24,.82);display:flex;align-items:center;justify-content:center;padding:18px";
+        modal.innerHTML = '<section style="width:min(1100px,100%);height:min(90vh,850px);background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column"><header style="padding:14px 18px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:12px;font:600 13px Arial;color:#171717"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><a style="padding:8px 12px;background:#171717;color:white;border-radius:7px;text-decoration:none" download>Download</a><button style="padding:8px 12px;border:0;border-radius:7px;background:#e8eaf0;color:#171717">Close</button></header><iframe title="Uploaded course material preview" style="flex:1;width:100%;border:0;background:#f4f5f7"></iframe></section>';
+        modal.querySelector("header span").textContent = filename || "Course material";
+        modal.querySelector("a").href = url; modal.querySelector("a").download = filename || "course-material";
+        modal.querySelector("iframe").src = url;
+        modal.querySelector("button").onclick = () => { URL.revokeObjectURL(url); modal.remove(); };
+        document.body.appendChild(modal);
+      } catch (error) { alert("Could not preview this uploaded material."); }
+    };
+
     window.downloadDummyPdf = function () {
       const link = document.createElement("a");
       link.href = "/dummy_university_sample.pdf";
