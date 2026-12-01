@@ -2527,79 +2527,32 @@ body {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-bold text-white">Recently Uploaded Notes</h3>
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                      <h3 className="text-sm font-bold text-white">Recently Published by Professor</h3>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
                     </div>
-                    <span className="text-[11px] text-slate-400">Synced automatically from CET Course Cloud</span>
+                    <span className="text-[11px] text-slate-400">Course materials shared with students</span>
                   </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Card 1: Slides */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm hover:border-slate-700 transition flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="w-8 h-8 rounded-lg bg-rose-950 text-rose-600 flex items-center justify-center font-bold text-xs border border-rose-800">
-                            <i className="fa-solid fa-file-pdf"></i>
-                          </div>
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wide">
-                            Latest Slides
-                          </span>
-                        </div>
-                        <h4 className="font-bold text-xs sm:text-sm text-white truncate" title="L06_Advanced_Data_Visualisation_Seaborn_Matplotlib.pdf">
-                          L06_Advanced_Data_Visualisation_Seab...
-                        </h4>
-                        <p className="text-xs text-slate-400 mt-0.5">Lecture 06 — Data Visualisation</p>
-                      </div>
-                      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                        <div>
-                          <span className="text-slate-300 font-medium">Yesterday, 4:15 PM</span>
-                          <span className="mx-1">•</span>
-                          <span>8.4 MB</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <button onClick={() => item.storageKey ? window.previewSavedMaterial(item.storageKey, item.filename) : window.previewDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Preview">
-                            <i className="fa-regular fa-eye"></i>
-                          </button>
-                          <button onClick={() => item.storageKey ? window.downloadSavedMaterial(item.storageKey, item.filename) : window.downloadDummyPdf() } className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
-                            <i className="fa-solid fa-download"></i>
-                          </button>
-                        </div>
-                      </div>
+                  {sharedPublishedFiles.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-slate-700 bg-slate-900 p-5 text-center text-xs text-slate-400">
+                      No new professor uploads yet. Published materials will appear here.
                     </div>
-
-                    {/* Card 2: Notebook */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm hover:border-slate-700 transition flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="w-8 h-8 rounded-lg bg-indigo-950 text-indigo-400 flex items-center justify-center font-bold text-xs border border-indigo-800">
-                            <i className="fa-solid fa-code"></i>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {sharedPublishedFiles.slice(0, 2).map(file => (
+                        <article key={file.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <span className="text-[10px] uppercase tracking-wide text-emerald-400 font-semibold">Professor upload</span>
+                            <h4 className="text-xs font-bold text-white truncate mt-1">{file.title}</h4>
+                            <p className="text-[11px] text-slate-400 truncate">{file.filename} · {file.size}</p>
                           </div>
-                          <span className="text-[10px] font-bold text-slate-600 bg-indigo-950 px-2 py-0.5 rounded-full border border-indigo-800 uppercase tracking-wide">
-                            Jupyter Notebook
-                          </span>
-                        </div>
-                        <h4 className="font-bold text-xs sm:text-sm text-white truncate" title="L05_EDA_Pandas_Profiling_Walkthrough">
-                          L05_EDA_Pandas_Profiling_Walkthrough.ipynb
-                        </h4>
-                        <p className="text-xs text-slate-400 mt-0.5">Lecture 05 — Exploratory Data Analysis</p>
-                      </div>
-                      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                        <div>
-                          <span className="text-slate-300 font-medium">Oct 24, 2024</span>
-                          <span className="mx-1">•</span>
-                          <span>3.2 MB</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <button onClick={() => alert("Launching in Google Colab sandbox...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Open in Colab">
-                            <i className="fa-solid fa-arrow-up-right-from-square"></i>
-                          </button>
-                          <button onClick={() => alert("Downloading L05 Jupyter Notebook...")} className="p-1.5 text-slate-300 hover:text-white rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Download">
-                            <i className="fa-solid fa-download"></i>
-                          </button>
-                        </div>
-                      </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button onClick={() => window.previewSavedMaterial(file.storageKey, file.filename)} className="px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-800 border border-slate-700 rounded">Preview</button>
+                            <button onClick={() => window.downloadSavedMaterial(file.storageKey, file.filename)} className="p-2 text-slate-200 bg-slate-800 border border-slate-700 rounded" title="Download"><i className="fa-solid fa-download text-xs"></i></button>
+                          </div>
+                        </article>
+                      ))}
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 {/* Modules Sequence */}
@@ -2632,13 +2585,13 @@ body {
                             </span>
                             <div className="flex items-center gap-1.5">
                               <button 
-                                onClick={() => window.previewDummyPdf()}
+                                onClick={() => item.storageKey ? window.previewSavedMaterial(item.storageKey, item.filename) : window.previewDummyPdf() }
                                 className="px-2.5 py-1 text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
                               >
                                 Preview
                               </button>
                               <button 
-                                onClick={() => window.downloadDummyPdf()}
+                                onClick={() => item.storageKey ? window.downloadSavedMaterial(item.storageKey, item.filename) : window.downloadDummyPdf() }
                                 className="p-1.5 text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded transition"
                                 title="Download File"
                               >
