@@ -191,17 +191,28 @@ function ProfessorApp() {
       setNotice("Could not open this saved file.");
     }
   }
-  function publishMaterials() {
+  function publishMaterials(action = "draft") {
     const ready = queue.filter(f => f.status === "success");
-    if (!ready.length) { setNotice("There are no completed files ready to publish."); return; }
-    const records = ready.map(({ file, ...f }) => ({ ...f, storageKey: String(f.id), status: f.release === "draft" ? "Draft" : "Published", date: "Just now" }));
+    if (!ready.length) { setNotice("Wait until the upload finishes before saving or publishing."); return; }
+    const records = ready.map(({ file, ...f }) => ({
+      ...f,
+      storageKey: String(f.id),
+      status: action === "publish" || f.release === "published" ? "Published" : "Draft",
+      date: "Just now"
+    }));
+    const hasPublished = records.some(f => f.status === "Published");
     setFiles(old => [...records, ...old]);
-    setModules(old => old.map(m => m.id === Number(selectedModule) ? { ...m, count: m.count + records.length, status: fStatus(records) } : m));
+    setModules(old => old.map(m => m.id === Number(selectedModule)
+      ? { ...m, count: m.count + records.length, status: hasPublished ? "published" : m.status }
+      : m));
     setQueue(old => old.filter(f => f.status !== "success"));
-    setNotice(fStatus(records) === "published" ? records.length + " material(s) published to the course." : "Materials saved as drafts.");
+    setNotice(hasPublished
+      ? records.filter(f => f.status === "Published").length + " material(s) published and visible in the student workspace."
+      : records.length + " material(s) saved as drafts.");
+    setMaterialTitle("");
+    setMaterialDescription("");
     setPage("modules");
   }
-  function fStatus(records) { return records.some(f => f.status === "Published") ? "published" : "draft"; }
   function openAnnouncement(item) {
     setEditingAnnouncement(item || null);
     setAnnouncementTitle(item?.title || "");
@@ -279,7 +290,13 @@ function ProfessorApp() {
             <div className="form-grid"><div className="field full"><label>Material title</label><input value={materialTitle} onChange={e => setMaterialTitle(e.target.value)} placeholder="e.g. Lecture 08 · AVL tree rotations"/></div><div className="field"><label>Material type</label><select value={materialType} onChange={e => setMaterialType(e.target.value)}>{["Lecture notes","Slides","Reading","Assignment","Code / notebook","Recording","Other"].map(x => <option key={x}>{x}</option>)}</select></div><div className="field"><label>Visibility</label><select value={release} onChange={e => setRelease(e.target.value)}><option value="draft">Save as draft</option><option value="published">Publish immediately</option></select></div><div className="field full"><label>Instructions for students <span className="optional">Optional</span></label><textarea rows="3" value={materialDescription} onChange={e => setMaterialDescription(e.target.value)} placeholder="Add a short note to help students understand this material."/></div></div>
           </section>
           <aside className="panel queue-panel"><div className="panel-head"><div><h2>Upload queue</h2><p>{queue.length} files in this session</p></div><span className="queue-count">{queue.length}</span></div>{queue.length === 0 ? <div className="queue-empty"><File size={24}/><b>No files selected yet</b><span>Files you add will appear here.</span></div> : <div className="queue-list">{queue.map(f => <div className="queue-file" key={f.id}><div className="queue-file-top"><div className="file-type-icon"><FileText size={17}/></div><div className="queue-file-info"><b title={f.name}>{f.name}</b><span>{formatSize(f.size)}</span></div><button className="icon-button tiny" onClick={() => setQueue(old => old.filter(x => x.id !== f.id))} aria-label="Remove file"><X size={15}/></button></div>{f.status === "uploading" && <><div className="progress-track"><span style={{width:f.progress+"%"}}/></div><div className="queue-meta"><span>Uploading</span><span>{f.progress}%</span></div></>}{f.status === "success" && <div className="queue-success"><CheckCircle2 size={14}/> Upload complete</div>}{f.status === "failed" && <div className="queue-error"><span><AlertCircle size={14}/> {f.error}</span><button onClick={() => retryUpload(f.id)}><RefreshCw size={13}/> Retry</button></div>}</div>)}</div>}
-            <div className="queue-footer"><div className="queue-note"><CheckCircle2 size={16}/><span>Only completed files can be published.</span></div><button className="button primary full-button" onClick={publishMaterials} disabled={!queue.some(f => f.status === "success")}>Save {queue.some(f => f.release === "published") ? "& publish" : "as draft"} <ArrowRight size={16}/></button></div></aside>
+            <div className="queue-footer">
+              <div className="queue-note"><CheckCircle2 size={16}/><span>Only completed files can be saved or published.</span></div>
+              <div className="queue-actions">
+                <button className="button secondary full-button" type="button" onClick={() => publishMaterials("draft")} disabled={!queue.some(f => f.status === "success")}>Save as draft</button>
+                <button className="button primary full-button" type="button" onClick={() => publishMaterials("publish")} disabled={!queue.some(f => f.status === "success")}>Publish to students <ArrowRight size={16}/></button>
+              </div>
+            </div></aside>
         </div>}
         {page === "announcements" && <section className="panel"><div className="panel-head"><div><h2>Course announcements</h2><p>Keep the class informed about deadlines, changes and course updates.</p></div><span className="audience-chip"><Users size={15}/> 200 students</span></div>
           <div className="announcement-tabs"><span className="tab-active">All announcements <b>{announcements.length}</b></span><span>Published <b>{announcements.filter(a=>a.status==="Published").length}</b></span><span>Drafts <b>{announcements.filter(a=>a.status==="Draft").length}</b></span></div>
