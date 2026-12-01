@@ -2269,7 +2269,7 @@ body {
         ["Lab exercise","lab-exercise.pdf","PDF Lab"],["Dataset and data dictionary","dataset.csv","CSV Dataset"],
         ["Practice questions","practice-questions.pdf","PDF Worksheet"],["Revision summary","revision-summary.pdf","PDF Notes"]
       ];
-      const notesData = moduleCatalog.flatMap((module, mi) => resourceKinds.map((resource, ri) => {
+      const seededNotes = moduleCatalog.flatMap((module, mi) => resourceKinds.map((resource, ri) => {
         const number = String(mi + 1).padStart(2, "0");
         return {
           id: "M" + number + "-R" + String(ri + 1).padStart(2, "0"),
@@ -2285,6 +2285,31 @@ body {
           moduleTitle: module[0]
         };
       }));
+      const sharedPublishedFiles = (() => {
+        try {
+          return JSON.parse(localStorage.getItem("scholera-files") || "[]")
+            .filter(file => file.status === "Published")
+            .map(file => {
+              const moduleIndex = Math.max(0, Number(file.destination || 1) - 1);
+              const module = moduleCatalog[moduleIndex] || moduleCatalog[0];
+              return {
+                id: "uploaded-" + file.id,
+                code: "L" + String(moduleIndex + 1).padStart(2, "0"),
+                title: (file.title || file.name) + " · " + module[0],
+                subtitle: file.description || module[1],
+                filename: file.name,
+                size: file.size ? (file.size / (1024 * 1024)).toFixed(2) + " MB" : "Uploaded material",
+                updated: file.date || "Recently published",
+                badge: "Professor upload",
+                badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                type: file.category || "Course material",
+                moduleTitle: module[0],
+                storageKey: file.storageKey
+              };
+            });
+        } catch (error) { return []; }
+      })();
+      const notesData = [...seededNotes, ...sharedPublishedFiles];
       const filteredNotes = notesData.filter(item => (filterLecture === "all" || item.code === filterLecture) && (item.title + " " + item.filename + " " + item.subtitle).toLowerCase().includes(searchTerm.toLowerCase()));
       const pageSize = 10;
       const pageCount = Math.max(1, Math.ceil(filteredNotes.length / pageSize));
