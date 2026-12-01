@@ -243,7 +243,7 @@ function ProfessorApp() {
         <div><div className="brand-name">scholera</div><div className="brand-sub">FACULTY WORKSPACE</div></div>
         <button className="icon-button close-nav" onClick={() => setMobileNav(false)} aria-label="Close navigation"><X size={18}/></button>
       </div>
-      <div className="course-switch"><div className="course-avatar">CS</div><div className="course-meta"><b>CS 201 · Data Structures</b><span>Autumn semester · 2026</span></div><ChevronDown size={15}/></div>
+      <div className="course-switch"><div className="course-avatar">CS</div><div className="course-meta"><b>CS 201 · Data Structures & Algorithms</b><span>Autumn semester · 2026</span></div><ChevronDown size={15}/></div>
       <div className="nav-label">WORKSPACE</div>
       <nav className="side-nav">{nav.map(([id, label, Ico]) => <button key={id} className={"nav-link " + (page === id ? "active" : "")} onClick={() => {setPage(id);setMobileNav(false);}}><Ico size={18}/><span>{label}</span>{id === "announcements" && <span className="nav-count">{announcements.filter(a => a.status === "Published").length}</span>}</button>)}</nav>
       <div className="sidebar-bottom">
