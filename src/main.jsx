@@ -197,7 +197,7 @@ function ProfessorApp() {
     const records = ready.map(({ file, ...f }) => ({
       ...f,
       storageKey: String(f.id),
-      status: action === "publish" || f.release === "published" ? "Published" : "Draft",
+      status: action === "publish" ? "Published" : "Draft",
       date: "Just now"
     }));
     const hasPublished = records.some(f => f.status === "Published");
